@@ -28,7 +28,7 @@
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    html { scroll-padding-top: 5rem; }
+    html { scroll-padding-top: 7rem; }
     body {
       margin: 0; background: var(--bg); color: var(--ink);
       font: 15.5px/1.6 var(--body); -webkit-font-smoothing: antialiased;
@@ -105,7 +105,7 @@
     .section + .section { border-top: 1px solid var(--line); }
     .lede { margin-top: .55rem; max-width: 68ch; color: var(--muted); }
 
-    .takeaways { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.35rem; }
+    .takeaways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin-top: 1.35rem; }
     .t-card {
       background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--teal);
       border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.15rem 1.25rem;
@@ -175,6 +175,7 @@
 
     /* Table */
     .table-wrap { margin-top: 1.25rem; overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: .55rem; }
+    .table-hint { display: none; }
     table { width: 100%; border-collapse: collapse; font-size: .92rem; }
     th, td { text-align: left; padding: .65rem .85rem; border-bottom: 1px solid #e7eee9; vertical-align: top; }
     th { background: #f2f6f3; font-weight: 700; font-size: .84rem; color: var(--green-dark); }
@@ -193,6 +194,52 @@
 
     footer { border-top: 1px solid var(--line); padding-block: 1.25rem 2.25rem; font-size: .85rem; color: var(--muted); }
 
+    @media (max-width: 42rem) {
+      html { scroll-padding-top: calc(3.5rem + env(safe-area-inset-top)); }
+      body { font-size: 1rem; }
+      .topbar { position: static; }
+      .topbar-inner { min-height: 3.25rem; gap: .35rem; }
+      .nav-links { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: .2rem; }
+      .nav-pill { flex-shrink: 0; min-height: 44px; display: flex; align-items: center; }
+      .hero { padding-block: 1.7rem 1.8rem; }
+      .hero h1 { font-size: clamp(1.875rem, 7.3vw, 2.6rem); }
+      .hero-sub { font-size: 1rem; }
+      .subnav {
+        position: sticky; top: 0; z-index: 10;
+        padding-block: env(safe-area-inset-top) 0;
+      }
+      .subnav .frame {
+        flex-wrap: nowrap; gap: 1.1rem; overflow-x: auto; overscroll-behavior-inline: contain;
+      }
+      .subnav a { flex-shrink: 0; display: flex; align-items: center; min-height: 48px; }
+      .subnav a:focus-visible { outline-offset: -2px; }
+      .section { padding-block: 1.75rem; }
+      .takeaways { gap: .65rem; }
+      .t-card { padding: .9rem 1rem; border-top: 1px solid var(--line); border-left: 3px solid var(--teal); box-shadow: none; }
+      .t-card-body { font-size: .975rem; }
+      .tablist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+      .tab-btn { min-height: 44px; padding: .55rem .5rem; line-height: 1.3; }
+      .filter-bar { gap: .35rem; padding: .6rem; }
+      .filter-label { flex-basis: 100%; }
+      .f-btn { min-height: 44px; text-align: left; }
+      .m-card, .apoe-box { padding: .85rem .95rem; overflow-wrap: anywhere; }
+      .m-title { flex: 1 1 12rem; min-width: 0; }
+      .m-desc, .m-meaning { font-size: .975rem; }
+      .refs-list li, footer { overflow-wrap: anywhere; }
+      .table-hint { display: block; margin-top: .8rem; color: var(--muted); font-size: .86rem; }
+      .table-wrap { margin-top: .45rem; }
+      .table-wrap table { min-width: 37rem; }
+      .table-wrap th:first-child, .table-wrap td:first-child {
+        position: sticky; inset-inline-start: 0;
+        box-shadow: 1px 0 var(--line);
+      }
+      .table-wrap td:first-child { background: var(--card); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-pill, .f-btn { transition: none; }
+    }
+
     @media print {
       .topbar, .subnav, .tablist, .skip { display: none !important; }
       .cat-panel { display: block !important; page-break-inside: avoid; }
@@ -208,20 +255,15 @@
     <div class="frame topbar-inner">
       <div class="brand-group">
         <span class="brand"><span class="brand-dot"></span> Your Genome Explorer</span>
-        <span class="privacy-pill">100% Local &amp; Private</span>
+        
       </div>
-      <nav class="nav-links" aria-label="Genome Reports">
-        <a class="nav-pill" href="ancestry_report.html">Ancestry Composition</a>
-        <a class="nav-pill" href="parental_roots.html">Paternal &amp; Maternal Roots</a>
-        <a class="nav-pill active" href="family_history_report.html">Family Health</a>
-        <a class="nav-pill" href="deep_dive_report.html">Polygenic &amp; Archaic</a>
-      </nav>
+      
     </div>
   </header>
 
   <section class="hero" id="overview">
     <div class="frame">
-      <span class="hero-badge">Educational Family Context · Verified Locally</span>
+      
       <h1>Your DNA &amp; Your Family Health History</h1>
       <p class="hero-sub">
         A plain-English guide to what your consumer chip actually shows—and what it <strong>cannot</strong> see—across
@@ -233,13 +275,14 @@
 
   <nav class="subnav" aria-label="Page sections">
     <div class="frame">
-      <span style="color: var(--soft); font-weight: 700;">On this page:</span>
-      <a href="#overview">Key Takeaways</a>
-      <a href="#markers">Condition Breakdown</a>
-      <a href="#cancer-coverage">Cancer Chip Limits</a>
-      <a href="#apoe">APOE Region</a>
-      <a href="#checklist">Doctor Checklist</a>
-      <a href="#sources">PubMed Studies</a>
+      <a href="#takeaways">Summary</a>
+      <a href="#markers">Markers</a>
+      <a href="#cancer-coverage">Cancer coverage</a>
+      <a href="#apoe">APOE</a>
+      <a href="#checklist">Checklist</a>
+      
+        <a href="#sources">Sources</a>
+      
     </div>
   </nav>
 
@@ -250,7 +293,7 @@
   </div>
 
   <main id="main">
-    <section class="section" aria-labelledby="takeaways-h">
+    <section class="section" id="takeaways" aria-labelledby="takeaways-h">
       <div class="frame">
         <h2 id="takeaways-h">What Your Results Actually Mean</h2>
         <div class="takeaways">
@@ -327,7 +370,7 @@
               aria-controls="panel-autoimmune"
               tabindex="0"
             >
-              Autoimmune &amp; Joints (AS, Arthritis, T1D, Lupus) (18)
+              Autoimmune &amp; joints (18)
             </button>
           
             <button
@@ -339,7 +382,7 @@
               aria-controls="panel-cancer"
               tabindex="-1"
             >
-              Cancer Modifiers &amp; Screening (9)
+              Cancer screening (9)
             </button>
           
             <button
@@ -363,7 +406,7 @@
               aria-controls="panel-longevity"
               tabindex="-1"
             >
-              Longevity &amp; Cardiometabolic Aging (8)
+              Longevity &amp; heart health (8)
             </button>
           
             <button
@@ -1896,7 +1939,8 @@
           Even where zero high-penetrance pathogenic alleles were seen, a genotyping chip only tests scattered spots—not the thousands of coding bases clinical sequencing reads.
         </p>
 
-        <div class="table-wrap">
+        <p class="table-hint">Swipe across the table to see all columns.</p>
+        <div class="table-wrap" role="region" aria-label="Cancer gene coverage table" tabindex="0">
           <table>
             <thead>
               <tr>
@@ -2145,7 +2189,7 @@
   <footer>
     <div class="frame">
       <p><strong>Non-clinical educational report:</strong> NON-CLINICAL RESEARCH &amp; EDUCATIONAL DISCLAIMER: Consumer genotyping array data (such as MyHeritage MHv1.0 / Illumina GSA raw data) is NOT clinical-grade, has not been clinically validated, and CANNOT be used to diagnose medical conditions, assess clinical disease risk, or guide medical treatment or medication decisions. All QC metrics, trait summaries, and annotations from ClinVar, dbSNP, gnomAD, Ensembl, OpenTargets, and AlphaGenome are provided strictly for personal exploration, education, and research. Consult a qualified healthcare professional or certified genetic counselor for medical advice.</p>
-      <p>Generated locally on 2026-12-08 02:20 UTC from output/dna_export_23andme_grch38.txt.</p>
+      
     </div>
   </footer>
 
@@ -2180,7 +2224,9 @@
         });
         fBtns.forEach(function (btn) {
           var f = btn.dataset.filter;
-          btn.classList.toggle('is-active', f === activeFilter);
+          var selected = f === activeFilter;
+          btn.classList.toggle('is-active', selected);
+          btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
           var badge = btn.querySelector('.f-count');
           if (badge && counts.hasOwnProperty(f)) badge.textContent = counts[f];
         });
