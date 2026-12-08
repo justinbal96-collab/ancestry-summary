@@ -1,0 +1,2222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Family History &amp; Genetic Context — Non-Clinical Educational Report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --line: #e2e8f0;
+      --tint: #f1f5f9;
+      --green: #0f766e;
+      --green-dark: #0f172a;
+      --teal: #0f766e;
+      --indigo: #2563eb;
+      --amber: #d97706;
+      --rose: #9b2c2c;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .04);
+      --radius: 16px;
+      --display: Georgia, "Times New Roman", serif;
+      --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-padding-top: 5rem; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 15.5px/1.6 var(--body); -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--indigo); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+    h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; }
+    h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.025em; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.15; }
+    .frame { max-width: 70rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.25rem); }
+    .skip { position: absolute; z-index: 30; top: .75rem; left: .75rem; padding: .65rem 1rem; background: var(--card); border-radius: 8px; transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+
+    /* Unified Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 4rem; flex-wrap: wrap; padding-block: .4rem;
+    }
+    .brand-group { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1rem; color: var(--ink); }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--indigo));
+    }
+    .privacy-pill {
+      font-size: .76rem; font-weight: 600; color: var(--teal);
+      background: #ecfdf5; border: 1px solid #a7f3d0; padding: .2rem .6rem; border-radius: 999px;
+    }
+    .nav-links { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+    .nav-pill {
+      padding: .42rem .85rem; border-radius: 999px; font-size: .88rem; font-weight: 600;
+      color: var(--muted); transition: background .15s, color .15s;
+    }
+    .nav-pill:hover { background: var(--tint); color: var(--ink); text-decoration: none; }
+    .nav-pill.active { background: var(--ink); color: #ffffff; }
+
+    .hero {
+      padding-block: clamp(2.25rem, 5vw, 3.4rem);
+      background: radial-gradient(circle at 80% 15%, rgba(15, 118, 110, .28), transparent 45%),
+                  linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+    }
+    .hero-badge {
+      display: inline-block; padding: .22rem .65rem; border-radius: 999px;
+      background: rgba(255,255,255,.12); color: #5eead4; font-size: .78rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .75rem;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.15rem); line-height: 1.08; max-width: 24ch; color: #ffffff; }
+    .hero-sub { margin-top: .85rem; max-width: 66ch; color: #cbd5e1; font-size: 1.03rem; }
+
+    /* Secondary In-Page Jump Strip */
+    .subnav {
+      background: var(--card); border-bottom: 1px solid var(--line);
+      padding-block: .55rem; font-size: .86rem;
+    }
+    .subnav .frame { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
+    .subnav a { color: var(--muted); font-weight: 600; }
+    .subnav a:hover { color: var(--ink); }
+
+    .banner-warn {
+      background: #fffbeb; border-bottom: 1px solid #fde68a;
+      padding-block: .85rem; font-size: .92rem; color: #78350f;
+    }
+    .banner-warn strong { color: #92400e; }
+
+    .section { padding-block: clamp(2rem, 4vw, 3rem); }
+    .section + .section { border-top: 1px solid var(--line); }
+    .lede { margin-top: .55rem; max-width: 68ch; color: var(--muted); }
+
+    .takeaways { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.35rem; }
+    .t-card {
+      background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--teal);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.15rem 1.25rem;
+      font-size: .94rem; display: flex; flex-direction: column; gap: .45rem;
+    }
+    .t-card-title { font-weight: 750; font-size: 1rem; color: var(--ink); line-height: 1.3; }
+    .t-card-body { color: var(--muted); font-size: .91rem; }
+
+    /* Tabs */
+    .tablist { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+    .tab-btn {
+      appearance: none; cursor: pointer;
+      background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: .45rem;
+      padding: .55rem 1rem; font: inherit; font-weight: 650; font-size: .92rem;
+    }
+    .tab-btn:hover { background: var(--tint); }
+    .tab-btn[aria-selected="true"] { background: var(--green); color: #fff; border-color: var(--green); }
+
+    /* Interactive Filter Controls */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .45rem;
+      margin-top: .85rem; padding: .65rem .85rem;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    }
+    .filter-label { font-size: .8rem; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .04em; margin-right: .3rem; }
+    .f-btn {
+      appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: .35rem;
+      background: var(--tint); color: var(--muted); border: 1px solid transparent;
+      border-radius: 999px; padding: .34rem .78rem; font: inherit; font-size: .84rem; font-weight: 650;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .f-btn:hover { background: #e2e8f0; color: var(--ink); }
+    .f-btn.is-active { background: var(--ink); color: #ffffff; }
+    .f-count {
+      font-size: .74rem; padding: .05rem .4rem; border-radius: 999px;
+      background: rgba(15, 23, 42, .08); color: inherit;
+    }
+    .f-btn.is-active .f-count { background: rgba(255, 255, 255, .2); }
+    .filter-explainer {
+      margin-top: .75rem; padding: .8rem 1rem; border-radius: 12px;
+      background: #f0fdfa; border: 1px solid #99f6e4; color: #134e4a; font-size: .9rem;
+    }
+    .cat-panel { margin-top: 1.05rem; }
+
+    .marker-list { display: grid; gap: .85rem; }
+    .m-card { background: var(--card); border: 1px solid var(--line); border-radius: .55rem; padding: 1rem 1.2rem; }
+    .m-meaning {
+      margin-top: .6rem; padding: .55rem .8rem; border-radius: 8px;
+      background: #f8fafc; border-left: 3px solid var(--teal);
+      font-size: .91rem; color: var(--ink); font-weight: 550;
+    }
+    .empty-filter-note {
+      background: var(--card); border: 1px dashed var(--line); border-radius: 12px;
+      padding: 1.25rem; color: var(--muted); font-size: .92rem; text-align: center;
+    }
+    .m-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; }
+    .m-title { font-weight: 730; font-size: 1.04rem; }
+    .m-gt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: .92rem; background: var(--tint); color: var(--green); padding: .15rem .5rem; border-radius: .3rem; }
+    .m-sub { margin-top: .25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; font-size: .86rem; color: var(--muted); }
+    .badge { display: inline-block; padding: .12rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 650; }
+    .b-notable { background: #fbeae2; color: #8c3314; }
+    .b-longevity { background: #e1f2eb; color: #13533f; }
+    .b-gap { background: #f2edf7; color: #5b3275; }
+    .b-benign { background: #eef2ef; color: #3d5249; }
+    .m-desc { margin-top: .55rem; font-size: .94rem; color: var(--ink); }
+    .m-meta { margin-top: .55rem; padding-top: .5rem; border-top: 1px solid #e7eee9; display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; font-size: .83rem; color: var(--muted); }
+
+    /* Table */
+    .table-wrap { margin-top: 1.25rem; overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: .55rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { text-align: left; padding: .65rem .85rem; border-bottom: 1px solid #e7eee9; vertical-align: top; }
+    th { background: #f2f6f3; font-weight: 700; font-size: .84rem; color: var(--green-dark); }
+    tr:last-child td { border-bottom: 0; }
+
+    .apoe-box { margin-top: 1.25rem; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: .55rem; padding: 1.1rem 1.25rem; }
+    .apoe-box h3 { font-size: 1.05rem; margin-bottom: .4rem; color: var(--green-dark); }
+    .apoe-box p { font-size: .93rem; color: var(--ink); }
+
+    .check-list { margin-top: 1.15rem; padding-left: 1.2rem; display: grid; gap: .65rem; }
+    .check-list li { font-size: .95rem; }
+
+    .refs-list { list-style: none; padding: 0; margin-top: 1.15rem; display: grid; gap: .6rem; }
+    .refs-list li { background: var(--card); border: 1px solid var(--line); border-radius: .45rem; padding: .7rem .95rem; font-size: .9rem; }
+    .ref-topic { font-weight: 700; color: var(--green); }
+
+    footer { border-top: 1px solid var(--line); padding-block: 1.25rem 2.25rem; font-size: .85rem; color: var(--muted); }
+
+    @media print {
+      .topbar, .subnav, .tablist, .skip { display: none !important; }
+      .cat-panel { display: block !important; page-break-inside: avoid; }
+      .hero { background: #fff; color: #000; border-bottom: 2px solid #000; }
+      .hero h1, .hero-sub { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <div class="brand-group">
+        <span class="brand"><span class="brand-dot"></span> Your Genome Explorer</span>
+        <span class="privacy-pill">100% Local &amp; Private</span>
+      </div>
+      <nav class="nav-links" aria-label="Genome Reports">
+        <a class="nav-pill" href="ancestry_report.html">Ancestry Composition</a>
+        <a class="nav-pill" href="parental_roots.html">Paternal &amp; Maternal Roots</a>
+        <a class="nav-pill active" href="family_history_report.html">Family Health</a>
+        <a class="nav-pill" href="deep_dive_report.html">Polygenic &amp; Archaic</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="overview">
+    <div class="frame">
+      <span class="hero-badge">Educational Family Context · Verified Locally</span>
+      <h1>Your DNA &amp; Your Family Health History</h1>
+      <p class="hero-sub">
+        A plain-English guide to what your consumer chip actually shows—and what it <strong>cannot</strong> see—across
+        autoimmune/joint conditions (AS, arthritis, T1D, lupus), cancer screening, Alzheimer's/dementia, and longevity, calibrated with both
+        European and Indigenous Americas population frequencies.
+      </p>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="Page sections">
+    <div class="frame">
+      <span style="color: var(--soft); font-weight: 700;">On this page:</span>
+      <a href="#overview">Key Takeaways</a>
+      <a href="#markers">Condition Breakdown</a>
+      <a href="#cancer-coverage">Cancer Chip Limits</a>
+      <a href="#apoe">APOE Region</a>
+      <a href="#checklist">Doctor Checklist</a>
+      <a href="#sources">PubMed Studies</a>
+    </div>
+  </nav>
+
+  <div class="banner-warn">
+    <div class="frame">
+      <strong>Important Non-Clinical Limit:</strong> Consumer DNA arrays (MyHeritage GSA) only sample a tiny fraction of spots inside clinical genes and <strong>cannot diagnose or rule out</strong> hereditary cancer, autoimmune disease, or Alzheimer's risk. Use this strictly for educational background alongside conversations with your doctor or a genetic counselor.
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="section" aria-labelledby="takeaways-h">
+      <div class="frame">
+        <h2 id="takeaways-h">What Your Results Actually Mean</h2>
+        <div class="takeaways">
+          
+            
+              
+              <article class="t-card">
+                <h3 class="t-card-title">Autoimmune &amp; Joints — Why common &#39;risk&#39; alleles don&#39;t mean disease</h3>
+                <p class="t-card-body">You carry one permissive HLA-DR3 / DQ2.5 copy (relevant mainly for Celiac/gluten awareness given your food sensitivities) plus everyday immune-tuning variants in ERAP1, INS, CTLA4, STAT4, and BLK. None diagnose arthritis, AS, T1D, or lupus—most carriers stay healthy, and BLK AA is simply the ~60–75% typical majority in Indigenous ancestry. Consumer chips also cannot rule out HLA-B27.</p>
+              </article>
+            
+          
+            
+              
+              <article class="t-card">
+                <h3 class="t-card-title">Family Cancer History — Reassuring chip probes, but NOT an all-clear</h3>
+                <p class="t-card-body">Zero high-risk ClinVar hereditary cancer mutations were detected across 406 tested probes (BRCA2 K3326* rs11571833 is expert-classified Benign, NOT a BRCA syndrome mutation). However, consumer arrays inspect &lt;1% of hereditary cancer gene coding DNA, so family cancer history should still guide real clinical screening or sequencing with your doctor.</p>
+              </article>
+            
+          
+            
+              
+              <article class="t-card">
+                <h3 class="t-card-title">Alzheimer&#39;s &amp; APOE — Missing main SNP, reassuring surrounding clues</h3>
+                <p class="t-card-body">MyHeritage omitted the primary APOE ε4 test SNP (rs429358), so this chip cannot officially confirm or clear ε4. Encouragingly, rs7412=CC rules out ε2, all three nearby APOE-cluster proxies carry zero ε4-tagged alleles (favoring typical ε3/ε3), and you carry zero TREM2 R47H or BIN1 risk copies.</p>
+              </article>
+            
+          
+            
+              
+              <article class="t-card">
+                <h3 class="t-card-title">Longevity &amp; Heart Aging — Stress-resilience genes plus 1 practical blood check</h3>
+                <p class="t-card-body">You carry well-replicated healthy-aging variants in FOXO3 (lower cellular inflammation) and CETP (larger HDL particle profile). Your one copy of LPA rs3798220 is very common (~25–45%) in Indigenous/Latino ancestry and often benign—asking a doctor for a one-time Lipoprotein(a) [Lp(a)] blood test confirms your real level cleanly.</p>
+              </article>
+            
+          
+            
+              
+              <article class="t-card">
+                <h3 class="t-card-title">Excessive Sweating / Suspected Hyperhidrosis — Chip limits vs. real medical workup</h3>
+                <p class="t-card-body">Your chip is negative for the studied SCN10A R14L channelopathy mutation and typical on EDAR sweat-gland density, while the top chr2 GWAS locus (rs56089836) and most rare SCN10A/ITPR2/AQP5 mutations are NOT on consumer chips. Clinically, doctors distinguish primary focal hyperhidrosis (often palms/soles/underarms) from secondary triggers like ADHD stimulants or thyroid/metabolic/autoimmune causes.</p>
+              </article>
+            
+          
+            
+              
+              <article class="t-card">
+                <h3 class="t-card-title">Why You Are Significantly Taller Than Your Family — Polygenic height stack + recombination</h3>
+                <p class="t-card-body">Your genome completely avoids the major Indigenous Americas height-lowering FBN1 E1297G allele (rs200342067=TT, saving ~2.2–4.4 cm) while stacking homozygous tall alleles in LCORL/NCAPG (rs6449353=TT) and IGF1R (rs2871865=CC) plus tall copies in HMGA2, ZBTB38, and CDK6. Shuffling taller alleles across both parents (alongside Northwestern European/Germanic segments and childhood nutrition) easily shifts height several inches taller than relatives.</p>
+              </article>
+            
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="markers" aria-labelledby="markers-h">
+      <div class="frame">
+        <h2 id="markers-h">Markers by Family-History Area</h2>
+        <p class="lede">
+          Switch categories below to inspect each relevant marker, your observed genotype, ClinVar clinical status, and how common that variant is in both European and Indigenous/Admixed American populations.
+        </p>
+
+        
+
+        <div class="tablist" role="tablist" aria-label="Health category tabs">
+          
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-autoimmune"
+              aria-selected="true"
+              aria-controls="panel-autoimmune"
+              tabindex="0"
+            >
+              Autoimmune &amp; Joints (AS, Arthritis, T1D, Lupus) (18)
+            </button>
+          
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-cancer"
+              aria-selected="false"
+              aria-controls="panel-cancer"
+              tabindex="-1"
+            >
+              Cancer Modifiers &amp; Screening (9)
+            </button>
+          
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-alzheimers"
+              aria-selected="false"
+              aria-controls="panel-alzheimers"
+              tabindex="-1"
+            >
+              Alzheimer&#39;s &amp; Dementia (10)
+            </button>
+          
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-longevity"
+              aria-selected="false"
+              aria-controls="panel-longevity"
+              tabindex="-1"
+            >
+              Longevity &amp; Cardiometabolic Aging (8)
+            </button>
+          
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-sweating"
+              aria-selected="false"
+              aria-controls="panel-sweating"
+              tabindex="-1"
+            >
+              Sweating &amp; Hyperhidrosis (8)
+            </button>
+          
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-height"
+              aria-selected="false"
+              aria-controls="panel-height"
+              tabindex="-1"
+            >
+              Adult Height &amp; Stature (8)
+            </button>
+          
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter markers by what they mean for you">
+          <span class="filter-label">Filter:</span>
+          <button type="button" class="f-btn is-active" data-filter="all">All Markers <span class="f-count" data-count-for="all">0</span></button>
+          <button type="button" class="f-btn" data-filter="risk_modifier">Common Risk Modifiers <span class="f-count" data-count-for="risk_modifier">0</span></button>
+          <button type="button" class="f-btn" data-filter="protective">Protective, Longevity &amp; Tall <span class="f-count" data-count-for="protective">0</span></button>
+          <button type="button" class="f-btn" data-filter="baseline">Not Carried / Baseline <span class="f-count" data-count-for="baseline">0</span></button>
+          <button type="button" class="f-btn" data-filter="not_tested">Chip Blind Spots <span class="f-count" data-count-for="not_tested">0</span></button>
+        </div>
+        <div class="filter-explainer" id="filter-explainer" aria-live="polite">
+          <strong>Showing All Markers:</strong> Switch filters above to focus specifically on carried common risk modifiers, protective/longevity/tall genes, baseline (0-copy) markers, or spots your consumer chip did not test.
+        </div>
+
+        
+          <section
+            class="cat-panel"
+            role="tabpanel"
+            id="panel-autoimmune"
+            aria-labelledby="tab-autoimmune"
+            
+          >
+            <div class="marker-list">
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">HLA-B region · rs4349859 <small style="font-weight:400; color: var(--muted);">(Ankylosing Spondylitis (HLA-B27 European tag))</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 0 copies of the European HLA-B*27 tag, but a negative tag on an admixed genome does NOT rule out HLA-B27 clinically.</p>
+                  
+                  <p class="m-desc">Tracks the classic HLA-B*27 risk type in European populations. Important caveat: HLA-B27 sits in a hyper-variable immune region, and a negative European SNP tag does NOT clinically rule out HLA-B27 in admixed Indigenous/Latin American haplotypes.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 4.7%</span>
+                    <span><strong>1000G AMR freq:</strong> 1.3%</span>
+                    <span><strong>1000G PEL freq:</strong> 0.6%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">HLA-B region · rs116488202 <small style="font-weight:400; color: var(--muted);">(Ankylosing Spondylitis (HLA-B27 tag #2))</small></span>
+                    <span class="m-gt">CC</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CC result carries 0 copies of the European HLA-B*27 tag, but a negative tag on an admixed genome does NOT rule out HLA-B27 clinically.</p>
+                  
+                  <p class="m-desc">Secondary HLA-B*27 tag SNP in Europeans/Asians. Only a clinical HLA-B27 blood test ordered by a doctor or rheumatologist can confirm or rule out HLA-B27 status.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 4.7%</span>
+                    <span><strong>1000G AMR freq:</strong> 1.3%</span>
+                    <span><strong>1000G PEL freq:</strong> 0.6%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">ERAP1 · rs30187 <small style="font-weight:400; color: var(--muted);">(Ankylosing Spondylitis modifier (Lys528Arg))</small></span>
+                    <span class="m-gt">TT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Homozygous common risk modifier (2 copies)</span>
+                    
+                      <span><strong>ClinVar:</strong> benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your TT result carries 2 copies of the common modifier allele (T) — usually an everyday immune/autonomic &#39;volume knob&#39;, not a diagnosis.</p>
+                  
+                  <p class="m-desc">What this means: A common immune peptide-trimming variant (~34% EUR, higher in Indigenous/East Asian) that acts like an Ankylosing Spondylitis amplifier mainly when paired with HLA-B27—by itself it is ordinary genetic variation.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 2)</span>
+                    <span><strong>1000G EUR freq:</strong> 35.0%</span>
+                    <span><strong>1000G AMR freq:</strong> 40.5%</span>
+                    <span><strong>1000G PEL freq:</strong> 32.9%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">IL23R · rs11209026 <small style="font-weight:400; color: var(--muted);">(Ankylosing Spondylitis &amp; Arthritis protective (Arg381Gln))</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Baseline / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign, protective</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 0 copies of the tested modifier allele (A), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">The rare A allele reduces IL-23 inflammatory signaling and protects against ankylosing spondylitis, psoriasis, and Crohn&#39;s disease. Carrying GG is the standard ~93% global baseline.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 6.2%</span>
+                    <span><strong>1000G AMR freq:</strong> 5.2%</span>
+                    <span><strong>1000G PEL freq:</strong> 1.2%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">HLA-DQA1 · rs2187668 <small style="font-weight:400; color: var(--muted);">(Type 1 Diabetes, Lupus &amp; Celiac (HLA-DR3 / DQ2.5 tag))</small></span>
+                    <span class="m-gt">CT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Carries 1 common risk modifier</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CT result carries 1 copy of this common modifier (T) — a mild statistical nudge that most carriers live with symptom-free.</p>
+                  
+                  <p class="m-desc">What this means: Carrying T tags the HLA-DR3 / DQ2.5 immune pattern—a common permissive factor (~25% EUR) for Type 1 Diabetes, Lupus, and especially Celiac / gluten sensitivity. Having 1 copy shows genetic compatibility with gluten-triggered immune reactions, though most carriers stay healthy.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 10.6%</span>
+                    <span><strong>1000G AMR freq:</strong> 11.8%</span>
+                    <span><strong>1000G PEL freq:</strong> 17.1%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">HLA-DQB1 · rs7454108 <small style="font-weight:400; color: var(--muted);">(Type 1 Diabetes &amp; Celiac (HLA-DQ8 tag))</small></span>
+                    <span class="m-gt">TT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your TT result carries 0 copies of the tested modifier allele (C), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">The C allele tags the HLA-DQ8 haplotype associated with Type 1 Diabetes and Celiac disease.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 0)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">HLA-DRB1 · rs3129889 <small style="font-weight:400; color: var(--muted);">(Lupus &amp; Multiple Sclerosis (HLA-DRB1*15:01 tag))</small></span>
+                    <span class="m-gt">AA</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AA result carries 0 copies of the tested modifier allele (G), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">The G allele tags HLA-DRB1*15:01, a classic immune haplotype associated with lupus and MS risk in Europeans.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 12.0%</span>
+                    <span><strong>1000G AMR freq:</strong> 5.3%</span>
+                    <span><strong>1000G PEL freq:</strong> 1.8%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">HLA-DRB1 · rs660895 <small style="font-weight:400; color: var(--muted);">(Rheumatoid Arthritis (Shared Epitope DRB1*04:01 tag))</small></span>
+                    <span class="m-gt">AA</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AA result carries 0 copies of the tested modifier allele (G), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">The G allele tags the HLA-DRB1*04:01 rheumatoid arthritis shared-epitope haplotype.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 21.8%</span>
+                    <span><strong>1000G AMR freq:</strong> 29.2%</span>
+                    <span><strong>1000G PEL freq:</strong> 31.8%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">INS · rs689 <small style="font-weight:400; color: var(--muted);">(Type 1 Diabetes (Insulin promoter -23 HphI))</small></span>
+                    <span class="m-gt">AT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Carries 1 common risk modifier</span>
+                    
+                      <span><strong>ClinVar:</strong> benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AT result carries 1 copy of this common modifier (A) — a mild statistical nudge that most carriers live with symptom-free.</p>
+                  
+                  <p class="m-desc">What this means: A common non-HLA Type 1 Diabetes immune-tolerance modifier near the insulin gene; carrying AT gives one susceptibility-tilting copy and one protective copy, mildly tuning risk rather than determining diabetes.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 27.4%</span>
+                    <span><strong>1000G AMR freq:</strong> 27.7%</span>
+                    <span><strong>1000G PEL freq:</strong> 16.5%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">PTPN22 · rs2476601 <small style="font-weight:400; color: var(--muted);">(T1D, Rheumatoid Arthritis &amp; Lupus (Arg620Trp))</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign, risk factor</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 0 copies of the tested modifier allele (A), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">The A allele (620Trp) is one of the strongest non-HLA multi-autoimmune risk variants for T1D, RA, and lupus. Carrying GG means zero copies of this variant.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 9.4%</span>
+                    <span><strong>1000G AMR freq:</strong> 3.6%</span>
+                    <span><strong>1000G PEL freq:</strong> 0.6%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">CTLA4 · rs231775 <small style="font-weight:400; color: var(--muted);">(T1D, Arthritis &amp; Autoimmune Regulation (Thr17Ala))</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Homozygous common risk modifier (2 copies)</span>
+                    
+                      <span><strong>ClinVar:</strong> benign, risk factor</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 2 copies of the common modifier allele (G) — usually an everyday immune/autonomic &#39;volume knob&#39;, not a diagnosis.</p>
+                  
+                  <p class="m-desc">What this means: CTLA4 acts as an immune checkpoint brake on T-cells; common G (Ala17) copies (&gt;50% in Indigenous/Latin American groups) gently nudge general autoimmune readiness without causing disease on their own.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 2)</span>
+                    <span><strong>1000G EUR freq:</strong> 35.9%</span>
+                    <span><strong>1000G AMR freq:</strong> 46.2%</span>
+                    <span><strong>1000G PEL freq:</strong> 62.9%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">CTLA4 · rs3087243 <small style="font-weight:400; color: var(--muted);">(T1D, Rheumatoid Arthritis &amp; Lupus (CT60))</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Homozygous common risk modifier (2 copies)</span>
+                    
+                      <span><strong>ClinVar:</strong> benign, risk factor, protective</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 2 copies of the common modifier allele (G) — usually an everyday immune/autonomic &#39;volume knob&#39;, not a diagnosis.</p>
+                  
+                  <p class="m-desc">Tracks CTLA4 T-cell brake regulation alongside rs231775. The G allele is common worldwide and gently raises T-cell autoimmunity predisposition without causing disease by itself.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 2)</span>
+                    <span><strong>1000G EUR freq:</strong> 53.0%</span>
+                    <span><strong>1000G AMR freq:</strong> 62.0%</span>
+                    <span><strong>1000G PEL freq:</strong> 70.0%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">STAT4 · rs7574865 <small style="font-weight:400; color: var(--muted);">(Systemic Lupus &amp; Rheumatoid Arthritis)</small></span>
+                    <span class="m-gt">GT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Carries 1 common risk modifier</span>
+                    
+                      <span><strong>ClinVar:</strong> risk factor</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GT result carries 1 copy of this common modifier (T) — a mild statistical nudge that most carriers live with symptom-free.</p>
+                  
+                  <p class="m-desc">What this means: Carrying T mildly increases inflammatory cytokine signaling (IL-12/IL-23/IFN) linked to lupus and arthritis across European and Latin American groups—it nudges odds slightly (~1.3x) rather than causing symptoms by itself.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 23.0%</span>
+                    <span><strong>1000G AMR freq:</strong> 36.2%</span>
+                    <span><strong>1000G PEL freq:</strong> 57.6%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">BLK · rs13277113 <small style="font-weight:400; color: var(--muted);">(Systemic Lupus &amp; Rheumatoid Arthritis (B-lymphoid kinase))</small></span>
+                    <span class="m-gt">AA</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Homozygous common risk modifier (2 copies)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AA result carries 2 copies of the common modifier allele (A) — usually an everyday immune/autonomic &#39;volume knob&#39;, not a diagnosis.</p>
+                  
+                  <p class="m-desc">What this means: Although European studies label A a modest lupus/RA nudge (~1.2–1.4x), A is actually the ~55–75% normal majority baseline in Indigenous Americas and East Asian ancestry—so AA mostly reflects ancestry background rather than a rare defect.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 2)</span>
+                    <span><strong>1000G EUR freq:</strong> 24.2%</span>
+                    <span><strong>1000G AMR freq:</strong> 48.7%</span>
+                    <span><strong>1000G PEL freq:</strong> 75.9%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">IRF5 · rs10488631 <small style="font-weight:400; color: var(--muted);">(Systemic Lupus &amp; Rheumatoid Arthritis)</small></span>
+                    <span class="m-gt">TT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your TT result carries 0 copies of the tested modifier allele (C), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">The C allele raises Type I interferon pathway activity linked to lupus and arthritis.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 10.0%</span>
+                    <span><strong>1000G AMR freq:</strong> 7.5%</span>
+                    <span><strong>1000G PEL freq:</strong> 3.5%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">TNFAIP3 · rs2230926 <small style="font-weight:400; color: var(--muted);">(Lupus &amp; Rheumatoid Arthritis (A20 Phe127Cys))</small></span>
+                    <span class="m-gt">TT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> not provided, benign, likely benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your TT result carries 0 copies of the tested modifier allele (G), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Rare missense variant impairing A20 NF-kB anti-inflammatory braking.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 2.4%</span>
+                    <span><strong>1000G AMR freq:</strong> 7.8%</span>
+                    <span><strong>1000G PEL freq:</strong> 3.5%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">ITGAM · rs1143679 <small style="font-weight:400; color: var(--muted);">(Systemic Lupus (Arg77His))</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 0 copies of the tested modifier allele (A), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Complement-receptor missense variant tied to lupus susceptibility and kidney/skin manifestations.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 13.1%</span>
+                    <span><strong>1000G AMR freq:</strong> 8.9%</span>
+                    <span><strong>1000G PEL freq:</strong> 2.9%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">TYK2 · rs34536443 <small style="font-weight:400; color: var(--muted);">(Pan-Autoimmune Protective Variant (Pro1104Ala))</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Baseline / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign, likely benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 0 copies of the tested modifier allele (C), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">The uncommon C allele dampens TYK2/IL-23/IFN signaling and strongly protects against ankylosing spondylitis, RA, T1D, and lupus. GG is the common baseline.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 2.9%</span>
+                    <span><strong>1000G AMR freq:</strong> 2.0%</span>
+                    <span><strong>1000G PEL freq:</strong> 1.2%</span>
+                  </div>
+                </article>
+              
+              <div class="empty-filter-note" hidden>No markers in this category match the selected filter.</div>
+            </div>
+          </section>
+        
+          <section
+            class="cat-panel"
+            role="tabpanel"
+            id="panel-cancer"
+            aria-labelledby="tab-cancer"
+            hidden
+          >
+            <div class="marker-list">
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">BRCA2 · rs11571833 <small style="font-weight:400; color: var(--muted);">(BRCA2 C-terminal stop variant (Lys3326Ter / K3326*))</small></span>
+                    <span class="m-gt">AT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">ClinVar Benign / Common trait modifier</span>
+                    
+                      <span><strong>ClinVar:</strong> Benign (reviewed by expert panel)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AT result is benign/common — carrying T is NOT a high-risk disease mutation, just a normal trait or tiny statistical shift.</p>
+                  
+                  <p class="m-desc">What this means: ClinVar &amp; the ENIGMA expert panel classify BRCA2 K3326* as Benign—it does NOT cause hereditary BRCA cancer syndrome. Multi-cancer studies note only a tiny statistical shift (~1.2–1.3x). However, because consumer chips skip &gt;99% of BRCA1/2 coding DNA, only clinical sequencing clears strong family cancer history.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 1.1%</span>
+                    <span><strong>1000G AMR freq:</strong> 0.3%</span>
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">CHEK2 · rs17879961 <small style="font-weight:400; color: var(--muted);">(CHEK2 Ile157Thr missense variant)</small></span>
+                    <span class="m-gt">AA</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> Conflicting classifications of pathogenicity; Conflicting classifications of pathogenicity; risk factor</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AA result carries 0 copies of the tested modifier allele (G), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Moderate/low-penetrance CHEK2 missense variant tested on array (distinct from 1100delC, which is not on this array).</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 0.5%</span>
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">APC · rs1801155 <small style="font-weight:400; color: var(--muted);">(APC Ile1307Lys colorectal modifier)</small></span>
+                    <span class="m-gt">TT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> Uncertain significance; Conflicting classifications of pathogenicity; association; risk factor</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your TT result carries 0 copies of the tested modifier allele (A), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Low-penetrance colorectal adenoma/cancer founder modifier (~2x risk in carriers).</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 0)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">HOXB13 · rs138213197 <small style="font-weight:400; color: var(--muted);">(HOXB13 Gly84Glu hereditary prostate variant)</small></span>
+                    <span class="m-gt">CC</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> Pathogenic/Likely pathogenic; association</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CC result carries 0 copies of the tested modifier allele (T), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">European founder variant conferring substantial hereditary prostate cancer risk when present.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 0.1%</span>
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">ATM · rs1801516 <small style="font-weight:400; color: var(--muted);">(ATM Asp1853Asn common missense polymorphism)</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 0 copies of the tested modifier allele (A), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Common benign polymorphism inside ATM (does not test clinical ATM truncations).</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 16.2%</span>
+                    <span><strong>1000G AMR freq:</strong> 9.7%</span>
+                    <span><strong>1000G PEL freq:</strong> 7.1%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">MLH1 · rs1800734 <small style="font-weight:400; color: var(--muted);">(MLH1 promoter -93G&gt;A common polymorphism)</small></span>
+                    <span class="m-gt">AG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Carries 1 common risk modifier</span>
+                    
+                      <span><strong>ClinVar:</strong> Benign (reviewed by expert panel)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AG result carries 1 copy of this common modifier (A) — a mild statistical nudge that most carriers live with symptom-free.</p>
+                  
+                  <p class="m-desc">Common promoter variant in the Lynch syndrome gene MLH1 classified as Benign clinically (minor GWAS modifier only; does not rule out Lynch mutations).</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 26.5%</span>
+                    <span><strong>1000G AMR freq:</strong> 29.7%</span>
+                    <span><strong>1000G PEL freq:</strong> 34.7%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">TP53 · rs1042522 <small style="font-weight:400; color: var(--muted);">(TP53 Pro72Arg common polymorphism)</small></span>
+                    <span class="m-gt">CG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Carries 1 common risk modifier</span>
+                    
+                      <span><strong>ClinVar:</strong> Benign (reviewed by expert panel)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CG result carries 1 copy of this common modifier (C) — a mild statistical nudge that most carriers live with symptom-free.</p>
+                  
+                  <p class="m-desc">What this means: Not a clinical mutation—this is a common normal polymorphism at TP53 codon 72 classified as ClinVar Benign; carrying it does not indicate Li-Fraumeni or hereditary cancer syndrome.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 71.5%</span>
+                    <span><strong>1000G AMR freq:</strong> 68.3%</span>
+                    <span><strong>1000G PEL freq:</strong> 63.5%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">8q24 / MYC region · rs6983267 <small style="font-weight:400; color: var(--muted);">(Colorectal &amp; Prostate common GWAS locus)</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Homozygous common risk modifier (2 copies)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 2 copies of the common modifier allele (G) — usually an everyday immune/autonomic &#39;volume knob&#39;, not a diagnosis.</p>
+                  
+                  <p class="m-desc">The G allele is a very common (~50% EUR, ~60–75% AMR/AFR) intergenic enhancer variant slightly nudging colorectal and prostate GWAS risk (~1.15–1.25x per copy). Common GWAS variants add small increments rather than acting as high-risk mutations.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 2)</span>
+                    <span><strong>1000G EUR freq:</strong> 49.9%</span>
+                    <span><strong>1000G AMR freq:</strong> 55.0%</span>
+                    <span><strong>1000G PEL freq:</strong> 45.3%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">TERT · rs2736100 <small style="font-weight:400; color: var(--muted);">(Telomerase / multi-cancer &amp; telomere length locus)</small></span>
+                    <span class="m-gt">AA</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> uncertain significance, benign, association</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AA result carries 0 copies of the tested modifier allele (C), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Common telomere-maintenance variant in TERT modestly influencing telomere length and common cancer/IPF GWAS associations.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 49.9%</span>
+                    <span><strong>1000G AMR freq:</strong> 42.8%</span>
+                    <span><strong>1000G PEL freq:</strong> 29.4%</span>
+                  </div>
+                </article>
+              
+              <div class="empty-filter-note" hidden>No markers in this category match the selected filter.</div>
+            </div>
+          </section>
+        
+          <section
+            class="cat-panel"
+            role="tabpanel"
+            id="panel-alzheimers"
+            aria-labelledby="tab-alzheimers"
+            hidden
+          >
+            <div class="marker-list">
+              
+                
+                <article class="m-card" data-filter-group="not_tested">
+                  <div class="m-head">
+                    <span class="m-title">APOE · rs429358 <small style="font-weight:400; color: var(--muted);">(Primary APOE e4 determinant (Cys112Arg))</small></span>
+                    <span class="m-gt">NOT ON CHIP</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-gap">Not on chip</span>
+                    
+                      <span><strong>ClinVar:</strong> uncertain significance, not provided, benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your chip skipped rs429358 (APOE) — so this file leaves a blind spot for Primary APOE e4 determinant (Cys112Arg); only targeted lab testing can check it directly.</p>
+                  
+                  <p class="m-desc">What this means: CRITICAL CHIP GAP—MyHeritage did not test rs429358, which is required to call APOE e4 directly. Your chip alone cannot diagnose or rule out APOE e4; only clinical APOE testing can.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: —)</span>
+                    <span><strong>1000G EUR freq:</strong> 15.5%</span>
+                    <span><strong>1000G AMR freq:</strong> 10.4%</span>
+                    <span><strong>1000G PEL freq:</strong> 5.9%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">APOE · rs7412 <small style="font-weight:400; color: var(--muted);">(Primary APOE e2 determinant (Arg158Cys))</small></span>
+                    <span class="m-gt">CC</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Baseline / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign, likely benign, pathogenic</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CC result carries 0 copies of the tested modifier allele (T), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">What this means: Your CC result rules out carrying the rare protective APOE e2 allele, while your three neighboring APOE-cluster proxies all lean away from e4—consistent with typical-risk APOE e3/e3 as the likeliest baseline (unconfirmed clinically).</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 6.3%</span>
+                    <span><strong>1000G AMR freq:</strong> 4.8%</span>
+                    <span><strong>1000G PEL freq:</strong> 0.6%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">APOE (intron 1) · rs769449 <small style="font-weight:400; color: var(--muted);">(Tight APOE e4 linkage proxy)</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 0 copies of the tested modifier allele (A), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Tightly linked in linkage disequilibrium with APOE e4 (especially in European/Admixed American haplotypes). Your GG genotype carries 0 copies of the e4-linked A allele—statistically favoring non-e4 (most likely e3/e3), though proxies are never 100% substitutes for testing rs429358 directly.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 12.3%</span>
+                    <span><strong>1000G AMR freq:</strong> 7.8%</span>
+                    <span><strong>1000G PEL freq:</strong> 4.7%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">APOC1 / APOE cluster · rs4420638 <small style="font-weight:400; color: var(--muted);">(Tight APOE e4 flanking proxy)</small></span>
+                    <span class="m-gt">AA</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> not provided</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AA result carries 0 copies of the tested modifier allele (G), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Another strong flanking proxy for APOE e4 just downstream of APOE. Your AA genotype carries 0 copies of the e4-linked G allele.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 19.8%</span>
+                    <span><strong>1000G AMR freq:</strong> 9.5%</span>
+                    <span><strong>1000G PEL freq:</strong> 5.3%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">TOMM40 / APOE cluster · rs2075650 <small style="font-weight:400; color: var(--muted);">(Upstream APOE/TOMM40 AD &amp; longevity proxy)</small></span>
+                    <span class="m-gt">AA</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AA result carries 0 copies of the tested modifier allele (G), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Upstream flanking SNP often tagging APOE e4 haplotypes in AD and longevity GWAS. Your AA genotype carries 0 copies of the risk-linked G allele.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 13.1%</span>
+                    <span><strong>1000G AMR freq:</strong> 10.5%</span>
+                    <span><strong>1000G PEL freq:</strong> 5.9%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">TREM2 · rs75932628 <small style="font-weight:400; color: var(--muted);">(TREM2 Arg47His late-onset AD risk variant)</small></span>
+                    <span class="m-gt">CC</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> risk factor; Uncertain significance; Likely benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CC result carries 0 copies of the tested modifier allele (T), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Rare microglial variant increasing Alzheimer&#39;s risk ~2–4x when carried. CC means you do not carry this tested TREM2 R47H variant.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 0.5%</span>
+                    <span><strong>1000G AMR freq:</strong> 0.4%</span>
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="protective">
+                  <div class="m-head">
+                    <span class="m-title">SORL1 · rs11218343 <small style="font-weight:400; color: var(--muted);">(SORL1 neuronal sorting GWAS locus)</small></span>
+                    <span class="m-gt">CT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-longevity">Protective allele carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CT result carries 1 protective copy/copies of C, helping nudge baseline risk slightly downward.</p>
+                  
+                  <p class="m-desc">The C allele is modestly protective against late-onset Alzheimer&#39;s in large GWAS consortia; common in East Asian/Indigenous-descended haplotypes (~30%) and ~4% in Europe.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 4.3%</span>
+                    <span><strong>1000G AMR freq:</strong> 5.8%</span>
+                    <span><strong>1000G PEL freq:</strong> 5.3%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">BIN1 · rs6733839 <small style="font-weight:400; color: var(--muted);">(BIN1 (second largest common AD GWAS locus after APOE))</small></span>
+                    <span class="m-gt">CC</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CC result carries 0 copies of the tested modifier allele (T), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">The T allele near BIN1 is the strongest common non-APOE late-onset Alzheimer&#39;s GWAS risk modifier. CC carries 0 copies of the risk-linked T allele.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 38.0%</span>
+                    <span><strong>1000G AMR freq:</strong> 46.2%</span>
+                    <span><strong>1000G PEL freq:</strong> 57.1%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">CR1 · rs6656401 <small style="font-weight:400; color: var(--muted);">(Complement Receptor 1 late-onset AD GWAS locus)</small></span>
+                    <span class="m-gt">AG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Carries 1 common risk modifier</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AG result carries 1 copy of this common modifier (A) — a mild statistical nudge that most carriers live with symptom-free.</p>
+                  
+                  <p class="m-desc">Common complement-pathway GWAS variant modestly influencing beta-amyloid clearance (~1.15–1.20x per A allele).</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 17.4%</span>
+                    <span><strong>1000G AMR freq:</strong> 7.9%</span>
+                    <span><strong>1000G PEL freq:</strong> 4.1%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="protective">
+                  <div class="m-head">
+                    <span class="m-title">CLU · rs11136000 <small style="font-weight:400; color: var(--muted);">(Clusterin (APOJ) late-onset AD GWAS locus)</small></span>
+                    <span class="m-gt">CT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-longevity">Protective allele carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CT result carries 1 protective copy/copies of T, helping nudge baseline risk slightly downward.</p>
+                  
+                  <p class="m-desc">The T allele is modestly associated with reduced late-onset Alzheimer&#39;s GWAS risk.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 38.8%</span>
+                    <span><strong>1000G AMR freq:</strong> 35.7%</span>
+                    <span><strong>1000G PEL freq:</strong> 35.9%</span>
+                  </div>
+                </article>
+              
+              <div class="empty-filter-note" hidden>No markers in this category match the selected filter.</div>
+            </div>
+          </section>
+        
+          <section
+            class="cat-panel"
+            role="tabpanel"
+            id="panel-longevity"
+            aria-labelledby="tab-longevity"
+            hidden
+          >
+            <div class="marker-list">
+              
+                
+                <article class="m-card" data-filter-group="protective">
+                  <div class="m-head">
+                    <span class="m-title">FOXO3 · rs9400239 <small style="font-weight:400; color: var(--muted);">(Human Longevity &amp; Stress-Resistance transcription factor)</small></span>
+                    <span class="m-gt">CT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-longevity">Longevity-associated allele carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CT result carries 1 copy/copies associated with healthy aging (FOXO3), a favorable background trait rather than a guarantee.</p>
+                  
+                  <p class="m-desc">What this means: FOXO3 is one of the strongest replicated longevity genes—carrying T (CT) modestly increases odds of healthy aging into late life via lower chronic inflammation and stronger cellular stress defenses.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 36.8%</span>
+                    <span><strong>1000G AMR freq:</strong> 33.3%</span>
+                    <span><strong>1000G PEL freq:</strong> 27.7%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="protective">
+                  <div class="m-head">
+                    <span class="m-title">CETP · rs5882 <small style="font-weight:400; color: var(--muted);">(Cholesteryl Ester Transfer Protein (Ile405Val) &amp; HDL)</small></span>
+                    <span class="m-gt">AG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-longevity">Longevity-associated allele carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign, association</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AG result carries 1 copy/copies associated with healthy aging (CETP), a favorable background trait rather than a guarantee.</p>
+                  
+                  <p class="m-desc">The G allele (Val405) reduces CETP activity, shifting toward larger HDL/LDL particles and appearing slightly more often in Ashkenazi/diverse centenarian cohorts; common across both European (~32%) and Indigenous/Admixed American (~40%+) populations.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 33.1%</span>
+                    <span><strong>1000G AMR freq:</strong> 40.1%</span>
+                    <span><strong>1000G PEL freq:</strong> 50.0%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="protective">
+                  <div class="m-head">
+                    <span class="m-title">CETP · rs708272 <small style="font-weight:400; color: var(--muted);">(CETP TaqIB HDL-cholesterol modifier)</small></span>
+                    <span class="m-gt">AG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-longevity">Longevity-associated allele carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AG result carries 1 copy/copies associated with healthy aging (CETP), a favorable background trait rather than a guarantee.</p>
+                  
+                  <p class="m-desc">The A (B2) allele tracks lower CETP mass and modestly higher HDL cholesterol.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 42.5%</span>
+                    <span><strong>1000G AMR freq:</strong> 46.2%</span>
+                    <span><strong>1000G PEL freq:</strong> 60.6%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">KLOTHO · rs9536314 <small style="font-weight:400; color: var(--muted);">(KLOTHO KL-VS cognitive &amp; healthy aging variant)</small></span>
+                    <span class="m-gt">TT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Baseline / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your TT result carries 0 copies of the tested modifier allele (G), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Heterozygous TG (KL-VS) is studied for elevated Klotho protein and cognitive resilience; TT is the ~75% baseline genotype.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 19.4%</span>
+                    <span><strong>1000G AMR freq:</strong> 8.2%</span>
+                    <span><strong>1000G PEL freq:</strong> 1.8%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">LPA · rs3798220 <small style="font-weight:400; color: var(--muted);">(Lipoprotein(a) Ile4399Met cardiovascular aging modifier)</small></span>
+                    <span class="m-gt">CT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Carries 1 common risk modifier</span>
+                    
+                      <span><strong>ClinVar:</strong> Benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CT result carries 1 copy of this common modifier (C) — a mild statistical nudge that most carriers live with symptom-free.</p>
+                  
+                  <p class="m-desc">What this means: Blood-test check recommended, not panic! In Europeans rs3798220-C is rare and strongly elevates Lipoprotein(a), whereas in ~60% Indigenous/Latino ancestry it is common (~25–45%) and often neutral. A simple one-time blood Lp(a) test tells you immediately whether yours is actually elevated.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 1.0%</span>
+                    <span><strong>1000G AMR freq:</strong> 21.6%</span>
+                    <span><strong>1000G PEL freq:</strong> 35.3%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">LPA · rs10455872 <small style="font-weight:400; color: var(--muted);">(LPA European high-Lp(a) intronic marker)</small></span>
+                    <span class="m-gt">AA</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AA result carries 0 copies of the tested modifier allele (G), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">Major driver of elevated Lp(a) in Europeans; AA carries 0 copies of the G risk allele.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 7.4%</span>
+                    <span><strong>1000G AMR freq:</strong> 3.3%</span>
+                    <span><strong>1000G PEL freq:</strong> 1.2%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">9p21 (CDKN2B-AS1) · rs1333049 <small style="font-weight:400; color: var(--muted);">(9p21 coronary artery &amp; vascular aging GWAS locus)</small></span>
+                    <span class="m-gt">CG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Carries 1 common risk modifier</span>
+                    
+                      <span><strong>ClinVar:</strong> risk factor</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CG result carries 1 copy of this common modifier (C) — a mild statistical nudge that most carriers live with symptom-free.</p>
+                  
+                  <p class="m-desc">The strongest common non-lipid GWAS region for coronary artery disease and vascular aging; heterozygous CG carries 1 copy of the common C modifier.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 1)</span>
+                    <span><strong>1000G EUR freq:</strong> 47.2%</span>
+                    <span><strong>1000G AMR freq:</strong> 45.5%</span>
+                    <span><strong>1000G PEL freq:</strong> 36.5%</span>
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">CHRNA3 · rs1051730 <small style="font-weight:400; color: var(--muted);">(Nicotine dependence / COPD / smoking longevity locus)</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                      <span><strong>ClinVar:</strong> benign, risk factor</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 0 copies of the tested modifier allele (A), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">GG carries 0 copies of the smoking-heaviness risk allele.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 0)</span>
+                    <span><strong>1000G EUR freq:</strong> 36.9%</span>
+                    <span><strong>1000G AMR freq:</strong> 21.6%</span>
+                    <span><strong>1000G PEL freq:</strong> 6.5%</span>
+                  </div>
+                </article>
+              
+              <div class="empty-filter-note" hidden>No markers in this category match the selected filter.</div>
+            </div>
+          </section>
+        
+          <section
+            class="cat-panel"
+            role="tabpanel"
+            id="panel-sweating"
+            aria-labelledby="tab-sweating"
+            hidden
+          >
+            <div class="marker-list">
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">SCN10A · rs141207048 <small style="font-weight:400; color: var(--muted);">(Primary Idiopathic Hyperhidrosis (NaV1.8 p.R14L rare channelopathy))</small></span>
+                    <span class="m-gt">CC</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CC result carries 0 copies of the tested modifier allele (A), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">What this means: Recent Science Advances research proved rare gain-of-function mutations in SCN10A (NaV1.8) cause hyper-excitable sympathetic sweat-trigger nerves. Your CC result confirms you do NOT carry this tested p.R14L variant, though consumer chips skip nearly all other rare SCN10A, ITPR2, and AQP5 coding mutations.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 0)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="not_tested">
+                  <div class="m-head">
+                    <span class="m-title">PPP1CB / PLB1 · rs56089836 <small style="font-weight:400; color: var(--muted);">(Excessive Sweating GWAS Lead Signal (Chr2p14–p13 eQTL))</small></span>
+                    <span class="m-gt">NOT ON CHIP</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-gap">Not on chip</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your chip skipped rs56089836 (PPP1CB / PLB1) — so this file leaves a blind spot for Excessive Sweating GWAS Lead Signal (Chr2p14–p13 eQTL); only targeted lab testing can check it directly.</p>
+                  
+                  <p class="m-desc">What this means: CHIP BLIND SPOT — rs56089836 is one of the strongest genome-wide GWAS signals (P ~ 1.7e-11) for excessive sweating on chromosome 2, regulating PPP1CB/PLB1 sweat-signaling genes, and MyHeritage&#39;s chip does not test it.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: —)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">EDAR · rs3827760 <small style="font-weight:400; color: var(--muted);">(Eccrine Sweat-Gland Density Variant (Val370Ala))</small></span>
+                    <span class="m-gt">AA</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AA result carries 0 copies of the tested modifier allele (G), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">What this means: The derived G allele increases eccrine (watery cooling) sweat-gland density across Indigenous Americas and East Asia. Your AA genotype means typical baseline sweat-gland count—so heavy sweating is not simply from extra EDAR-driven sweat glands.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 0)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">ABCC11 · rs17822931 <small style="font-weight:400; color: var(--muted);">(Apocrine Underarm Sweat &amp; Odor Transporter)</small></span>
+                    <span class="m-gt">CC</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">ClinVar Benign / Common trait modifier</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CC result is benign/common — carrying C is NOT a high-risk disease mutation, just a normal trait or tiny statistical shift.</p>
+                  
+                  <p class="m-desc">What this means: Your CC genotype gives normal active apocrine underarm secretion (usual in ~85–90% of Europe/Latin America). Apocrine glands produce scent/proteins rather than the watery eccrine sweating that drives primary hyperhidrosis.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 2)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">ADRA2A · rs1800544 <small style="font-weight:400; color: var(--muted);">(Sympathetic Nervous System Brake &amp; ADHD Tone (Alpha-2A Receptor))</small></span>
+                    <span class="m-gt">CG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Carries 1 common risk modifier</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CG result carries 1 copy of this common modifier (G) — a mild statistical nudge that most carriers live with symptom-free.</p>
+                  
+                  <p class="m-desc">What this means: ADRA2A helps brake fight-or-flight sympathetic nerve firing (and is studied in both ADHD and sweat/autonomic tone). Carrying 1 G copy (CG) is common variation—never a hyperhidrosis diagnosis—though ADHD stimulants can amplify sympathetic sweating, while alpha-2 agonists (e.g. guanfacine) turn it down.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 1)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">ADRB2 · rs1042713 <small style="font-weight:400; color: var(--muted);">(Adrenaline / Beta-2 Autonomic Receptor (Arg16Gly))</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Homozygous common risk modifier (2 copies)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 2 copies of the common modifier allele (G) — usually an everyday immune/autonomic &#39;volume knob&#39;, not a diagnosis.</p>
+                  
+                  <p class="m-desc">What this means: Beta-2 adrenergic receptors mediate autonomic adrenaline responses across heart, airways, and sweat signaling. Carrying GG (2 common Gly16 copies) is everyday autonomic variation rather than a clinical cause of hyperhidrosis.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 2)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">ADRB2 · rs1042714 <small style="font-weight:400; color: var(--muted);">(Beta-2 Adrenergic Receptor Response (Gln27Glu))</small></span>
+                    <span class="m-gt">CG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Carries 1 common risk modifier</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CG result carries 1 copy of this common modifier (G) — a mild statistical nudge that most carriers live with symptom-free.</p>
+                  
+                  <p class="m-desc">What this means: Carrying 1 common Glu27 copy (CG) alongside Arg16Gly modestly tunes beta-2 adrenergic receptor desensitization in normal human physiology.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 1)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">SCN10A · rs6795970 <small style="font-weight:400; color: var(--muted);">(NaV1.8 Sensory / Autonomic Nerve Common Variant (Ala1073Val))</small></span>
+                    <span class="m-gt">GG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your GG result carries 0 copies of the tested modifier allele (A), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">What this means: Common coding variant inside the SCN10A nerve sodium-channel gene (distinct from rare hyperhidrosis mutations). Carrying GG (0 copies of A) matches the typical baseline NaV1.8 channel sequence at this tested spot.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 0)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+              <div class="empty-filter-note" hidden>No markers in this category match the selected filter.</div>
+            </div>
+          </section>
+        
+          <section
+            class="cat-panel"
+            role="tabpanel"
+            id="panel-height"
+            aria-labelledby="tab-height"
+            hidden
+          >
+            <div class="marker-list">
+              
+                
+                <article class="m-card" data-filter-group="baseline">
+                  <div class="m-head">
+                    <span class="m-title">FBN1 (E1297G) · rs200342067 <small style="font-weight:400; color: var(--muted);">(Indigenous Americas Major Stature Modifier (Fibrillin-1 E1297G))</small></span>
+                    <span class="m-gt">TT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-benign">Reference / Not carried</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your TT result carries 0 copies of the tested modifier allele (C), matching standard baseline biology at this single spot.</p>
+                  
+                  <p class="m-desc">What this means: The C allele is a common Native American / Latino variant (~4.7% in Peru, up to ~9.7% coastal) with the largest known common effect on height (-2.2 cm per copy; -4.4 cm for CC). Carrying TT avoids this height-lowering variant completely.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 0)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="protective">
+                  <div class="m-head">
+                    <span class="m-title">LCORL / NCAPG · rs6449353 <small style="font-weight:400; color: var(--muted);">(Skeletal Bone Growth &amp; Adult Height Top Locus)</small></span>
+                    <span class="m-gt">TT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-longevity">Tall-stature allele carried (2 copies)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your TT result carries 2 tall-stature copy/copies at LCORL / NCAPG, nudging skeletal growth and adult height upward.</p>
+                  
+                  <p class="m-desc">What this means: One of the strongest replicated height-increasing regions in human skeletal biology; carrying two tall T copies (TT) adds incremental linear growth upward.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> T (your copies: 2)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="protective">
+                  <div class="m-head">
+                    <span class="m-title">IGF1R · rs2871865 <small style="font-weight:400; color: var(--muted);">(Insulin-Like Growth Factor 1 Receptor Stature Locus)</small></span>
+                    <span class="m-gt">CC</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-longevity">Tall-stature allele carried (2 copies)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CC result carries 2 tall-stature copy/copies at IGF1R, nudging skeletal growth and adult height upward.</p>
+                  
+                  <p class="m-desc">What this means: IGF-1 receptor signaling directly drives adolescent long-bone growth. Carrying CC (2 of 2 tall-associated copies) nudges growth-plate signaling upward.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 2)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="protective">
+                  <div class="m-head">
+                    <span class="m-title">HMGA2 · rs1042725 <small style="font-weight:400; color: var(--muted);">(Classic #1 GIANT Consortium Adult Height Locus)</small></span>
+                    <span class="m-gt">CT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-longevity">Tall-stature allele carried (1 copy)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CT result carries 1 tall-stature copy/copies at HMGA2, nudging skeletal growth and adult height upward.</p>
+                  
+                  <p class="m-desc">What this means: The C allele (~0.4 cm per copy) was the very first common human height gene discovered by GWAS; heterozygous CT carries one tall-leaning copy.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 1)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="protective">
+                  <div class="m-head">
+                    <span class="m-title">ZBTB38 · rs724016 <small style="font-weight:400; color: var(--muted);">(Bone &amp; Chondrocyte Growth Factor Stature Locus)</small></span>
+                    <span class="m-gt">AG</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-longevity">Tall-stature allele carried (1 copy)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AG result carries 1 tall-stature copy/copies at ZBTB38, nudging skeletal growth and adult height upward.</p>
+                  
+                  <p class="m-desc">What this means: ZBTB38 regulates bone and cartilage transcription; carrying AG adds one tall-leaning copy alongside your LCORL and IGF1R stack.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> G (your copies: 1)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="protective">
+                  <div class="m-head">
+                    <span class="m-title">CDK6 · rs2282978 <small style="font-weight:400; color: var(--muted);">(Growth-Plate Cell Cycle Regulator (Cyclin-Dependent Kinase 6))</small></span>
+                    <span class="m-gt">CT</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-longevity">Tall-stature allele carried (1 copy)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your CT result carries 1 tall-stature copy/copies at CDK6, nudging skeletal growth and adult height upward.</p>
+                  
+                  <p class="m-desc">What this means: CDK6 controls proliferation of growth-plate chondrocytes before bones fuse in late adolescence; CT carries one tall-leaning copy.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> C (your copies: 1)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="risk_modifier">
+                  <div class="m-head">
+                    <span class="m-title">GDF5 · rs143384 <small style="font-weight:400; color: var(--muted);">(Growth Differentiation Factor 5 (Bone Length &amp; Joint Cartilage))</small></span>
+                    <span class="m-gt">AA</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-notable">Homozygous common risk modifier (2 copies)</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your AA result carries 2 copies of the common modifier allele (A) — usually an everyday immune/autonomic &#39;volume knob&#39;, not a diagnosis.</p>
+                  
+                  <p class="m-desc">What this means: An example of height&#39;s polygenic tug-of-war — GDF5 A slightly lowers bone length (~0.4 cm per copy) and modestly nudges osteoarthritis susceptibility, showing you still came out taller thanks to winning the lottery on other stature loci + recombination.</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: 2)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+                
+                <article class="m-card" data-filter-group="not_tested">
+                  <div class="m-head">
+                    <span class="m-title">STC2 · rs148833559 <small style="font-weight:400; color: var(--muted);">(Rare Stanniocalcin-2 Tall Stature Coding Variant (+2.1 cm))</small></span>
+                    <span class="m-gt">NOT ON CHIP</span>
+                  </div>
+                  <div class="m-sub">
+                    <span class="badge b-gap">Not on chip</span>
+                    
+                  </div>
+                  
+                    <p class="m-meaning">Your chip skipped rs148833559 (STC2) — so this file leaves a blind spot for Rare Stanniocalcin-2 Tall Stature Coding Variant (+2.1 cm); only targeted lab testing can check it directly.</p>
+                  
+                  <p class="m-desc">What this means: CHIP BLIND SPOT — MyHeritage does not test this rare +2.1 cm coding variant (and similarly tests only ~50 scattered probes across FBN1 rather than sequencing Marfan/connective-tissue genes).</p>
+                  <div class="m-meta">
+                    <span><strong>Focus allele:</strong> A (your copies: —)</span>
+                    
+                    
+                    
+                  </div>
+                </article>
+              
+              <div class="empty-filter-note" hidden>No markers in this category match the selected filter.</div>
+            </div>
+          </section>
+        
+      </div>
+    </section>
+
+    <section class="section" id="cancer-coverage" aria-labelledby="cancer-h">
+      <div class="frame">
+        <h2 id="cancer-h">Hereditary Cancer Gene Coverage on This Consumer Chip</h2>
+        <p class="lede">
+          We screened all <strong>406</strong> probes inside 11 major hereditary cancer genes against Ensembl &amp; ClinVar.
+          Even where zero high-penetrance pathogenic alleles were seen, a genotyping chip only tests scattered spots—not the thousands of coding bases clinical sequencing reads.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gene</th>
+                <th>Chr</th>
+                <th>Chip Probes</th>
+                <th>Heterozygous</th>
+                <th>ClinVar Pathogenic Carried</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td><strong>BRCA1</strong></td>
+                  <td>17</td>
+                  <td>41 / 42</td>
+                  <td>8</td>
+                  <td>None detected on tested spots</td>
+                  <td>No ClinVar pathogenic alleles seen at tested probes (chip does not sequence exons)</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>BRCA2</strong></td>
+                  <td>13</td>
+                  <td>82 / 82</td>
+                  <td>3</td>
+                  <td>None detected on tested spots</td>
+                  <td>rs11571833 (BRCA2 K3326*, AT): ClinVar Benign per ENIGMA / minor GWAS modifier</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>TP53</strong></td>
+                  <td>17</td>
+                  <td>15 / 15</td>
+                  <td>1</td>
+                  <td>None detected on tested spots</td>
+                  <td>No ClinVar pathogenic alleles seen at tested probes (chip does not sequence exons)</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>CHEK2</strong></td>
+                  <td>22</td>
+                  <td>17 / 17</td>
+                  <td>2</td>
+                  <td>None detected on tested spots</td>
+                  <td>No ClinVar pathogenic alleles seen at tested probes (chip does not sequence exons)</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>PALB2</strong></td>
+                  <td>16</td>
+                  <td>19 / 19</td>
+                  <td>2</td>
+                  <td>None detected on tested spots</td>
+                  <td>No ClinVar pathogenic alleles seen at tested probes (chip does not sequence exons)</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>ATM</strong></td>
+                  <td>11</td>
+                  <td>57 / 57</td>
+                  <td>0</td>
+                  <td>None detected on tested spots</td>
+                  <td>No ClinVar pathogenic alleles seen at tested probes (chip does not sequence exons)</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>MLH1</strong></td>
+                  <td>3</td>
+                  <td>21 / 21</td>
+                  <td>1</td>
+                  <td>None detected on tested spots</td>
+                  <td>No ClinVar pathogenic alleles seen at tested probes (chip does not sequence exons)</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>MSH2</strong></td>
+                  <td>2</td>
+                  <td>70 / 70</td>
+                  <td>7</td>
+                  <td>None detected on tested spots</td>
+                  <td>No ClinVar pathogenic alleles seen at tested probes (chip does not sequence exons)</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>MSH6</strong></td>
+                  <td>2</td>
+                  <td>17 / 17</td>
+                  <td>1</td>
+                  <td>None detected on tested spots</td>
+                  <td>No ClinVar pathogenic alleles seen at tested probes (chip does not sequence exons)</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>APC</strong></td>
+                  <td>5</td>
+                  <td>47 / 47</td>
+                  <td>0</td>
+                  <td>None detected on tested spots</td>
+                  <td>No ClinVar pathogenic alleles seen at tested probes (chip does not sequence exons)</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>MUTYH</strong></td>
+                  <td>1</td>
+                  <td>19 / 19</td>
+                  <td>0</td>
+                  <td>None detected on tested spots</td>
+                  <td>No ClinVar pathogenic alleles seen at tested probes (chip does not sequence exons)</td>
+                </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="apoe" aria-labelledby="apoe-h">
+      <div class="frame">
+        <h2 id="apoe-h">Alzheimer's &amp; APOE Region Assessment</h2>
+        <div class="apoe-box">
+          <h3>APOE e4 SNP (rs429358) Missing from Chip — Proxies Lean Away from APOE e4</h3>
+          <p>MyHeritage did not genotype rs429358 (the APOE e4 determinant), so APOE status cannot be definitively diagnosed from this file. However, rs7412=CC rules out APOE e2, and all three flanking APOE-cluster linkage proxies tested on your chip carry zero e4-tagged alleles (rs769449=GG, rs4420638=AA, rs2075650=AA). Only clinical APOE genotyping confirms exact status.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist" aria-labelledby="check-h">
+      <div class="frame">
+        <h2 id="check-h">Practical Next Steps to Discuss With a Doctor or Genetic Counselor</h2>
+        <ol class="check-list">
+          
+            <li>Hereditary cancer family history: Share who in your family had which cancer(s) and at what ages with your doctor or a certified genetic counselor to decide if a clinical hereditary cancer panel (e.g., Invitae/Ambry/Color full-gene sequencing + deletion/duplication) or earlier routine screenings (colonoscopy/mammogram/PSA) makes sense.</li>
+          
+            <li>Joints &amp; autoimmune history (AS / arthritis / T1D / lupus): Genetics alone never diagnoses autoimmune disease—most carriers of STAT4/CTLA4/HLA-DR3 stay healthy. If you ever experience persistent inflammatory morning back stiffness/enthesitis or joint swelling, a rheumatologist uses clinical bloodwork (like true HLA-B27 typing, CRP/ESR, ANA/CCP) and imaging, not consumer SNPs.</li>
+          
+            <li>Cardiometabolic check given LPA rs3798220 (CT): Because rs3798220-C has different predictive power in ~60% Indigenous Americas vs European backgrounds, ask for a one-time clinical Lipoprotein(a) [Lp(a)] blood test alongside routine A1c/lipids.</li>
+          
+            <li>Dementia prevention &amp; APOE: Vascular health, blood pressure control, sleep, exercise, and hearing care protect cognitive longevity regardless of genetics. Only pursue direct clinical APOE testing if recommended with genetic counseling.</li>
+          
+            <li>Excessive sweating (hyperhidrosis) evaluation: Mention whether sweating began in childhood/teens in focal areas (palms/soles/axillae) vs. generalized or starting around ADHD stimulant medications. A primary-care visit can rule out secondary causes quickly (TSH/free T4 thyroid panel, CBC, HbA1c), while dermatology offers prescription aluminum chloride, topical glycopyrronium wipes, iontophoresis, Botox, or oral anticholinergics/alpha-2 options.</li>
+          
+            <li>Tall stature &amp; joint context: Proportionate polygenic tallness from height GWAS alleles is benign; mention joint hypermobility, spine curvature, or Marfan-like chest/lens features only if physically present (since chips probe 50 scattered FBN1 spots rather than sequencing rare connective-tissue mutations).</li>
+          
+        </ol>
+      </div>
+    </section>
+
+    
+      <section class="section" id="sources" aria-labelledby="sources-h">
+        <div class="frame">
+          <h2 id="sources-h">Peer-Reviewed PubMed References</h2>
+          <ul class="refs-list">
+            
+              <li>
+                <span class="ref-topic">BRCA2 K3326* cancer risk</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/37129948/" target="_blank" rel="noopener noreferrer">PMID 37129948</a>:
+                BRCA2 Germline Mutations Identify Gastric Cancers Responsive to PARP Inhibitors. (Cancer research, 2023)
+              </li>
+            
+              <li>
+                <span class="ref-topic">BRCA2 K3326* cancer risk</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/29767749/" target="_blank" rel="noopener noreferrer">PMID 29767749</a>:
+                Association of BRCA2 K3326* With Small Cell Lung Cancer and Squamous Cell Cancer of the Skin. (Journal of the National Cancer Institute, 2018)
+              </li>
+            
+              <li>
+                <span class="ref-topic">HLA-DR3 / rs2187668 in T1D &amp; Lupus</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/37625876/" target="_blank" rel="noopener noreferrer">PMID 37625876</a>:
+                A fast, cheap, and easy protocol for celiac disease HLA haplotype typing using buccal swabs. (Methods in cell biology, 2023)
+              </li>
+            
+              <li>
+                <span class="ref-topic">HLA-DR3 / rs2187668 in T1D &amp; Lupus</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/25827949/" target="_blank" rel="noopener noreferrer">PMID 25827949</a>:
+                Genome-wide association study identifies new susceptibility loci for cutaneous lupus erythematosus. (Experimental dermatology, 2015)
+              </li>
+            
+              <li>
+                <span class="ref-topic">ERAP1 rs30187 in Ankylosing Spondylitis</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/31984677/" target="_blank" rel="noopener noreferrer">PMID 31984677</a>:
+                Association of rs27044 and rs30187 polymorphisms in endoplasmic reticulum aminopeptidase 1 gene and ankylosing spondylitis susceptibility: A meta-analysis. (International journal of rheumatic diseases, 2020)
+              </li>
+            
+              <li>
+                <span class="ref-topic">ERAP1 rs30187 in Ankylosing Spondylitis</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/21877190/" target="_blank" rel="noopener noreferrer">PMID 21877190</a>:
+                Associations between ERAP1 polymorphisms and ankylosing spondylitis susceptibility: a meta-analysis. (Inflammation research : official journal of the European Histamine Research Society ... [et al.], 2011)
+              </li>
+            
+              <li>
+                <span class="ref-topic">CTLA4 &amp; STAT4 &amp; BLK in Autoimmune Arthritis/Lupus/T1D</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/22714917/" target="_blank" rel="noopener noreferrer">PMID 22714917</a>:
+                Association of STAT4 rs7574865 polymorphism with autoimmune diseases: a meta-analysis. (Molecular biology reports, 2012)
+              </li>
+            
+              <li>
+                <span class="ref-topic">CTLA4 &amp; STAT4 &amp; BLK in Autoimmune Arthritis/Lupus/T1D</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/30505369/" target="_blank" rel="noopener noreferrer">PMID 30505369</a>:
+                Association Between STAT4 rs7574865 Polymorphism and Rheumatoid Arthritis: Debate Unresolved. (The open rheumatology journal, 2018)
+              </li>
+            
+              <li>
+                <span class="ref-topic">APOE proxies rs769449 &amp; rs4420638</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/35250029/" target="_blank" rel="noopener noreferrer">PMID 35250029</a>:
+                Genome-wide association study identifies APOE locus influencing plasma p-tau181 levels. (Journal of human genetics, 2022)
+              </li>
+            
+              <li>
+                <span class="ref-topic">APOE proxies rs769449 &amp; rs4420638</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/32913026/" target="_blank" rel="noopener noreferrer">PMID 32913026</a>:
+                Association of common genetic variants with brain microbleeds: A genome-wide association study. (Neurology, 2020)
+              </li>
+            
+              <li>
+                <span class="ref-topic">LPA rs3798220 Hispanic &amp; Indigenous Americas Lp(a)</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/36175048/" target="_blank" rel="noopener noreferrer">PMID 36175048</a>:
+                Aspirin for Primary Prevention of Cardiovascular Events in Relation to Lipoprotein(a) Genotypes. (Journal of the American College of Cardiology, 2022)
+              </li>
+            
+              <li>
+                <span class="ref-topic">LPA rs3798220 Hispanic &amp; Indigenous Americas Lp(a)</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/20032323/" target="_blank" rel="noopener noreferrer">PMID 20032323</a>:
+                Genetic variants associated with Lp(a) lipoprotein level and coronary disease. (The New England journal of medicine, 2009)
+              </li>
+            
+              <li>
+                <span class="ref-topic">FOXO3 &amp; CETP in human longevity</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/34436732/" target="_blank" rel="noopener noreferrer">PMID 34436732</a>:
+                Extreme longevity variants at the FOXO3 locus may moderate FOXO3 isoform levels. (GeroScience, 2022)
+              </li>
+            
+              <li>
+                <span class="ref-topic">FOXO3 &amp; CETP in human longevity</span> —
+                <a href="https://pubmed.ncbi.nlm.nih.gov/39567526/" target="_blank" rel="noopener noreferrer">PMID 39567526</a>:
+                Genetic variants associated with longevity in long-living Indians. (npj aging, 2024)
+              </li>
+            
+          </ul>
+        </div>
+      </section>
+    
+  </main>
+
+  <footer>
+    <div class="frame">
+      <p><strong>Non-clinical educational report:</strong> NON-CLINICAL RESEARCH &amp; EDUCATIONAL DISCLAIMER: Consumer genotyping array data (such as MyHeritage MHv1.0 / Illumina GSA raw data) is NOT clinical-grade, has not been clinically validated, and CANNOT be used to diagnose medical conditions, assess clinical disease risk, or guide medical treatment or medication decisions. All QC metrics, trait summaries, and annotations from ClinVar, dbSNP, gnomAD, Ensembl, OpenTargets, and AlphaGenome are provided strictly for personal exploration, education, and research. Consult a qualified healthcare professional or certified genetic counselor for medical advice.</p>
+      <p>Generated locally on 2026-12-08 02:20 UTC from output/dna_export_23andme_grch38.txt.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+      var fBtns = Array.prototype.slice.call(document.querySelectorAll('.f-btn'));
+      var fExp = document.getElementById('filter-explainer');
+      var activeFilter = 'all';
+
+      var filterMessages = {
+        all: '<strong>Showing All Markers:</strong> Complete view across your chip—carried common risk modifiers, protective/longevity genes, baseline 0-copy markers, and untested chip blind spots.',
+        risk_modifier: '<strong>What Common Risk Modifiers mean for you:</strong> These are everyday population variants you carry (1 or 2 copies) that gently nudge biological pathways—like immune sensitivity or sympathetic nerve tone. Almost none cause disease alone, and several (like BLK or LPA) are completely normal high-frequency alleles in Indigenous/Latino ancestry.',
+        protective: '<strong>What Protective, Longevity &amp; Tall markers mean for you:</strong> Favorable, healthy-aging, or tall-stature alleles you carry (such as FOXO3, CETP, or LCORL/IGF1R) nudging aging resilience or skeletal growth upward.',
+        baseline: '<strong>What Not Carried / Baseline means for you:</strong> At these tested spots you inherited zero copies of the studied modifier allele. Caution: in hyper-variable regions like HLA-B27 or rare sweating/cancer genes, a 0-copy tag does not clinically rule out the condition.',
+        not_tested: '<strong>What Chip Blind Spots mean for you:</strong> Important markers that MyHeritage simply omitted from the chip (like APOE ε4 rs429358 or chr2 excessive-sweating rs56089836). A blank here means unknown, not negative.'
+      };
+
+      function refreshFilters() {
+        var activePanel = panels.find(function (p) { return !p.hidden; });
+        if (!activePanel) return;
+        var cards = Array.prototype.slice.call(activePanel.querySelectorAll('.m-card'));
+        var counts = { all: cards.length, risk_modifier: 0, protective: 0, baseline: 0, not_tested: 0 };
+        var visible = 0;
+        cards.forEach(function (card) {
+          var fg = card.dataset.filterGroup || 'baseline';
+          if (counts.hasOwnProperty(fg)) counts[fg] += 1;
+          var show = (activeFilter === 'all' || fg === activeFilter);
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        fBtns.forEach(function (btn) {
+          var f = btn.dataset.filter;
+          btn.classList.toggle('is-active', f === activeFilter);
+          var badge = btn.querySelector('.f-count');
+          if (badge && counts.hasOwnProperty(f)) badge.textContent = counts[f];
+        });
+        var emptyNote = activePanel.querySelector('.empty-filter-note');
+        if (emptyNote) emptyNote.hidden = (visible > 0);
+        if (fExp && filterMessages[activeFilter]) fExp.innerHTML = filterMessages[activeFilter];
+      }
+
+      if (!tabs.length) return;
+      function activate(tab, focusTab) {
+        tabs.forEach(function (t) {
+          var sel = t === tab;
+          t.setAttribute('aria-selected', sel ? 'true' : 'false');
+          t.setAttribute('tabindex', sel ? '0' : '-1');
+        });
+        panels.forEach(function (p) {
+          p.hidden = (p.id !== tab.getAttribute('aria-controls'));
+        });
+        refreshFilters();
+        if (focusTab) tab.focus();
+      }
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () { activate(tab, false); });
+        tab.addEventListener('keydown', function (ev) {
+          if (ev.key === 'ArrowRight') { ev.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+          else if (ev.key === 'ArrowLeft') { ev.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        });
+      });
+      fBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.dataset.filter || 'all';
+          refreshFilters();
+        });
+      });
+      refreshFilters();
+    })();
+  </script>
+</body>
+</html>
