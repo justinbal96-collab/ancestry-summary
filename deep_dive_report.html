@@ -1,0 +1,2641 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Polygenic Scores, Archaic DNA &amp; Genome Structure — Local DNA Report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --line: #e2e8f0;
+      --tint: #f1f5f9;
+      --teal: #0f766e;
+      --indigo: #2563eb;
+      --plum: #7c3aed;
+      --amber: #d97706;
+      --emerald: #059669;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .04);
+      --radius: 16px;
+      --display: Georgia, "Times New Roman", serif;
+      --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-padding-top: 5rem; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 15.5px/1.6 var(--body); -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--indigo); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+    h1, h2, h3, h4, p, ul, ol { margin: 0; }
+    h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.025em; }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.15; }
+    .frame { max-width: 70rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.25rem); }
+    .skip { position: absolute; z-index: 30; top: .75rem; left: .75rem; padding: .65rem 1rem; background: var(--card); border-radius: 8px; transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+
+    /* Unified Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 4rem; flex-wrap: wrap; padding-block: .4rem;
+    }
+    .brand-group { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1rem; color: var(--ink); }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--indigo));
+    }
+    .privacy-pill {
+      font-size: .76rem; font-weight: 600; color: var(--teal);
+      background: #ecfdf5; border: 1px solid #a7f3d0; padding: .2rem .6rem; border-radius: 999px;
+    }
+    .nav-links { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+    .nav-pill {
+      padding: .42rem .85rem; border-radius: 999px; font-size: .88rem; font-weight: 600;
+      color: var(--muted); transition: background .15s, color .15s;
+    }
+    .nav-pill:hover { background: var(--tint); color: var(--ink); text-decoration: none; }
+    .nav-pill.active { background: var(--ink); color: #ffffff; }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(2.25rem, 5vw, 3.5rem);
+      background: radial-gradient(circle at 82% 18%, rgba(124, 58, 237, .28), transparent 45%),
+                  radial-gradient(circle at 20% 85%, rgba(15, 118, 110, .28), transparent 45%),
+                  linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+    }
+    .eyebrow {
+      font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+      color: #5eead4; margin-bottom: .6rem;
+    }
+    .hero h1 { font-size: clamp(2.05rem, 4.4vw, 3.1rem); line-height: 1.08; max-width: 24ch; color: #ffffff; }
+    .hero-lead { margin-top: .85rem; max-width: 64ch; color: #cbd5e1; font-size: 1.02rem; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.3rem; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .15);
+      padding: .42rem .85rem; border-radius: 999px; font-size: .88rem; font-weight: 600; color: #f8fafc;
+    }
+
+    .subnav {
+      background: var(--card); border-bottom: 1px solid var(--line);
+      padding-block: .55rem; font-size: .86rem;
+    }
+    .subnav .frame { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
+    .subnav a { color: var(--muted); font-weight: 600; }
+    .subnav a:hover { color: var(--ink); }
+
+    .banner-note {
+      background: #eff6ff; border-bottom: 1px solid #bfdbfe;
+      padding-block: .8rem; font-size: .91rem; color: #1e3a8a;
+    }
+
+    .section { padding-block: clamp(2.1rem, 4vw, 3.2rem); }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 1.35rem; }
+    .section-sub { margin-top: .45rem; color: var(--muted); max-width: 68ch; }
+
+    /* PGS Grid */
+    .pgs-grid { display: grid; gap: 1.15rem; }
+    .pgs-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.3rem 1.4rem;
+    }
+    .pgs-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .75rem; }
+    .pgs-kicker { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--indigo); }
+    .pgs-title { font-size: 1.2rem; font-weight: 750; color: var(--ink); }
+    .pgs-meta { font-size: .8rem; color: var(--soft); }
+    .pgs-gauge-wrap { margin-block: .85rem .45rem; }
+    .pgs-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .6rem .8rem; }
+    .pgs-chip {
+      font-size: .81rem; font-weight: 650; padding: .28rem .7rem; border-radius: 999px;
+      background: var(--tint); color: var(--ink); border: 1px solid var(--line);
+    }
+    .pgs-chip.is-primary { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .pgs-shift {
+      padding: .6rem .85rem; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a;
+      color: #78350f; font-size: .86rem; margin-bottom: .65rem;
+    }
+    .pgs-interp { font-size: .94rem; color: var(--muted); }
+    .pgs-snps { margin-top: .75rem; font-size: .84rem; color: var(--muted); }
+    .pgs-snps summary { cursor: pointer; font-weight: 650; color: var(--indigo); }
+    .snp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .8rem; margin-top: .6rem; }
+    .snp-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: .7rem .85rem; }
+    .snp-box h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--soft); margin-bottom: .4rem; }
+    .snp-line { display: flex; justify-content: space-between; font-size: .82rem; padding: .2rem 0; border-top: 1px solid #e2e8f0; }
+    .snp-line:first-of-type { border-top: 0; }
+
+    /* Filters & Marker Grids (Archaic / Andean) */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .45rem;
+      margin-bottom: 1.1rem; padding: .6rem .85rem;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    }
+    .f-btn {
+      appearance: none; cursor: pointer; background: var(--tint); color: var(--muted); border: 0;
+      border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .84rem; font-weight: 650;
+    }
+    .f-btn.is-active { background: var(--ink); color: #ffffff; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 1rem; }
+    .m-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1.15rem 1.25rem; display: flex; flex-direction: column; gap: .5rem;
+    }
+    .m-top { display: flex; justify-content: space-between; align-items: start; gap: .5rem; }
+    .m-title { font-weight: 750; font-size: 1.02rem; }
+    .m-gt {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .84rem;
+      font-weight: 700; background: #eff6ff; color: var(--indigo); padding: .15rem .55rem; border-radius: 8px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+    .status-pill {
+      font-size: .76rem; font-weight: 700; padding: .18rem .58rem; border-radius: 999px;
+      background: #f1f5f9; color: var(--muted);
+    }
+    .status-pill.has-copies { background: #f3e8ff; color: #6b21a8; }
+    .status-pill.has-andean { background: #ecfdf5; color: #065f46; }
+    .freq-strip {
+      display: flex; flex-wrap: wrap; gap: .4rem .85rem; font-size: .79rem; color: var(--soft);
+      background: #f8fafc; padding: .42rem .65rem; border-radius: 8px; font-variant-numeric: tabular-nums;
+    }
+    .m-meaning { font-size: .92rem; color: var(--ink); font-weight: 550; }
+    .m-desc { font-size: .85rem; color: var(--muted); }
+    .m-cit { font-size: .77rem; color: var(--soft); margin-top: auto; padding-top: .25rem; }
+    .g-nick { font-weight: 600; color: var(--teal); }
+    .block-does, .block-you { font-size: .88rem; line-height: 1.55; }
+    .block-does { color: var(--muted); }
+    .block-does strong, .block-you strong {
+      display: block; font-size: .72rem; font-weight: 750; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--soft); margin-bottom: .15rem;
+    }
+    .block-you {
+      background: #f0fdfa; border-left: 4px solid var(--teal); border-radius: 8px;
+      padding: .6rem .8rem; color: var(--ink); font-weight: 550;
+    }
+    .block-you strong { color: var(--teal); }
+    .dental-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-bottom: 1.4rem; }
+    .dental-note {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius);
+      padding: 1.05rem 1.2rem; display: flex; flex-direction: column; gap: .45rem;
+    }
+    .dental-note h3 { font-size: 1rem; font-weight: 750; color: #78350f; }
+    .dental-note p { font-size: .88rem; color: #57534e; }
+    .dental-note .dn-gene { color: var(--ink); font-weight: 550; border-top: 1px dashed #fcd34d; padding-top: .45rem; }
+    .steps-box {
+      margin-top: 1.25rem; padding: 1rem 1.2rem; border-radius: 12px; background: #eff6ff;
+      border: 1px solid #bfdbfe; color: #1e3a8a; font-size: .9rem;
+    }
+    .steps-box ul { margin: .45rem 0 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+
+    /* ROH Section */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: .85rem; margin-bottom: 1.25rem; }
+    .kpi-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      box-shadow: var(--shadow); padding: 1rem 1.1rem;
+    }
+    .kpi-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); }
+    .kpi-val { font-family: var(--display); font-size: 1.65rem; color: var(--ink); margin-top: .15rem; }
+    .roh-layout { display: grid; grid-template-columns: 1.4fr .85fr; gap: 1.25rem; align-items: start; }
+    .roh-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1.25rem;
+    }
+    .chr-row {
+      display: grid; grid-template-columns: 52px 1fr 48px; align-items: center; gap: .6rem;
+      margin-bottom: .42rem; font-size: .82rem;
+    }
+    .chr-lbl { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .chr-track { position: relative; height: 12px; background: transparent; }
+    .chr-body {
+      height: 100%; border-radius: 999px; background: #e2e8f0; position: relative; overflow: hidden;
+    }
+    .roh-tract {
+      position: absolute; top: 0; bottom: 0; background: var(--indigo); cursor: pointer;
+      min-width: 4px; border-radius: 2px; transition: opacity .15s;
+    }
+    .roh-tract.is-med { background: var(--plum); }
+    .roh-tract.is-long { background: #dc2626; }
+    .roh-tract:hover { opacity: .75; }
+    .roh-inspector {
+      position: sticky; top: 5rem; background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem;
+    }
+    .roh-list { display: grid; gap: .4rem; margin-top: .8rem; max-height: 19rem; overflow-y: auto; }
+    .roh-item {
+      display: flex; justify-content: space-between; font-size: .83rem; padding: .4rem .6rem;
+      border-radius: 8px; background: #f8fafc; border: 1px solid var(--line); cursor: pointer;
+    }
+    .roh-item:hover, .roh-item.is-hot { border-color: var(--indigo); background: #eff6ff; }
+    .caveat-box {
+      margin-top: 1rem; padding: .75rem 1rem; border-radius: 10px; background: #f8fafc;
+      border: 1px solid var(--line); font-size: .86rem; color: var(--muted);
+    }
+
+    footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; font-size: .84rem; color: var(--soft); }
+    @media (max-width: 54rem) {
+      .roh-layout { grid-template-columns: 1fr; }
+      .roh-inspector { position: static; }
+    }
+    @media print {
+      .topbar, .skip, .filter-bar { display: none !important; }
+      .hero { background: #fff; color: #000; border-bottom: 2px solid #000; }
+      .hero h1, .hero-lead { color: #000; }
+    }
+
+
+    @media (max-width: 42rem) {
+      .topbar { position: static; }
+      .topbar-inner { min-height: 0; gap: .4rem; padding-block: .5rem; }
+      .nav-links {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .2rem .4rem; width: 100%; max-width: 100%; overflow: visible; padding: 0;
+      }
+      .nav-pill {
+        display: flex; align-items: center; justify-content: center; min-height: 44px;
+        padding: .35rem .5rem; text-align: center; line-height: 1.25;
+      }
+      .hero h1 { font-size: clamp(1.875rem, 7.3vw, 2.6rem); }
+      .tab-btn, .f-btn { min-height: 44px; max-width: 100%; }
+      .parents-grid, .sym-grid, .cards-grid, .dental-notes, .snp-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pgs-card, .surface-card, .parent-card { min-width: 0; overflow-wrap: anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <div class="brand-group">
+        <span class="brand"><span class="brand-dot"></span> Your Genome Explorer</span>
+      </div>
+      <nav class="nav-links" aria-label="Genome Reports">
+        <a class="nav-pill" href="ancestry_report.html">Ancestry Composition</a>
+        <a class="nav-pill" href="parental_roots.html">Paternal &amp; Maternal Roots</a>
+        <a class="nav-pill" href="family_history_report.html">Family Health</a>
+        <a class="nav-pill active" aria-current="page" href="deep_dive_report.html">Polygenic &amp; Archaic</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="frame">
+      <div class="eyebrow">Multi-Gene Traits · Ancient DNA · Andean Roots · Chromosome Scan</div>
+      <h1>Deeper Clues Hidden in Your DNA</h1>
+      <p class="hero-lead">
+        Going beyond single genes: how hundreds of DNA spots add up for height, blood sugar, cholesterol, blood pressure, and sleep —
+        plus ancient Neandertal &amp; Denisovan genes you inherited, Andean mountain adaptations, and a scan of all 22 chromosomes.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">5 Multi-Gene Trait Scores</span>
+        <span class="hero-pill">7 / 14 Ancient DNA Spots Carried</span>
+        <span class="hero-pill">9 Andean Mountain Genes</span>
+        <span class="hero-pill">12 Short Matching Stretches (0 Long)</span>
+        <span class="hero-pill">Dental: 14 Tooth &amp; Jaw Genes Checked</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="Page sections">
+    <div class="frame">
+      <span style="color: var(--soft); font-weight: 700;">Jump to:</span>
+      <a href="#pgs">Multi-Gene Trait Scores</a>
+      <a href="#archaic">Ancient Neandertal &amp; Denisovan DNA</a>
+      <a href="#andean">Andean Mountain Genes</a>
+      <a href="#dental">Teeth, Enamel &amp; Jaw</a>
+      <a href="#roh">Matching Chromosome Stretches</a>
+    </div>
+  </nav>
+
+  <div class="banner-note">
+    <div class="frame">
+      <strong>How to read these scores:</strong> Most online DNA scorecards compare everyone to a European-only group, which can skew results if you have Latin American roots. Here, your main score (teal dot) is compared to people with a <strong>similar Latin American &amp; European mix</strong>. Everything here is educational — not a medical diagnosis.
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="section" id="pgs" aria-labelledby="pgs-heading">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="pgs-heading">1. Multi-Gene Trait Scores</h2>
+          <p class="section-sub">
+            Traits like height, blood sugar, and sleep aren't decided by one gene — they're the combined nudge of hundreds of DNA spots. The <strong>solid teal dot</strong> shows where you sit compared to people with a similar mixed background; the <strong>dashed blue ring</strong> shows where a European-only chart would place you.
+          </p>
+        </div>
+
+        <div class="pgs-grid">
+          
+            <article class="pgs-card">
+              <div class="pgs-top">
+                <div>
+                  <div class="pgs-kicker">Anthropometric Trait</div>
+                  <h3 class="pgs-title">Adult Height (Polygenic)</h3>
+                </div>
+                <div class="pgs-meta">
+                  Based on 244 independent DNA spots · Study: Xie T 2020 (PMID 32527150) (PGS000297)
+                </div>
+              </div>
+
+              <div class="pgs-gauge-wrap">
+                <svg viewBox="0 0 600 44" style="width: 100%; max-width: 600px; height: auto; display: block;" role="img" aria-label="Adult Height (Polygenic) percentile 93.8 vs EUR 95.8">
+                  <defs>
+                    <linearGradient id="g-height" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.35"/>
+                      <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.35"/>
+                    </linearGradient>
+                  </defs>
+                  <text x="12" y="12" font-size="10" fill="#64748b">Lower (0th)</text>
+                  <text x="300" y="12" text-anchor="middle" font-size="10" fill="#64748b">Average (50th)</text>
+                  <text x="588" y="12" text-anchor="end" font-size="10" fill="#64748b">Higher (100th)</text>
+                  <rect x="12" y="18" width="576" height="10" rx="5" fill="url(#g-height)"/>
+                  <line x1="300" y1="15" x2="300" y2="31" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2"/>
+                  
+                  
+                  <circle cx="563.8" cy="23" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-dasharray="2,1.5">
+                    <title>Compared to Europeans only: 96th percentile</title>
+                  </circle>
+                  <circle cx="552.3" cy="23" r="7.5" fill="#0f766e" stroke="#ffffff" stroke-width="2">
+                    <title>Compared to your ancestry mix: 94th percentile</title>
+                  </circle>
+                  <text x="12" y="42" font-size="10" fill="#0f766e" font-weight="700">● Matched to Your Mix: 94th</text>
+                  <text x="240" y="42" font-size="10" fill="#2563eb">◌ European-only chart: 96th</text>
+                </svg>
+              </div>
+
+              <div class="pgs-chips">
+                <span class="pgs-chip is-primary">Matched to Your Mix: 94th %ile</span>
+                <span class="pgs-chip">Andean (Peru): 92th</span>
+                <span class="pgs-chip">Latin America: 96th</span>
+                <span class="pgs-chip">Europe: 96th</span>
+              </div>
+
+              <p class="pgs-interp" style="color: var(--ink); font-weight: 550; margin-bottom: .6rem;">Looking at 244 height-related DNA spots together, your genetics land at the 94th percentile — much higher than average (top ~20%). That means you inherited more tall-leaning DNA than about 94 out of 100 people with a similar background, which fits right in with being several inches taller than your parents.</p>
+              <div class="pgs-shift">Good consistency: whether compared to a Latin American + European mix (94th percentile) or a European group (96th percentile), your score lands in almost the same spot.</div>
+
+              
+                <details class="pgs-snps">
+                  <summary>See the biggest individual DNA spots behind this score</summary>
+                  <div class="snp-cols">
+                    <div class="snp-box">
+                      <h4>Biggest Nudges Upward (taller stature)</h4>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs12214804</strong> (your letters: CC)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.124</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs757608</strong> (your letters: AA)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.058</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs4369779</strong> (your letters: CC)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.051</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs4896582</strong> (your letters: GG)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.051</span>
+                        </div>
+                      
+                    </div>
+                    <div class="snp-box">
+                      <h4>Biggest Nudges Downward</h4>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs11722554</strong> (your letters: AG)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.044</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs1265097</strong> (your letters: AC)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.039</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs2724475</strong> (your letters: CC)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.038</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs3791679</strong> (your letters: AG)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.037</span>
+                        </div>
+                      
+                    </div>
+                  </div>
+                </details>
+              
+            </article>
+          
+            <article class="pgs-card">
+              <div class="pgs-top">
+                <div>
+                  <div class="pgs-kicker">Metabolic</div>
+                  <h3 class="pgs-title">Type 2 Diabetes Risk Pathways</h3>
+                </div>
+                <div class="pgs-meta">
+                  Based on 154 independent DNA spots · Study: Mahajan A 2018 (PMID 30297969) (PGS000036)
+                </div>
+              </div>
+
+              <div class="pgs-gauge-wrap">
+                <svg viewBox="0 0 600 44" style="width: 100%; max-width: 600px; height: auto; display: block;" role="img" aria-label="Type 2 Diabetes Risk Pathways percentile 49.2 vs EUR 49.6">
+                  <defs>
+                    <linearGradient id="g-t2d" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.35"/>
+                      <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.35"/>
+                    </linearGradient>
+                  </defs>
+                  <text x="12" y="12" font-size="10" fill="#64748b">Lower (0th)</text>
+                  <text x="300" y="12" text-anchor="middle" font-size="10" fill="#64748b">Average (50th)</text>
+                  <text x="588" y="12" text-anchor="end" font-size="10" fill="#64748b">Higher (100th)</text>
+                  <rect x="12" y="18" width="576" height="10" rx="5" fill="url(#g-t2d)"/>
+                  <line x1="300" y1="15" x2="300" y2="31" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2"/>
+                  
+                  
+                  <circle cx="297.7" cy="23" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-dasharray="2,1.5">
+                    <title>Compared to Europeans only: 50th percentile</title>
+                  </circle>
+                  <circle cx="295.4" cy="23" r="7.5" fill="#0f766e" stroke="#ffffff" stroke-width="2">
+                    <title>Compared to your ancestry mix: 49th percentile</title>
+                  </circle>
+                  <text x="12" y="42" font-size="10" fill="#0f766e" font-weight="700">● Matched to Your Mix: 49th</text>
+                  <text x="240" y="42" font-size="10" fill="#2563eb">◌ European-only chart: 50th</text>
+                </svg>
+              </div>
+
+              <div class="pgs-chips">
+                <span class="pgs-chip is-primary">Matched to Your Mix: 49th %ile</span>
+                <span class="pgs-chip">Andean (Peru): 46th</span>
+                <span class="pgs-chip">Latin America: 53th</span>
+                <span class="pgs-chip">Europe: 50th</span>
+              </div>
+
+              <p class="pgs-interp" style="color: var(--ink); font-weight: 550; margin-bottom: .6rem;">Looking at 154 blood-sugar and diabetes DNA spots together, your overall score is at the 49th percentile — right in the middle (typical average). Your broad polygenic background looks typical, so your main blood-sugar clues are the specific liver and late-eating genes (SLC16A11 &amp; MTNR1B) rather than a high genome-wide score. Lifestyle and routine blood tests matter much more.</p>
+              <div class="pgs-shift">Good consistency: whether compared to a Latin American + European mix (49th percentile) or a European group (50th percentile), your score lands in almost the same spot.</div>
+
+              
+                <details class="pgs-snps">
+                  <summary>See the biggest individual DNA spots behind this score</summary>
+                  <div class="snp-cols">
+                    <div class="snp-box">
+                      <h4>Biggest Nudges Upward (higher polygenic T2D susceptibility)</h4>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs77366070</strong> (your letters: CT)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.118</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs116237807</strong> (your letters: CT)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.115</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs78738611</strong> (your letters: AG)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.113</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs4475000</strong> (your letters: CT)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.102</span>
+                        </div>
+                      
+                    </div>
+                    <div class="snp-box">
+                      <h4>Biggest Nudges Downward</h4>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs117389855</strong> (your letters: AG)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.128</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs9940128</strong> (your letters: GG)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.062</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs9368219</strong> (your letters: CC)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.054</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs117287341</strong> (your letters: TT)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.044</span>
+                        </div>
+                      
+                    </div>
+                  </div>
+                </details>
+              
+            </article>
+          
+            <article class="pgs-card">
+              <div class="pgs-top">
+                <div>
+                  <div class="pgs-kicker">Cardiometabolic Lipids</div>
+                  <h3 class="pgs-title">LDL Cholesterol Propensity</h3>
+                </div>
+                <div class="pgs-meta">
+                  Based on 155 independent DNA spots · Study: Trinder M 2019 (PMID 31694394) (PGS004915)
+                </div>
+              </div>
+
+              <div class="pgs-gauge-wrap">
+                <svg viewBox="0 0 600 44" style="width: 100%; max-width: 600px; height: auto; display: block;" role="img" aria-label="LDL Cholesterol Propensity percentile 33.1 vs EUR 28.1">
+                  <defs>
+                    <linearGradient id="g-ldl" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.35"/>
+                      <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.35"/>
+                    </linearGradient>
+                  </defs>
+                  <text x="12" y="12" font-size="10" fill="#64748b">Lower (0th)</text>
+                  <text x="300" y="12" text-anchor="middle" font-size="10" fill="#64748b">Average (50th)</text>
+                  <text x="588" y="12" text-anchor="end" font-size="10" fill="#64748b">Higher (100th)</text>
+                  <rect x="12" y="18" width="576" height="10" rx="5" fill="url(#g-ldl)"/>
+                  <line x1="300" y1="15" x2="300" y2="31" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2"/>
+                  
+                  
+                  <circle cx="173.9" cy="23" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-dasharray="2,1.5">
+                    <title>Compared to Europeans only: 28th percentile</title>
+                  </circle>
+                  <circle cx="202.7" cy="23" r="7.5" fill="#0f766e" stroke="#ffffff" stroke-width="2">
+                    <title>Compared to your ancestry mix: 33th percentile</title>
+                  </circle>
+                  <text x="12" y="42" font-size="10" fill="#0f766e" font-weight="700">● Matched to Your Mix: 33th</text>
+                  <text x="240" y="42" font-size="10" fill="#2563eb">◌ European-only chart: 28th</text>
+                </svg>
+              </div>
+
+              <div class="pgs-chips">
+                <span class="pgs-chip is-primary">Matched to Your Mix: 33th %ile</span>
+                <span class="pgs-chip">Andean (Peru): 34th</span>
+                <span class="pgs-chip">Latin America: 35th</span>
+                <span class="pgs-chip">Europe: 28th</span>
+              </div>
+
+              <p class="pgs-interp" style="color: var(--ink); font-weight: 550; margin-bottom: .6rem;">Looking at 155 cholesterol-related DNA spots together, your genetic tendency for LDL (&#39;bad&#39;) cholesterol is at the 33th percentile — a bit lower than average. That is mildly reassuring, though real blood cholesterol tests and diet are what actually count.</p>
+              <div class="pgs-shift">Good consistency: whether compared to a Latin American + European mix (33th percentile) or a European group (28th percentile), your score lands in almost the same spot.</div>
+
+              
+                <details class="pgs-snps">
+                  <summary>See the biggest individual DNA spots behind this score</summary>
+                  <div class="snp-cols">
+                    <div class="snp-box">
+                      <h4>Biggest Nudges Upward (higher LDL cholesterol propensity)</h4>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs629301</strong> (your letters: TT)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.069</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs1169288</strong> (your letters: CC)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.048</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs2479409</strong> (your letters: GG)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.039</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs6511720</strong> (your letters: GG)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.030</span>
+                        </div>
+                      
+                    </div>
+                    <div class="snp-box">
+                      <h4>Biggest Nudges Downward</h4>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs2328223</strong> (your letters: AA)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.074</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs1367117</strong> (your letters: GG)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.056</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs3757354</strong> (your letters: TT)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.045</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs4420638</strong> (your letters: AA)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.039</span>
+                        </div>
+                      
+                    </div>
+                  </div>
+                </details>
+              
+            </article>
+          
+            <article class="pgs-card">
+              <div class="pgs-top">
+                <div>
+                  <div class="pgs-kicker">Cardiovascular</div>
+                  <h3 class="pgs-title">Systolic Blood Pressure Propensity</h3>
+                </div>
+                <div class="pgs-meta">
+                  Based on 142 independent DNA spots · Study: Xie T 2020 (PMID 32527150) (PGS000301)
+                </div>
+              </div>
+
+              <div class="pgs-gauge-wrap">
+                <svg viewBox="0 0 600 44" style="width: 100%; max-width: 600px; height: auto; display: block;" role="img" aria-label="Systolic Blood Pressure Propensity percentile 51.2 vs EUR 59.6">
+                  <defs>
+                    <linearGradient id="g-sbp" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.35"/>
+                      <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.35"/>
+                    </linearGradient>
+                  </defs>
+                  <text x="12" y="12" font-size="10" fill="#64748b">Lower (0th)</text>
+                  <text x="300" y="12" text-anchor="middle" font-size="10" fill="#64748b">Average (50th)</text>
+                  <text x="588" y="12" text-anchor="end" font-size="10" fill="#64748b">Higher (100th)</text>
+                  <rect x="12" y="18" width="576" height="10" rx="5" fill="url(#g-sbp)"/>
+                  <line x1="300" y1="15" x2="300" y2="31" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2"/>
+                  
+                  
+                  <circle cx="355.3" cy="23" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-dasharray="2,1.5">
+                    <title>Compared to Europeans only: 60th percentile</title>
+                  </circle>
+                  <circle cx="306.9" cy="23" r="7.5" fill="#0f766e" stroke="#ffffff" stroke-width="2">
+                    <title>Compared to your ancestry mix: 51th percentile</title>
+                  </circle>
+                  <text x="12" y="42" font-size="10" fill="#0f766e" font-weight="700">● Matched to Your Mix: 51th</text>
+                  <text x="240" y="42" font-size="10" fill="#2563eb">◌ European-only chart: 60th</text>
+                </svg>
+              </div>
+
+              <div class="pgs-chips">
+                <span class="pgs-chip is-primary">Matched to Your Mix: 51th %ile</span>
+                <span class="pgs-chip">Andean (Peru): 48th</span>
+                <span class="pgs-chip">Latin America: 54th</span>
+                <span class="pgs-chip">Europe: 60th</span>
+              </div>
+
+              <p class="pgs-interp" style="color: var(--ink); font-weight: 550; margin-bottom: .6rem;">Looking at 142 blood-pressure DNA spots together, your genetic starting point is at the 51th percentile — right in the middle (typical average). Nothing stands out as genetically elevated here; normal checkups and everyday habits drive blood pressure far more.</p>
+              <div class="pgs-shift">Good consistency: whether compared to a Latin American + European mix (51th percentile) or a European group (60th percentile), your score lands in almost the same spot.</div>
+
+              
+                <details class="pgs-snps">
+                  <summary>See the biggest individual DNA spots behind this score</summary>
+                  <div class="snp-cols">
+                    <div class="snp-box">
+                      <h4>Biggest Nudges Upward (higher systolic blood pressure propensity)</h4>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs6015450</strong> (your letters: AG)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.572</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs11191548</strong> (your letters: TT)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.519</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs880315</strong> (your letters: CC)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.483</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs73099903</strong> (your letters: CT)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.386</span>
+                        </div>
+                      
+                    </div>
+                    <div class="snp-box">
+                      <h4>Biggest Nudges Downward</h4>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs17249754</strong> (your letters: AG)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.626</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs167479</strong> (your letters: TT)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.373</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs1446468</strong> (your letters: TT)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.362</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs1458038</strong> (your letters: CC)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.361</span>
+                        </div>
+                      
+                    </div>
+                  </div>
+                </details>
+              
+            </article>
+          
+            <article class="pgs-card">
+              <div class="pgs-top">
+                <div>
+                  <div class="pgs-kicker">Sleep &amp; Circadian</div>
+                  <h3 class="pgs-title">Morning vs. Evening Chronotype</h3>
+                </div>
+                <div class="pgs-meta">
+                  Based on 247 independent DNA spots · Study: Tanigawa Y 2022 (PMID 35324888) (PGS001055)
+                </div>
+              </div>
+
+              <div class="pgs-gauge-wrap">
+                <svg viewBox="0 0 600 44" style="width: 100%; max-width: 600px; height: auto; display: block;" role="img" aria-label="Morning vs. Evening Chronotype percentile 31.6 vs EUR 38.7">
+                  <defs>
+                    <linearGradient id="g-chronotype" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.35"/>
+                      <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.35"/>
+                    </linearGradient>
+                  </defs>
+                  <text x="12" y="12" font-size="10" fill="#64748b">Lower (0th)</text>
+                  <text x="300" y="12" text-anchor="middle" font-size="10" fill="#64748b">Average (50th)</text>
+                  <text x="588" y="12" text-anchor="end" font-size="10" fill="#64748b">Higher (100th)</text>
+                  <rect x="12" y="18" width="576" height="10" rx="5" fill="url(#g-chronotype)"/>
+                  <line x1="300" y1="15" x2="300" y2="31" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2"/>
+                  
+                  
+                  <circle cx="234.9" cy="23" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-dasharray="2,1.5">
+                    <title>Compared to Europeans only: 39th percentile</title>
+                  </circle>
+                  <circle cx="194.0" cy="23" r="7.5" fill="#0f766e" stroke="#ffffff" stroke-width="2">
+                    <title>Compared to your ancestry mix: 32th percentile</title>
+                  </circle>
+                  <text x="12" y="42" font-size="10" fill="#0f766e" font-weight="700">● Matched to Your Mix: 32th</text>
+                  <text x="240" y="42" font-size="10" fill="#2563eb">◌ European-only chart: 39th</text>
+                </svg>
+              </div>
+
+              <div class="pgs-chips">
+                <span class="pgs-chip is-primary">Matched to Your Mix: 32th %ile</span>
+                <span class="pgs-chip">Andean (Peru): 25th</span>
+                <span class="pgs-chip">Latin America: 35th</span>
+                <span class="pgs-chip">Europe: 39th</span>
+              </div>
+
+              <p class="pgs-interp" style="color: var(--ink); font-weight: 550; margin-bottom: .6rem;">Looking at 247 body-clock DNA spots together, you score at the 32th percentile toward being a late night owl — a bit lower than average. In plain terms, your genes lean slightly toward an earlier / morning-person rhythm rather than staying up late.</p>
+              <div class="pgs-shift">Good consistency: whether compared to a Latin American + European mix (32th percentile) or a European group (39th percentile), your score lands in almost the same spot.</div>
+
+              
+                <details class="pgs-snps">
+                  <summary>See the biggest individual DNA spots behind this score</summary>
+                  <div class="snp-cols">
+                    <div class="snp-box">
+                      <h4>Biggest Nudges Upward (evening-person (night-owl) propensity)</h4>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs10512472</strong> (your letters: CC)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.017</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs157580</strong> (your letters: GG)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.010</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs7946</strong> (your letters: TT)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.008</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs1421085</strong> (your letters: TT)</span>
+                          <span style="color: var(--teal); font-weight: 700;">+0.007</span>
+                        </div>
+                      
+                    </div>
+                    <div class="snp-box">
+                      <h4>Biggest Nudges Downward</h4>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs1127732</strong> (your letters: TT)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.008</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs6575793</strong> (your letters: CC)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.007</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs13294</strong> (your letters: AG)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.006</span>
+                        </div>
+                      
+                        <div class="snp-line">
+                          <span><strong>rs903770</strong> (your letters: AG)</span>
+                          <span style="color: var(--indigo); font-weight: 700;">-0.006</span>
+                        </div>
+                      
+                    </div>
+                  </div>
+                </details>
+              
+            </article>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="archaic" aria-labelledby="archaic-heading">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="archaic-heading">2. Ancient Neandertal &amp; Denisovan DNA You Inherited</h2>
+          <p class="section-sub">
+            Tens of thousands of years ago, early humans mixed with Neandertals and Denisovans, and everyone with roots outside Africa still carries ~2% of that DNA. Out of 14 well-known ancient spots your test checks, you carry ancient copies at <strong>7 spots</strong>.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter archaic markers">
+          <button type="button" class="f-btn is-active" data-arch-filter="all">All (15)</button>
+          <button type="button" class="f-btn" data-arch-filter="carried">Only Ancient Copies You Carry</button>
+          <button type="button" class="f-btn" data-arch-filter="Metabolism & Cold">Metabolism &amp; Cold</button>
+          <button type="button" class="f-btn" data-arch-filter="Immunity">Immunity</button>
+          <button type="button" class="f-btn" data-arch-filter="Skin, Pain & Hormones">Skin, Pain &amp; Hormones</button>
+        </div>
+
+        <div class="cards-grid">
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Metabolism &amp; Cold"
+              data-carried="yes"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">SLC16A11 <span class="g-nick">(The Liver Fat &amp; Sugar Gatekeeper)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Neandertal · Metabolism &amp; Cold · rs13342232</div>
+                </div>
+                <span class="m-gt">AG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-copies">1 Ancient Copy</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>This gene builds a small transporter &#39;door&#39; on the surface of liver cells that helps move fuel and fat-building molecules in and out. The Neandertal version, which is very common across the Americas (~46% in Peru vs. ~2% in Europe), makes that door work a little differently, nudging how much fat the liver stores and slightly raising Type 2 diabetes risk. Think of it as a gatekeeper that tends to let a bit more fat-building material through.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited 1 ancient Neandertal copy from one parent (AG). It nudges Type 2 diabetes risk up slightly, so limiting excess added sugars and getting routine blood-sugar checks pays off.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (G) is:</span>
+                <span>Africa 38%</span>
+                <span>Europe 2%</span>
+                <span>Andes (Peru) 46%</span>
+              </div>
+              <span class="m-cit">Study: SIGMA Consortium, Nature 2014</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Metabolism &amp; Cold"
+              data-carried="yes"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">SLC16A11 <span class="g-nick">(The Gatekeeper&#39;s Neandertal Fingerprint #2)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Neandertal · Metabolism &amp; Cold · rs75493593</div>
+                </div>
+                <span class="m-gt">GT</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-copies">1 Ancient Copy</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>A second DNA spot on the same liver gatekeeper gene. It is almost never seen in Africa (0.3%) but is common in Peru (~44%), so it works like a fingerprint showing that the Neandertal version of the gene is present.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited 1 ancient Neandertal copy from one parent (GT). Confirms whether you inherited that intact Neandertal stretch from one parent.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (T) is:</span>
+                <span>Africa 0%</span>
+                <span>Europe 2%</span>
+                <span>Andes (Peru) 44%</span>
+              </div>
+              <span class="m-cit">Study: SIGMA Consortium, Nature 2014</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Metabolism &amp; Cold"
+              data-carried="yes"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">SLC16A11 <span class="g-nick">(The Gatekeeper&#39;s Neandertal Fingerprint #3)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Neandertal · Metabolism &amp; Cold · rs117767867</div>
+                </div>
+                <span class="m-gt">CT</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-copies">1 Ancient Copy</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>A third spot on the same liver gatekeeper gene, with the same pattern (0.3% in Africa, ~44% in Peru). When all three spots agree, it is strong evidence you inherited the whole Neandertal stretch.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited 1 ancient Neandertal copy from one parent (CT). Locks in confirmation of the same Neandertal stretch alongside the two spots above.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (T) is:</span>
+                <span>Africa 0%</span>
+                <span>Europe 2%</span>
+                <span>Andes (Peru) 44%</span>
+              </div>
+              <span class="m-cit">Study: SIGMA Consortium, Nature 2014</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Immunity"
+              data-carried="yes"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">TLR1 / TLR6 / TLR10 <span class="g-nick">(The Immune System&#39;s Smoke Detectors)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Neandertal · Immunity · rs4833095</div>
+                </div>
+                <span class="m-gt">CT</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-copies">1 Ancient Copy</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>These genes build Toll-like receptors, sensors on the surface of your immune cells that act like smoke detectors for bacteria and fungi. Neandertal versions were passed on because they helped early humans fight local germs, with a trade-off: slightly more reactive alarms, which is linked to seasonal allergies.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited 1 ancient Neandertal copy from one parent (CT). Tunes how strongly your immune system reacts to everyday microbes and allergens.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (T) is:</span>
+                <span>Africa 12%</span>
+                <span>Europe 72%</span>
+                <span>Andes (Peru) 49%</span>
+              </div>
+              <span class="m-cit">Study: Dannemann et al., AJHG 2016</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Immunity"
+              data-carried="yes"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">TLR10 / TLR1 <span class="g-nick">(The Allergy &amp; Sinus Sensor Partner)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Neandertal · Immunity · rs2101521</div>
+                </div>
+                <span class="m-gt">AG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-copies">1 Ancient Copy</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>A second spot in the same smoke-detector cluster. TLR10 acts like the group&#39;s volume control, calming immune reactions, and this region is linked to allergy and sinus sensitivity.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited 1 ancient Neandertal copy from one parent (AG). Works alongside rs4833095 in your immune system&#39;s germ-and-allergy sensor group.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (G) is:</span>
+                <span>Africa 34%</span>
+                <span>Europe 74%</span>
+                <span>Andes (Peru) 52%</span>
+              </div>
+              <span class="m-cit">Study: Dannemann et al., AJHG 2016</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Immunity"
+              data-carried="no"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">MUC19 <span class="g-nick">(The Protective Mucus Shield)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Denisovan / Neandertal · Immunity · rs11564258</div>
+                </div>
+                <span class="m-gt">GG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">Modern Human Version (0 Ancient)</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>MUC19 makes mucins, the thick, slippery proteins in the mucus that coats the lining of your airways, gut, and eyes. Think of it as a sticky shield that traps germs before they reach your cells. A version from ancient Denisovans (passed along through Neandertals) became common in Indigenous Americans, suggesting it helped with local germs or diet.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You have the standard modern-human version here (GG, 0 ancient copies). Helps protect the lining of your airways and digestive tract.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (A) is:</span>
+                <span>Africa 0%</span>
+                <span>Europe 2%</span>
+                <span>Andes (Peru) 22%</span>
+              </div>
+              <span class="m-cit">Study: Villanea et al., Science 2025</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Immunity"
+              data-carried="no"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">MUC19 <span class="g-nick">(The Mucus Shield&#39;s Partner Spot)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Denisovan / Neandertal · Immunity · rs11175593</div>
+                </div>
+                <span class="m-gt">CC</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">Modern Human Version (0 Ancient)</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>Another spot on the same mucus-shield region, used here to double-check whether the ancient version is present.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You have the standard modern-human version here (CC, 0 ancient copies). Checks the same protective lining region as rs11564258.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (T) is:</span>
+                <span>Africa 0%</span>
+                <span>Europe 2%</span>
+                <span>Andes (Peru) 22%</span>
+              </div>
+              <span class="m-cit">Study: Villanea et al., Science 2025</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Metabolism &amp; Cold"
+              data-carried="yes"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">TBX15 <span class="g-nick">(The Fat &amp; Heat Switch)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Denisovan / Archaic · Metabolism &amp; Cold · rs984222</div>
+                </div>
+                <span class="m-gt">CG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-copies">1 Ancient Copy</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>This gene acts as a &#34;master switch&#34; (transcription factor) that helps control how your body develops brown and beige fat. Unlike regular white fat (which stores calories), brown fat is specialized to burn energy and generate body heat—essentially acting as your body&#39;s internal space heater. TBX15 also influences body-fat distribution (such as waist-to-hip ratio) and skeletal development.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited 1 ancient Denisovan / Archaic copy from one parent (CG). Part of an ancient cold-climate energy and fat-storage adaptation.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (G) is:</span>
+                <span>Africa 39%</span>
+                <span>Europe 61%</span>
+                <span>Andes (Peru) 67%</span>
+              </div>
+              <span class="m-cit">Study: Racimo et al., Mol Biol Evol 2017</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Metabolism &amp; Cold"
+              data-carried="yes"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">WARS2 <span class="g-nick">(The Mitochondrial Helper)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Denisovan / Archaic · Metabolism &amp; Cold · rs2645294</div>
+                </div>
+                <span class="m-gt">TT</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-copies">2 Ancient Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>This gene produces an enzyme needed inside your mitochondria (the energy-producing power plants of your cells). Because heat-generating brown fat is packed with mitochondria, WARS2 works closely with TBX15 to support cellular energy and heat production.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited the ancient Denisovan / Archaic version from both parents (TT). Tracks the same cold-climate energy and body-fat gene region.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (T) is:</span>
+                <span>Africa 61%</span>
+                <span>Europe 57%</span>
+                <span>Andes (Peru) 91%</span>
+              </div>
+              <span class="m-cit">Study: Racimo et al., Mol Biol Evol 2017</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Immunity"
+              data-carried="no"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">OAS1 / OAS3 <span class="g-nick">(The Virus-Shredding Alarm Crew)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Neandertal · Immunity · rs2660</div>
+                </div>
+                <span class="m-gt">AA</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">Modern Human Version (0 Ancient)</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>These genes build enzymes that sit inside your cells and sound the alarm when they detect the genetic material of an RNA virus. Once triggered, they switch on a cellular shredder (RNase L) that chops up viral RNA so the virus can&#39;t copy itself. The Neandertal version of this cluster has been linked to a milder course of severe COVID-19.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You have the standard modern-human version here (AA, 0 ancient copies). Affects how quickly your cells chop up certain invading RNA viruses.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (G) is:</span>
+                <span>Africa 3%</span>
+                <span>Europe 34%</span>
+                <span>Andes (Peru) 8%</span>
+              </div>
+              <span class="m-cit">Study: Zeberg &amp; Pääbo, PNAS 2021</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Immunity"
+              data-carried="no"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">OAS3 <span class="g-nick">(The Alarm Crew&#39;s Partner Spot)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Neandertal · Immunity · rs10735079</div>
+                </div>
+                <span class="m-gt">AA</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">Modern Human Version (0 Ancient)</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>A second spot in the same virus-shredding cluster, used here to cross-check whether the Neandertal version is present.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You have the standard modern-human version here (AA, 0 ancient copies). Confirms the same virus-defense region as rs2660.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (G) is:</span>
+                <span>Africa 19%</span>
+                <span>Europe 36%</span>
+                <span>Andes (Peru) 9%</span>
+              </div>
+              <span class="m-cit">Study: Zeberg &amp; Pääbo, PNAS 2021</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Immunity"
+              data-carried="no"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">STAT2 <span class="g-nick">(The Antiviral Messenger Relay)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Neandertal · Immunity · rs2066807</div>
+                </div>
+                <span class="m-gt">CC</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">Modern Human Version (0 Ancient)</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>STAT2 carries &#39;we&#39;re under attack&#39; signals (interferon) from the surface of your cell straight to its control center, where antiviral defenses get switched on. Think of it as the messenger that runs the distress call to headquarters. A Neandertal version of this messenger is carried by a small share of people today (~6–7%).</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You have the standard modern-human version here (CC, 0 ancient copies). Helps coordinate your body&#39;s early response to viral infections.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (G) is:</span>
+                <span>Africa 0%</span>
+                <span>Europe 7%</span>
+                <span>Andes (Peru) 6%</span>
+              </div>
+              <span class="m-cit">Study: Mendez et al., AJHG 2012</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Skin, Pain &amp; Hormones"
+              data-carried="no"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">SCN9A <span class="g-nick">(The Pain-Nerve Volume Knob)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Neandertal · Skin, Pain &amp; Hormones · rs6746030</div>
+                </div>
+                <span class="m-gt">GG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">Modern Human Version (0 Ancient)</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>SCN9A builds Nav1.7, a tiny electrical gate on your pain-sensing nerves. It works like a volume knob: the more easily the gate opens, the more strongly a pain signal fires toward your brain.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You have the standard modern-human version here (GG, 0 ancient copies). Sets a typical baseline pain-nerve threshold when you have GG.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (A) is:</span>
+                <span>Africa 10%</span>
+                <span>Europe 13%</span>
+                <span>Andes (Peru) 7%</span>
+              </div>
+              <span class="m-cit">Study: Zeberg et al., Current Biology 2020</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Skin, Pain &amp; Hormones"
+              data-carried="no"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">SCN9A <span class="g-nick">(The Pain-Nerve Volume Knob — Spot #2)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Neandertal · Skin, Pain &amp; Hormones · rs12478318</div>
+                </div>
+                <span class="m-gt">--</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">No-Call (--)</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>A second Neandertal spot on the same pain gate. It is much more common in the Americas (~24% in Peru) than in Africa (nearly 0%), and has been linked to slightly lower pain thresholds.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>Your DNA test couldn&#39;t read this spot (--). If your DNA test shows &#39;--&#39;, the chip simply couldn&#39;t read this spot.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (G) is:</span>
+                <span>Africa 0%</span>
+                <span>Europe —</span>
+                <span>Andes (Peru) 24%</span>
+              </div>
+              <span class="m-cit">Study: Zeberg et al., Current Biology 2020</span>
+            </article>
+          
+            <article
+              class="m-card arch-card"
+              data-domain="Skin, Pain &amp; Hormones"
+              data-carried="no"
+            >
+              <div class="m-top">
+                <div>
+                  <div class="m-title">PGR <span class="g-nick">(The Hormone Docking Station)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Neandertal · Skin, Pain &amp; Hormones · rs1042838</div>
+                </div>
+                <span class="m-gt">CC</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">Modern Human Version (0 Ancient)</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>PGR builds the progesterone receptor, a docking station inside cells that listens for progesterone signals and relays the message to your genes. A Neandertal version (the &#39;PROGINS&#39; type) is carried by roughly 1 in 5 Europeans and about 1 in 10 Peruvians.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You have the standard modern-human version here (CC, 0 ancient copies). Most people with CC simply have the standard modern-human version.</div>
+              <div class="freq-strip">
+                <span>How common this ancient letter (A) is:</span>
+                <span>Africa 1%</span>
+                <span>Europe 18%</span>
+                <span>Andes (Peru) 10%</span>
+              </div>
+              <span class="m-cit">Study: Zeberg et al., Mol Biol Evol 2020</span>
+            </article>
+          
+        </div>
+
+        <div class="caveat-box">Why there&#39;s no single &#39;% Neandertal&#39; number here: consumer DNA tests only check selected spots rather than reading all 3 billion DNA letters. Most people with European or Indigenous American roots carry around 1.8–2.5% Neandertal DNA overall; this panel highlights the best-understood ancient genes your test can actually see.</div>
+      </div>
+    </section>
+
+    <section class="section" id="andean" aria-labelledby="andean-heading">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="andean-heading">3. Andean Mountain &amp; High-Altitude Genes</h2>
+          <p class="section-sub">
+            Living in the high Andes for thousands of years favored gene versions that help blood vessels, oxygen sensing, and muscle energy work well in thinner air. Out of 11 mountain-pathway spots on your test, you carry Andean-common versions at <strong>9 spots</strong> (4 inherited from both parents).
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          
+            <article class="m-card">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">PRKAA1 <span class="g-nick">(The Low-Oxygen Energy Manager)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Energy &amp; Blood Flow · rs1345778</div>
+                </div>
+                <span class="m-gt">AA</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">2 of 2 Andean-Common Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>PRKAA1 builds a cellular fuel gauge (called AMPK) that senses when cells are running low on energy and adjusts how they use fuel and how blood vessels widen. In thin mountain air, this gauge helps keep energy and blood flow steady. It is one of the best-known Andean altitude-adaptation genes.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited the Andean-common version from both parents (AA). Supports steady cellular energy and blood flow in lower-oxygen environments.</div>
+              <div class="freq-strip">
+                <span>How common this version (A) is:</span>
+                <span>Andes (Peru) <strong>82%</strong></span>
+                <span>Europe 74%</span>
+                <span>Africa 55%</span>
+              </div>
+              <span class="m-cit">Study: Bigham et al., PLoS Genet 2010</span>
+            </article>
+          
+            <article class="m-card">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">EDNRA <span class="g-nick">(The Blood-Vessel Tightening Valve)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Blood Vessel Control · rs1878406</div>
+                </div>
+                <span class="m-gt">CT</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">1 of 2 Andean-Common Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>EDNRA builds a receptor on blood-vessel walls that responds to endothelin, a signal that tells vessels to tighten. Think of it as a valve that controls how snug your blood vessels squeeze, which matters for blood pressure and blood flow in low-oxygen air.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited 1 Andean-common copy and 1 other copy (CT). Helps regulate blood-vessel tightness and circulation under thin mountain air.</div>
+              <div class="freq-strip">
+                <span>How common this version (C) is:</span>
+                <span>Andes (Peru) <strong>86%</strong></span>
+                <span>Europe 85%</span>
+                <span>Africa 80%</span>
+              </div>
+              <span class="m-cit">Study: Bigham et al., PLoS Genet 2010</span>
+            </article>
+          
+            <article class="m-card">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">EDNRA <span class="g-nick">(The Tightening Valve&#39;s Partner Spot)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Blood Vessel Control · rs6841581</div>
+                </div>
+                <span class="m-gt">AG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">1 of 2 Andean-Common Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>A second spot in the same valve region, used here to confirm which version of the Andean-common stretch you carry.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited 1 Andean-common copy and 1 other copy (AG). Works alongside rs1878406 to keep blood-vessel tone steady.</div>
+              <div class="freq-strip">
+                <span>How common this version (G) is:</span>
+                <span>Andes (Peru) <strong>86%</strong></span>
+                <span>Europe 85%</span>
+                <span>Africa 70%</span>
+              </div>
+              <span class="m-cit">Study: Bigham et al., PLoS Genet 2010</span>
+            </article>
+          
+            <article class="m-card">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">EGLN1 <span class="g-nick">(The Body&#39;s Master Oxygen Sensor)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Oxygen Sensing · rs480902</div>
+                </div>
+                <span class="m-gt">CT</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">1 of 2 Andean-Common Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>EGLN1 builds PHD2, an oxygen meter inside your cells. When oxygen is plentiful it keeps your &#39;low-oxygen alarm&#39; (called HIF) switched off; when oxygen drops, it lets the alarm ring so your body makes more red blood cells and adjusts its energy use.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited 1 Andean-common copy and 1 other copy (CT). Having CT (one Andean-common copy, one European-common copy) is a neat snapshot of your mixed heritage.</div>
+              <div class="freq-strip">
+                <span>How common this version (T) is:</span>
+                <span>Andes (Peru) <strong>63%</strong></span>
+                <span>Europe 22%</span>
+                <span>Africa 61%</span>
+              </div>
+              <span class="m-cit">Study: Bigham et al., PLoS Genet 2010; Brutsaert 2019</span>
+            </article>
+          
+            <article class="m-card">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">EPAS1 <span class="g-nick">(The High-Altitude Oxygen Switch)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Oxygen Sensing · rs7589621</div>
+                </div>
+                <span class="m-gt">GG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">2 of 2 Andean-Common Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>EPAS1 builds HIF-2α, the dimmer switch that the oxygen meter (EGLN1) controls. It turns up genes that make red blood cells and manage blood flow when oxygen is low.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited the Andean-common version from both parents (GG). Part of your body&#39;s core oxygen-adjustment system.</div>
+              <div class="freq-strip">
+                <span>How common this version (G) is:</span>
+                <span>Andes (Peru) <strong>63%</strong></span>
+                <span>Europe 71%</span>
+                <span>Africa 59%</span>
+              </div>
+              <span class="m-cit">Study: Crawford et al., Sci Adv 2017</span>
+            </article>
+          
+            <article class="m-card">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">NOS2 <span class="g-nick">(The Lung Blood-Flow Widener)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Lung Blood Flow · rs2297518</div>
+                </div>
+                <span class="m-gt">AG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">1 of 2 Andean-Common Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>NOS2 makes an enzyme that produces nitric oxide, a gas that tells blood-vessel walls to relax and widen. In the lungs, that helps oxygen move into your blood more easily.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited 1 Andean-common copy and 1 other copy (AG). Supports smooth oxygen transfer in the lungs during high altitude or hard exercise.</div>
+              <div class="freq-strip">
+                <span>How common this version (G) is:</span>
+                <span>Andes (Peru) <strong>94%</strong></span>
+                <span>Europe 77%</span>
+                <span>Africa 87%</span>
+              </div>
+              <span class="m-cit">Study: Bigham et al., PLoS Genet 2010</span>
+            </article>
+          
+            <article class="m-card">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">TBX5 <span class="g-nick">(The Heart Builder &amp; Rhythm Guide)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Heart Adaptation · rs3825214</div>
+                </div>
+                <span class="m-gt">AA</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">0 Andean-Common Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>TBX5 is a master blueprint gene for building the heart, shaping its chambers and helping set its electrical timing. Studies of Andean highlanders flagged it, probably because the heart works harder in thin air.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited the non-Andean / European-leaning version here (AA). Carrying AA means you happened to inherit the European-common version on both chromosomes here.</div>
+              <div class="freq-strip">
+                <span>How common this version (G) is:</span>
+                <span>Andes (Peru) <strong>63%</strong></span>
+                <span>Europe 20%</span>
+                <span>Africa 24%</span>
+              </div>
+              <span class="m-cit">Study: Crawford et al., Sci Adv 2017</span>
+            </article>
+          
+            <article class="m-card">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">VEGFA <span class="g-nick">(The Tiny Blood-Vessel Builder)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Tiny Blood Vessels · rs3025039</div>
+                </div>
+                <span class="m-gt">CC</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">0 Andean-Common Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>VEGFA makes a growth signal that tells your body to sprout new microscopic blood vessels (capillaries). More capillaries mean more oxygen delivery to muscles and tissues.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited the non-Andean / European-leaning version here (CC). Plays a role in blood-vessel growth and oxygen delivery to tissues.</div>
+              <div class="freq-strip">
+                <span>How common this version (T) is:</span>
+                <span>Andes (Peru) <strong>34%</strong></span>
+                <span>Europe 12%</span>
+                <span>Africa 8%</span>
+              </div>
+              <span class="m-cit">Study: Altitude &amp; Vascular Studies</span>
+            </article>
+          
+            <article class="m-card">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">VEGFA <span class="g-nick">(The Capillary Growth Booster)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Tiny Blood Vessels · rs2010963</div>
+                </div>
+                <span class="m-gt">CG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">1 of 2 Andean-Common Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>A second spot on the same blood-vessel builder, which influences how much of the growth signal your cells make.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited 1 Andean-common copy and 1 other copy (CG). Influences how actively your body builds tiny oxygen-carrying vessels.</div>
+              <div class="freq-strip">
+                <span>How common this version (C) is:</span>
+                <span>Andes (Peru) <strong>36%</strong></span>
+                <span>Europe 31%</span>
+                <span>Africa 32%</span>
+              </div>
+              <span class="m-cit">Study: VEGF Endurance &amp; Hypoxia Studies</span>
+            </article>
+          
+            <article class="m-card">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">PPARA <span class="g-nick">(The Muscle Fuel Switch)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Muscle Fuel Use · rs4253778</div>
+                </div>
+                <span class="m-gt">GG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">2 of 2 Andean-Common Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>PPARA is a master switch that decides whether muscle and heart cells burn fat or sugar for fuel. Sugar uses less oxygen per unit of energy, so at altitude a flexible switch is an advantage.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited the Andean-common version from both parents (GG). Supports efficient energy use in muscles and the heart.</div>
+              <div class="freq-strip">
+                <span>How common this version (G) is:</span>
+                <span>Andes (Peru) <strong>94%</strong></span>
+                <span>Europe 81%</span>
+                <span>Africa 25%</span>
+              </div>
+              <span class="m-cit">Study: High-Altitude Metabolism Studies</span>
+            </article>
+          
+            <article class="m-card">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">PPARA <span class="g-nick">(The Fuel Switch&#39;s Partner Spot)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Muscle Fuel Use · rs1800206</div>
+                </div>
+                <span class="m-gt">CC</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">2 of 2 Andean-Common Copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>A second spot on the same fuel-switch gene. Nearly everyone with Andean ancestry carries the same common letter here.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You inherited the Andean-common version from both parents (CC). Standard baseline copy shared across nearly all Andean genomes.</div>
+              <div class="freq-strip">
+                <span>How common this version (C) is:</span>
+                <span>Andes (Peru) <strong>100%</strong></span>
+                <span>Europe 94%</span>
+                <span>Africa 99%</span>
+              </div>
+              <span class="m-cit">Study: PPARA Lipid Regulation Studies</span>
+            </article>
+          
+        </div>
+
+        <div class="caveat-box"><strong>Note on test limits:</strong> A few rare mountain-adaptation spots discovered in full-genome studies (like Andean starch digestion and certain oxygen-sensor changes) aren&#39;t included on standard consumer DNA tests.</div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="dental" aria-labelledby="dental-heading">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="dental-heading">4. Dental Structure, Enamel &amp; Jaw Blueprint</h2>
+          <p class="section-sub">
+            Teeth, hair, and sweat glands are all built from the same early 'ectoderm' blueprint, so genes like EDAR and WNT10A help decide how many teeth you get and what they look like. Here is what you've noticed in your own mouth, next to what your DNA test can (and can't) say about it.
+          </p>
+        </div>
+
+        <div class="dental-notes">
+          
+            <article class="dental-note">
+              <h3>Only 3 bottom front teeth (instead of 4)</h3>
+              <p>Most often this is a congenitally missing lower incisor (the adult tooth never formed), which affects roughly 1 in 100 people. Less often, two lower incisors fused into one wider tooth, or a tooth was lost or never came in. An X-ray tells these apart.</p>
+              <p class="dn-gene"><strong>What your DNA says:</strong> The genes most tied to a missing lower incisor are WNT10A, AXIN2, PAX9, MSX1, and EDA. Your chip shows the standard version at both WNT10A missing-tooth spots and common background letters at AXIN2, but PAX9, MSX1, EDA, and the rare variants that usually cause this are not on the chip. So your DNA file can neither confirm nor rule out a genetic cause.</p>
+            </article>
+          
+            <article class="dental-note">
+              <h3>Narrower jaw</h3>
+              <p>Jaw width is shaped by hundreds of small genetic nudges plus childhood habits such as mouth breathing, tongue posture, and how much chewing the jaw did while growing. A narrow arch leaves less room for teeth, which can crowd them or push them out of position.</p>
+              <p class="dn-gene"><strong>What your DNA says:</strong> No single gene on this chip explains jaw width. The jaw and growth genes below (HMGA2, KCNJ2, RUNX2, BMP4) all show common, ordinary versions.</p>
+            </article>
+          
+            <article class="dental-note">
+              <h3>Prominent, sharp canines</h3>
+              <p>Canines stand out more when the teeth beside them are missing, small, or crowded, and when the arch is narrow so the canines sit forward. Pointed tips normally wear flat over time, so sharp ones also mean they have had little wear.</p>
+              <p class="dn-gene"><strong>What your DNA says:</strong> Canine size and shape are polygenic, and this chip has no direct canine marker. The EDAR result is about incisor shape, not canines.</p>
+            </article>
+          
+            <article class="dental-note">
+              <h3>Upper canines that look doubled</h3>
+              <p>The most common explanation is a baby (primary) canine that never fell out and sits beside the permanent canine, or a permanent canine that came in high or forward in a crowded, narrow upper arch so it looks like a second one. A truly extra canine is rare. A panoramic X-ray shows exactly which teeth are baby, adult, or extra.</p>
+              <p class="dn-gene"><strong>What your DNA says:</strong> Crowding, retained baby teeth, and out-of-place canines are all more common when the jaw is narrow or some teeth are missing, so the observations you listed fit together as one pattern. This is a clinical question for an X-ray, not something DNA on this chip can answer.</p>
+            </article>
+          
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter dental markers">
+          <button type="button" class="f-btn is-active" data-dental-filter="all">All (14)</button>
+          <button type="button" class="f-btn" data-dental-filter="Tooth Number &amp; Shape">Tooth Number &amp; Shape</button>
+          <button type="button" class="f-btn" data-dental-filter="Enamel Strength">Enamel Strength</button>
+          <button type="button" class="f-btn" data-dental-filter="Jaw &amp; Eruption Timing">Jaw &amp; Eruption Timing</button>
+        </div>
+
+        <div class="cards-grid">
+          
+            <article class="m-card dental-card" data-category="Tooth Number &amp; Shape">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">EDAR <span class="g-nick">(The Front-Tooth Shaper &amp; Hair/Gland Switch)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Tooth Number &amp; Shape · rs3827760</div>
+                </div>
+                <span class="m-gt">AA</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">0 shovel-type copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>EDAR builds a docking port on developing skin cells that receives a &#39;blueprint order&#39; called EDA, which tells the body how to build ectoderm-derived structures: teeth, hair follicles, and sweat glands. A common version (the G letter) is very common in East Asians (87%) and Indigenous Americans (76% in Peru). It shapes the upper front teeth with a scooped, &#39;shovel-like&#39; back, and is linked to thicker, straighter hair and more sweat glands.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You have AA, so you carry none of the shovel-type version, even though about three in four Peruvians have it. You inherited the other version from both parents, which tends to go with flatter-backed upper front teeth. (EDAR also relates to sweat-gland density, but AA does not explain your heavy sweating.)</div>
+              <div class="freq-strip">
+                <span>How common the G version is:</span>
+                <span>Africa 0%</span>
+                <span>Europe 1%</span>
+                <span>East Asia 87%</span>
+                <span>Andes (Peru) 76%</span>
+              </div>
+              <span class="m-cit">Study: Kimura et al., 2009; Kamberov et al., Cell 2013</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Tooth Number &amp; Shape">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">WNT10A <span class="g-nick">(The Tooth Architect (F228I))</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Tooth Number &amp; Shape · rs121908120</div>
+                </div>
+                <span class="m-gt">TT</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">0 missing-tooth variant copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>WNT10A is an early &#39;architect&#39; signal that tells tooth buds in the jaw to form and decides which teeth get built. Changes to it are the most common genetic cause of missing teeth, especially lower front teeth and premolars, as well as small, peg-shaped teeth. The F228I change is found in about 2% of Europeans and is rare elsewhere.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You have TT, so you carry none of the F228I change. That common cause is ruled out for you, but it is only one of many WNT10A changes, and a rare one could still be present.</div>
+              <div class="freq-strip">
+                <span>How common the A version is:</span>
+                <span>Africa 0%</span>
+                <span>Europe 2%</span>
+                <span>East Asia —</span>
+                <span>Andes (Peru) 1%</span>
+              </div>
+              <span class="m-cit">Study: Bohring et al., AJHG 2009; Mues et al., 2014</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Tooth Number &amp; Shape">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">WNT10A <span class="g-nick">(The Tooth Architect (East Asian-type change))</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Tooth Number &amp; Shape · rs147680216</div>
+                </div>
+                <span class="m-gt">GG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">0 variant copies</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>A second protein-changing spot in the same architect gene. It appears almost only in East Asian ancestry (about 1%) and is essentially absent in Europeans, Africans, and Peruvians.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You have GG, the standard version on both chromosomes, as expected for your ancestry.</div>
+              <div class="freq-strip">
+                <span>How common the A version is:</span>
+                <span>Africa —</span>
+                <span>Europe —</span>
+                <span>East Asia 1%</span>
+                <span>Andes (Peru) —</span>
+              </div>
+              <span class="m-cit">Study: WNT10A tooth-agenesis studies (East Asian cohorts)</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Tooth Number &amp; Shape">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">WNT10A <span class="g-nick">(The Architect&#39;s Background Dial)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Tooth Number &amp; Shape · rs7349332</div>
+                </div>
+                <span class="m-gt">CT</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">1 copy of the less common T</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>A common spot next to the architect gene that may fine-tune how much of it your cells make. Its effect is small and not well established, so it is background context rather than a cause of anything on its own.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You carry one common C and one less common T (about 14% in Peru). This is everyday variation with no known effect on its own.</div>
+              <div class="freq-strip">
+                <span>How common the T version is:</span>
+                <span>Africa 9%</span>
+                <span>Europe 12%</span>
+                <span>East Asia 21%</span>
+                <span>Andes (Peru) 14%</span>
+              </div>
+              <span class="m-cit">Study: Common non-coding variant near WNT10A</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Tooth Number &amp; Shape">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">AXIN2 <span class="g-nick">(The Tooth-Signal Brake Pedal)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Tooth Number &amp; Shape · rs7210356</div>
+                </div>
+                <span class="m-gt">GG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">0 copies of the less common A</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>AXIN2 acts as the brake pedal on the same signal WNT10A starts. Rare changes that break AXIN2 can cause many missing teeth, including lower front teeth. This particular spot is only a common background letter and cannot detect those rare changes.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You carry the common G version on both chromosomes. This is reassuring background only, because rare AXIN2 changes are not visible on this chip.</div>
+              <div class="freq-strip">
+                <span>How common the A version is:</span>
+                <span>Africa 10%</span>
+                <span>Europe 9%</span>
+                <span>East Asia 13%</span>
+                <span>Andes (Peru) 14%</span>
+              </div>
+              <span class="m-cit">Study: Lammi et al., AJHG 2004 (rare AXIN2 variants)</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Tooth Number &amp; Shape">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">BMP4 <span class="g-nick">(The Jaw &amp; Tooth-Bud Sculptor)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Tooth Number &amp; Shape · rs17563</div>
+                </div>
+                <span class="m-gt">AG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">1 copy of the G version</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>BMP4 is a sculpting signal that shapes the face, jaw, and tooth buds. Rare breaking changes can cause missing teeth and clefts; this common spot is just everyday variation.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You carry one A and one G, a normal mix with no known effect on its own.</div>
+              <div class="freq-strip">
+                <span>How common the G version is:</span>
+                <span>Africa 18%</span>
+                <span>Europe 55%</span>
+                <span>East Asia 29%</span>
+                <span>Andes (Peru) 30%</span>
+              </div>
+              <span class="m-cit">Study: BMP4 tooth and cleft studies</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Enamel Strength">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">ENAM <span class="g-nick">(The Tooth-Enamel Scaffolding)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Enamel Strength · rs3796704</div>
+                </div>
+                <span class="m-gt">AG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">1 copy of the less common A</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>ENAM builds enamelin, the protein scaffold (think of it as rebar) that guides hard enamel crystals as the tooth crown forms. It helps set enamel thickness and toughness.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You carry one common G and one less common A (5% of Europeans, 9% of Peruvians, 38% of Africans). It is everyday variation studied for small differences in enamel and cavity risk.</div>
+              <div class="freq-strip">
+                <span>How common the A version is:</span>
+                <span>Africa 38%</span>
+                <span>Europe 5%</span>
+                <span>East Asia 2%</span>
+                <span>Andes (Peru) 9%</span>
+              </div>
+              <span class="m-cit">Study: Enamelin variant and enamel/caries studies</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Enamel Strength">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">ENAM <span class="g-nick">(The Enamel Scaffolding — Spot #2)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Enamel Strength · rs12640848</div>
+                </div>
+                <span class="m-gt">AA</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">0 copies of the G version</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>A second spot beside the enamel scaffolding gene, a common non-coding letter that may tune how much scaffolding protein is made.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You carry the A version on both chromosomes, the same one about 83% of Peruvians carry. It is a very common background letter.</div>
+              <div class="freq-strip">
+                <span>How common the G version is:</span>
+                <span>Africa 3%</span>
+                <span>Europe 67%</span>
+                <span>East Asia 23%</span>
+                <span>Andes (Peru) 17%</span>
+              </div>
+              <span class="m-cit">Study: Enamelin region variant</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Enamel Strength">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">AMBN <span class="g-nick">(The Enamel Crystal Organizer)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Enamel Strength · rs4694075</div>
+                </div>
+                <span class="m-gt">CC</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">0 copies of the T version</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>AMBN builds ameloblastin, a protein that works like a tile-setter, lining up the microscopic enamel mineral crystals neatly so they lock into hard rows.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You carry the C version on both chromosomes, the more common letter in Peru (66%). It is everyday variation.</div>
+              <div class="freq-strip">
+                <span>How common the T version is:</span>
+                <span>Africa 67%</span>
+                <span>Europe 47%</span>
+                <span>East Asia 54%</span>
+                <span>Andes (Peru) 34%</span>
+              </div>
+              <span class="m-cit">Study: Ameloblastin region variant</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Enamel Strength">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">KLK4 <span class="g-nick">(The Enamel Hardening Finisher)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Enamel Strength · rs2235091</div>
+                </div>
+                <span class="m-gt">AG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">1 copy of the G version</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>KLK4 makes an enzyme that acts like a cleanup crew. Once the enamel frame is built, it clears away the soft temporary proteins so the minerals can pack in and harden into the toughest tissue in your body.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You carry one A and one G, a very common mix with no known effect on its own.</div>
+              <div class="freq-strip">
+                <span>How common the G version is:</span>
+                <span>Africa 44%</span>
+                <span>Europe 39%</span>
+                <span>East Asia 16%</span>
+                <span>Andes (Peru) 30%</span>
+              </div>
+              <span class="m-cit">Study: Kallikrein-4 region variant</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Enamel Strength">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">AMELX <span class="g-nick">(The X-Chromosome Enamel Builder)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Enamel Strength · rs17878486</div>
+                </div>
+                <span class="m-gt">TT</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">Common X-chromosome version</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>AMELX sits on the X chromosome, so a man gets his only copy from his mother. It makes amelogenin, about 90% of the soft gel in which enamel crystals grow, like the mold that shapes the crown of each tooth.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>Your single X chromosome carries the T version (98% in Peru), the common one, inherited from your mother.</div>
+              <div class="freq-strip">
+                <span>How common the C version is:</span>
+                <span>Africa 1%</span>
+                <span>Europe 25%</span>
+                <span>East Asia 0%</span>
+                <span>Andes (Peru) 2%</span>
+              </div>
+              <span class="m-cit">Study: Amelogenin (X-linked enamel gene)</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Jaw &amp; Eruption Timing">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">HMGA2 <span class="g-nick">(The Growth Timer)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Jaw &amp; Eruption Timing · rs1042725</div>
+                </div>
+                <span class="m-gt">CT</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill has-andean">1 copy of the C version</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>HMGA2 is a growth-timing gene. Large studies link it to adult height and to when baby teeth first come in, so it is a hint about overall growth pace rather than the shape of your teeth.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You carry one T and one C, a common mix. The C copy is the one that leans toward taller adult height, which fits your earlier height results.</div>
+              <div class="freq-strip">
+                <span>How common the C version is:</span>
+                <span>Africa 66%</span>
+                <span>Europe 46%</span>
+                <span>East Asia 18%</span>
+                <span>Andes (Peru) 34%</span>
+              </div>
+              <span class="m-cit">Study: Height and tooth-eruption GWAS</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Jaw &amp; Eruption Timing">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">KCNJ2 <span class="g-nick">(The Jaw &amp; Eruption Channel)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Jaw &amp; Eruption Timing · rs8079702</div>
+                </div>
+                <span class="m-gt">GG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">0 copies of the A version</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>KCNJ2 builds a tiny electrical gate (a potassium channel) used by growing bone and cartilage. Large studies connect this region to when teeth come in and how the jaw develops.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You carry the G version on both chromosomes (the more common letter in Peru, 62%). This is everyday variation.</div>
+              <div class="freq-strip">
+                <span>How common the A version is:</span>
+                <span>Africa 41%</span>
+                <span>Europe 57%</span>
+                <span>East Asia 58%</span>
+                <span>Andes (Peru) 38%</span>
+              </div>
+              <span class="m-cit">Study: Tooth-eruption GWAS</span>
+            </article>
+          
+            <article class="m-card dental-card" data-category="Jaw &amp; Eruption Timing">
+              <div class="m-top">
+                <div>
+                  <div class="m-title">RUNX2 <span class="g-nick">(The Master Bone &amp; Tooth-Socket Builder)</span></div>
+                  <div style="font-size: .78rem; color: var(--soft);">Jaw &amp; Eruption Timing · rs1200425</div>
+                </div>
+                <span class="m-gt">GG</span>
+              </div>
+              <div class="pill-row">
+                <span class="status-pill ">0 copies of the A version</span>
+              </div>
+              <div class="block-does"><strong>What this gene does</strong>RUNX2 is the master switch for bone-building cells, including the ones that build the jawbone sockets that hold your teeth. Rare breaking changes cause extra teeth and delayed baby-tooth loss; this is a common background spot that cannot detect them.</div>
+              <div class="block-you"><strong>What your DNA shows</strong>You carry the G version on both chromosomes, a very common variation with no known effect on its own.</div>
+              <div class="freq-strip">
+                <span>How common the A version is:</span>
+                <span>Africa 63%</span>
+                <span>Europe 37%</span>
+                <span>East Asia 31%</span>
+                <span>Andes (Peru) 56%</span>
+              </div>
+              <span class="m-cit">Study: RUNX2 and craniofacial studies</span>
+            </article>
+          
+        </div>
+
+        <div class="steps-box">
+          <strong>Suggested next steps for the tooth pattern you described</strong>
+          <ul>
+            <li>Ask a dentist or orthodontist for a panoramic X-ray (it shows every adult tooth, missing ones, and retained baby teeth in one picture).</li><li>Ask whether the lower front tooth is truly missing or fused with its neighbor, and whether either upper &#39;canine&#39; is a retained baby tooth.</li><li>If the X-ray shows several missing adult teeth, ask about a genetic counselor or a tooth-agenesis gene panel, which reads WNT10A, PAX9, MSX1, AXIN2, and EDA directly.</li><li>Mention your family history of cancer to your dentist and doctor. One missing lower tooth by itself is common and is not a warning sign, but the rare AXIN2 form of missing teeth involves many missing teeth and is the one that is linked to a cancer risk, so it is worth sharing the full picture.</li>
+          </ul>
+        </div>
+        <div class="caveat-box"><strong>Note on test limits:</strong> The most common genetic causes of missing teeth (PAX9, MSX1, EDA, and rare changes in WNT10A and AXIN2), plus saliva and cavity-defense genes (LTF, DEFB1, CA6), are not on this consumer chip. Crowding, bite, jaw width, and wisdom teeth also depend on hundreds of small genes and on childhood habits, so no DNA test of this kind can predict them.</div>
+      </div>
+    </section>
+    
+
+    <section class="section" id="roh" aria-labelledby="roh-heading">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="roh-heading">5. Matching DNA Stretches From Both Parents (22 Chromosomes)</h2>
+          <p class="section-sub">Across 575,238 DNA spots on your 22 chromosomes, we found 12 short matching stretches totaling 22.3 Mb (0.77% of your genome) and zero long stretches (longest: 2.68 Mb). In plain English: your parents are unrelated, and these tiny matching pieces are simply normal echoes of distant shared ancestors from many generations ago.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Short Matching Stretches</div>
+            <div class="kpi-val">12</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Matching Length</div>
+            <div class="kpi-val">22.3 Mb</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Share of Your Genome</div>
+            <div class="kpi-val">0.77%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Long Stretches (Close Relatives)</div>
+            <div class="kpi-val">0</div>
+          </div>
+        </div>
+
+        <div class="roh-layout">
+          <div class="roh-card">
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 1</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 100.0%;">
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 71.75%; width: 0.61%;"
+                        data-chr="1"
+                        data-start="178.66"
+                        data-end="180.19"
+                        data-len="1.53"
+                        data-snps="252"
+                        data-cls="short"
+                        title="Chr 1: 178.66–180.19 Mb (1.53 Mb, 252 SNPs)"
+                      ></span>
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">1</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 2</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 97.3%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 3</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 79.6%;">
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 25.45%; width: 0.87%;"
+                        data-chr="3"
+                        data-start="50.46"
+                        data-end="52.18"
+                        data-len="1.72"
+                        data-snps="184"
+                        data-cls="short"
+                        title="Chr 3: 50.46–52.18 Mb (1.72 Mb, 184 SNPs)"
+                      ></span>
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">1</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 4</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 76.4%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 5</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 72.9%;">
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 62.46%; width: 1.01%;"
+                        data-chr="5"
+                        data-start="113.36"
+                        data-end="115.19"
+                        data-len="1.83"
+                        data-snps="322"
+                        data-cls="short"
+                        title="Chr 5: 113.36–115.19 Mb (1.83 Mb, 322 SNPs)"
+                      ></span>
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">1</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 6</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 68.6%;">
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 16.22%; width: 0.99%;"
+                        data-chr="6"
+                        data-start="27.7"
+                        data-end="29.39"
+                        data-len="1.69"
+                        data-snps="529"
+                        data-cls="short"
+                        title="Chr 6: 27.7–29.39 Mb (1.69 Mb, 529 SNPs)"
+                      ></span>
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">1</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 7</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 64.0%;">
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 62.62%; width: 1.06%;"
+                        data-chr="7"
+                        data-start="99.76"
+                        data-end="101.45"
+                        data-len="1.69"
+                        data-snps="349"
+                        data-cls="short"
+                        title="Chr 7: 99.76–101.45 Mb (1.69 Mb, 349 SNPs)"
+                      ></span>
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">1</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 8</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 58.3%;">
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 67.81%; width: 1.34%;"
+                        data-chr="8"
+                        data-start="98.39"
+                        data-end="100.34"
+                        data-len="1.94"
+                        data-snps="258"
+                        data-cls="short"
+                        title="Chr 8: 98.39–100.34 Mb (1.94 Mb, 258 SNPs)"
+                      ></span>
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 51.56%; width: 1.10%;"
+                        data-chr="8"
+                        data-start="74.82"
+                        data-end="76.41"
+                        data-len="1.59"
+                        data-snps="235"
+                        data-cls="short"
+                        title="Chr 8: 74.82–76.41 Mb (1.59 Mb, 235 SNPs)"
+                      ></span>
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">2</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 9</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 55.6%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 10</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 53.7%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 11</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 54.3%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 12</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 53.5%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 13</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 45.9%;">
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 67.16%; width: 1.37%;"
+                        data-chr="13"
+                        data-start="76.83"
+                        data-end="78.39"
+                        data-len="1.57"
+                        data-snps="263"
+                        data-cls="short"
+                        title="Chr 13: 76.83–78.39 Mb (1.57 Mb, 263 SNPs)"
+                      ></span>
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">1</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 14</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 43.0%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 15</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 41.0%;">
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 41.31%; width: 2.54%;"
+                        data-chr="15"
+                        data-start="42.14"
+                        data-end="44.73"
+                        data-len="2.59"
+                        data-snps="357"
+                        data-cls="short"
+                        title="Chr 15: 42.14–44.73 Mb (2.59 Mb, 357 SNPs)"
+                      ></span>
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">1</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 16</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 36.3%;">
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 36.14%; width: 2.97%;"
+                        data-chr="16"
+                        data-start="32.63"
+                        data-end="35.31"
+                        data-len="2.68"
+                        data-snps="79"
+                        data-cls="short"
+                        title="Chr 16: 32.63–35.31 Mb (2.68 Mb, 79 SNPs)"
+                      ></span>
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 51.40%; width: 1.97%;"
+                        data-chr="16"
+                        data-start="46.41"
+                        data-end="48.19"
+                        data-len="1.78"
+                        data-snps="233"
+                        data-cls="short"
+                        title="Chr 16: 46.41–48.19 Mb (1.78 Mb, 233 SNPs)"
+                      ></span>
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">2</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 17</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 33.5%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 18</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 32.3%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 19</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 23.5%;">
+                    
+                      <span
+                        class="roh-tract "
+                        style="left: 19.71%; width: 2.83%;"
+                        data-chr="19"
+                        data-start="11.55"
+                        data-end="13.21"
+                        data-len="1.66"
+                        data-snps="272"
+                        data-cls="short"
+                        title="Chr 19: 11.55–13.21 Mb (1.66 Mb, 272 SNPs)"
+                      ></span>
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">1</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 20</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 25.9%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 21</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 18.8%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+              
+              
+              
+              
+              <div class="chr-row">
+                <span class="chr-lbl">Chr 22</span>
+                <div class="chr-track">
+                  <div class="chr-body" style="width: 20.4%;">
+                    
+                  </div>
+                </div>
+                <span style="text-align: right; color: var(--soft); font-variant-numeric: tabular-nums;">0</span>
+              </div>
+            
+          </div>
+
+          <aside class="roh-inspector">
+            <h3 style="font-size: 1.05rem; margin-bottom: .35rem;">Matching DNA Stretches Found</h3>
+            <p id="roh-detail" style="font-size: .88rem; color: var(--muted);">
+              Hover or click any blue bar on the left (longest: 2.68 Mb) to see where it sits.
+            </p>
+            <div class="roh-list">
+              
+                <div
+                  class="roh-item"
+                  data-chr="16"
+                  data-start="32.63"
+                  data-end="35.31"
+                  data-len="2.68"
+                  data-snps="79"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 16</strong> · 32.6–35.3 Mb</span>
+                  <span><strong>2.68 Mb</strong> (79 spots)</span>
+                </div>
+              
+                <div
+                  class="roh-item"
+                  data-chr="15"
+                  data-start="42.14"
+                  data-end="44.73"
+                  data-len="2.59"
+                  data-snps="357"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 15</strong> · 42.1–44.7 Mb</span>
+                  <span><strong>2.59 Mb</strong> (357 spots)</span>
+                </div>
+              
+                <div
+                  class="roh-item"
+                  data-chr="8"
+                  data-start="98.39"
+                  data-end="100.34"
+                  data-len="1.94"
+                  data-snps="258"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 8</strong> · 98.4–100.3 Mb</span>
+                  <span><strong>1.94 Mb</strong> (258 spots)</span>
+                </div>
+              
+                <div
+                  class="roh-item"
+                  data-chr="5"
+                  data-start="113.36"
+                  data-end="115.19"
+                  data-len="1.83"
+                  data-snps="322"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 5</strong> · 113.4–115.2 Mb</span>
+                  <span><strong>1.83 Mb</strong> (322 spots)</span>
+                </div>
+              
+                <div
+                  class="roh-item"
+                  data-chr="16"
+                  data-start="46.41"
+                  data-end="48.19"
+                  data-len="1.78"
+                  data-snps="233"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 16</strong> · 46.4–48.2 Mb</span>
+                  <span><strong>1.78 Mb</strong> (233 spots)</span>
+                </div>
+              
+                <div
+                  class="roh-item"
+                  data-chr="3"
+                  data-start="50.46"
+                  data-end="52.18"
+                  data-len="1.72"
+                  data-snps="184"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 3</strong> · 50.5–52.2 Mb</span>
+                  <span><strong>1.72 Mb</strong> (184 spots)</span>
+                </div>
+              
+                <div
+                  class="roh-item"
+                  data-chr="6"
+                  data-start="27.7"
+                  data-end="29.39"
+                  data-len="1.69"
+                  data-snps="529"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 6</strong> · 27.7–29.4 Mb</span>
+                  <span><strong>1.69 Mb</strong> (529 spots)</span>
+                </div>
+              
+                <div
+                  class="roh-item"
+                  data-chr="7"
+                  data-start="99.76"
+                  data-end="101.45"
+                  data-len="1.69"
+                  data-snps="349"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 7</strong> · 99.8–101.5 Mb</span>
+                  <span><strong>1.69 Mb</strong> (349 spots)</span>
+                </div>
+              
+                <div
+                  class="roh-item"
+                  data-chr="19"
+                  data-start="11.55"
+                  data-end="13.21"
+                  data-len="1.66"
+                  data-snps="272"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 19</strong> · 11.6–13.2 Mb</span>
+                  <span><strong>1.66 Mb</strong> (272 spots)</span>
+                </div>
+              
+                <div
+                  class="roh-item"
+                  data-chr="8"
+                  data-start="74.82"
+                  data-end="76.41"
+                  data-len="1.59"
+                  data-snps="235"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 8</strong> · 74.8–76.4 Mb</span>
+                  <span><strong>1.59 Mb</strong> (235 spots)</span>
+                </div>
+              
+                <div
+                  class="roh-item"
+                  data-chr="13"
+                  data-start="76.83"
+                  data-end="78.39"
+                  data-len="1.57"
+                  data-snps="263"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 13</strong> · 76.8–78.4 Mb</span>
+                  <span><strong>1.57 Mb</strong> (263 spots)</span>
+                </div>
+              
+                <div
+                  class="roh-item"
+                  data-chr="1"
+                  data-start="178.66"
+                  data-end="180.19"
+                  data-len="1.53"
+                  data-snps="252"
+                  data-cls="short"
+                >
+                  <span><strong>Chr 1</strong> · 178.7–180.2 Mb</span>
+                  <span><strong>1.53 Mb</strong> (252 spots)</span>
+                </div>
+              
+            </div>
+            <div class="caveat-box" style="margin-top: .85rem;">
+              <strong>What the percentage means:</strong>
+              Under 1.5% with zero long stretches = unrelated parents (your result); ~1.5–3% = small/isolated ancestral community; 6%+ with long stretches = closely related parents.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">
+      <p><strong>Non-clinical educational report:</strong> NON-CLINICAL RESEARCH &amp; EDUCATIONAL DISCLAIMER: Consumer genotyping array data (such as MyHeritage MHv1.0 / Illumina GSA raw data) is NOT clinical-grade, has not been clinically validated, and CANNOT be used to diagnose medical conditions, assess clinical disease risk, or guide medical treatment or medication decisions. All QC metrics, trait summaries, and annotations from ClinVar, dbSNP, gnomAD, Ensembl, OpenTargets, and AlphaGenome are provided strictly for personal exploration, education, and research. Consult a qualified healthcare professional or certified genetic counselor for medical advice.</p>
+      <p style="margin-top: .35rem;">Generated locally on 2026-12-08 02:39 UTC from 575,238 autosomal markers.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var archBtns = document.querySelectorAll('[data-arch-filter]');
+      var archCards = document.querySelectorAll('.arch-card');
+      archBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.dataset.archFilter;
+          archBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          archCards.forEach(function (card) {
+            if (mode === 'all') card.hidden = false;
+            else if (mode === 'carried') card.hidden = card.dataset.carried !== 'yes';
+            else card.hidden = card.dataset.domain !== mode;
+          });
+        });
+      });
+
+      var dentalBtns = document.querySelectorAll('[data-dental-filter]');
+      var dentalCards = document.querySelectorAll('.dental-card');
+      dentalBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.dataset.dentalFilter;
+          dentalBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          dentalCards.forEach(function (card) {
+            card.hidden = (mode !== 'all' && card.dataset.category !== mode);
+          });
+        });
+      });
+
+      var detail = document.getElementById('roh-detail');
+      var tracts = document.querySelectorAll('.roh-tract, .roh-item');
+      function showRoh(el) {
+        if (!detail) return;
+        detail.innerHTML =
+          '<strong>Chromosome ' + el.dataset.chr + '</strong> (' + el.dataset.cls + ' ancient matching stretch): ' +
+          el.dataset.start + '–' + el.dataset.end + ' Mb · <strong>' + el.dataset.len + ' Mb long</strong> across ' +
+          el.dataset.snps + ' matching DNA spots.';
+        document.querySelectorAll('.roh-item').forEach(function (item) {
+          item.classList.toggle('is-hot', item.dataset.chr === el.dataset.chr && item.dataset.start === el.dataset.start);
+        });
+      }
+      tracts.forEach(function (el) {
+        el.addEventListener('mouseenter', function () { showRoh(el); });
+        el.addEventListener('click', function () { showRoh(el); });
+      });
+    })();
+  </script>
+</body>
+</html>

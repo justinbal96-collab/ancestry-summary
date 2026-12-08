@@ -1,0 +1,1772 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Your Paternal &amp; Maternal Roots — Local DNA Report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --line: #e2e8f0;
+      --tint: #f1f5f9;
+      --teal: #0f766e;
+      --indigo: #2563eb;
+      --plum: #7c3aed;
+      --amber: #d97706;
+      --slate: #64748b;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .04);
+      --radius: 16px;
+      --display: Georgia, "Times New Roman", serif;
+      --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-padding-top: 5rem; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15.5px/1.6 var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--indigo); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+    h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+    h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.025em; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.15; }
+
+    .frame { max-width: 70rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.25rem); }
+    .skip {
+      position: absolute; left: .75rem; top: .75rem; z-index: 30;
+      padding: .65rem 1rem; background: var(--card); border-radius: 8px; transform: translateY(-200%);
+    }
+    .skip:focus { transform: none; }
+
+    /* Unified Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 4rem; flex-wrap: wrap; padding-block: .4rem;
+    }
+    .brand-group { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1rem; color: var(--ink); }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--indigo));
+    }
+    .privacy-pill {
+      font-size: .76rem; font-weight: 600; color: var(--teal);
+      background: #ecfdf5; border: 1px solid #a7f3d0; padding: .2rem .6rem; border-radius: 999px;
+    }
+    .nav-links { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+    .nav-pill {
+      padding: .42rem .85rem; border-radius: 999px; font-size: .88rem; font-weight: 600;
+      color: var(--muted); transition: background .15s, color .15s;
+    }
+    .nav-pill:hover { background: var(--tint); color: var(--ink); text-decoration: none; }
+    .nav-pill.active { background: var(--ink); color: #ffffff; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 80% 15%, rgba(37, 99, 235, .28), transparent 45%),
+                  linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding-block: clamp(2.25rem, 5vw, 3.5rem);
+    }
+    .eyebrow {
+      font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+      color: #5eead4; margin-bottom: .65rem;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.2rem); line-height: 1.08; color: #ffffff; max-width: 24ch; }
+    .hero-lead { margin-top: .85rem; font-size: 1.04rem; color: #cbd5e1; max-width: 64ch; }
+
+    /* 4-Card Inheritance Bento */
+    .bento-wrap { margin-top: -2rem; position: relative; z-index: 2; }
+    .bento-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem;
+    }
+    .bento-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1.2rem 1.25rem; border-top: 4px solid var(--teal);
+      display: flex; flex-direction: column; gap: .35rem;
+    }
+    .bento-kicker { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); }
+    .bento-val { font-family: var(--display); font-size: 1.55rem; color: var(--ink); line-height: 1.15; }
+    .bento-desc { font-size: .89rem; color: var(--muted); }
+
+    /* Sections */
+    .section { padding-block: clamp(2.25rem, 4.5vw, 3.4rem); }
+    .section-head { margin-bottom: 1.4rem; }
+    .section-sub { margin-top: .45rem; color: var(--muted); max-width: 66ch; }
+    .surface-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: clamp(1.25rem, 3vw, 1.75rem);
+    }
+
+    /* Maternal X Chromosome Ideogram */
+    .x-summary-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 1rem; margin-bottom: 1.25rem;
+    }
+    .x-stat-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .x-pill {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: var(--tint); padding: .35rem .75rem; border-radius: 999px;
+      font-size: .86rem; font-weight: 650;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+    .ideogram-svg { width: 100%; height: auto; display: block; margin-block: .65rem; }
+    .x-seg { cursor: pointer; transition: opacity .15s; }
+    .x-seg:hover { opacity: .82; }
+    .inspector-bar {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px;
+      padding: .75rem 1rem; font-size: .9rem; color: var(--ink);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem;
+      margin-top: .5rem;
+    }
+    .mtdna-note {
+      margin-top: 1.15rem; padding: 1rem 1.2rem;
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid var(--amber);
+      border-radius: 12px; font-size: .92rem; color: #78350f;
+    }
+
+    /* 4-Chapter Paternal Strip */
+    .chapters {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
+    }
+    .chapter {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1.15rem 1.25rem;
+    }
+    .chap-num {
+      display: inline-block; font-size: .75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--indigo); background: #eff6ff;
+      padding: .15rem .55rem; border-radius: 999px; margin-bottom: .5rem;
+    }
+    .chapter h3 { font-size: 1.03rem; font-weight: 700; margin-bottom: .35rem; }
+    .chapter p { font-size: .89rem; color: var(--muted); }
+
+    /* Collapsible Tech Drawers */
+    .drawer {
+      margin-top: 1.15rem; background: var(--card); border: 1px solid var(--line);
+      border-radius: 12px; padding: .9rem 1.2rem;
+    }
+    .drawer summary { cursor: pointer; font-weight: 650; font-size: .92rem; color: var(--ink); }
+    .timeline-list { list-style: none; padding: 0; margin: .85rem 0 0; display: grid; gap: .55rem; }
+    .timeline-row {
+      padding: .65rem .85rem; background: #f8fafc; border-radius: 10px;
+      border: 1px solid var(--line); font-size: .88rem;
+    }
+    .tl-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-weight: 700; }
+
+    /* Symmetry Horizontal Bars (zero overlap at all widths) */
+    .sym-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.15rem; }
+    .sym-bars { display: grid; gap: .78rem; margin: 1.1rem 0 1rem; }
+    .sym-bar-row { display: grid; gap: .25rem; }
+    .sym-bar-head {
+      display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+      font-size: .85rem; color: var(--ink);
+    }
+    .sym-bar-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sym-bar-bg {
+      height: 10px; background: #f1f5f9; border: 1px solid var(--line);
+      border-radius: 999px; overflow: hidden;
+    }
+    .sym-bar-fill { height: 100%; border-radius: 999px; }
+    .match-pill {
+      display: inline-block; margin-left: .45rem; padding: .08rem .5rem;
+      font-size: .72rem; font-weight: 700; border-radius: 999px;
+      background: #dcfce7; color: #166534;
+    }
+
+    /* 22-Chromosome Painting */
+    .chr-layout { display: grid; grid-template-columns: 1.45fr .95fr; gap: 1.5rem; align-items: start; }
+    .chr-list { display: grid; gap: .48rem; }
+    .chr-row {
+      display: grid; grid-template-columns: 52px 1fr 48px; align-items: center; gap: .65rem;
+      padding: .22rem .35rem; border-radius: 8px; cursor: pointer; transition: background .12s;
+    }
+    .chr-row:hover, .chr-row.is-active { background: #f1f5f9; }
+    .chr-name { font-size: .83rem; font-weight: 700; color: var(--ink); }
+    .chr-pill-wrap { width: 100%; display: flex; align-items: center; }
+    .chr-pill {
+      display: flex; height: 15px; border-radius: 999px; overflow: hidden;
+      background: #e2e8f0; border: 1px solid rgba(15, 23, 42, .08);
+    }
+    .chr-seg { height: 100%; }
+    .chr-pct-end { font-size: .78rem; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+    .chr-inspector { position: sticky; top: 5.25rem; }
+    .insp-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .5rem 0; border-bottom: 1px solid var(--line); font-size: .92rem;
+    }
+    .insp-row:last-child { border-bottom: 0; }
+    .legend { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; margin-top: 1rem; font-size: .83rem; color: var(--muted); }
+    .leg-item { display: inline-flex; align-items: center; gap: .38rem; }
+
+    .steps-list { padding-left: 1.25rem; display: grid; gap: .6rem; margin-top: .75rem; }
+    .steps-list li { color: var(--muted); font-size: .94rem; }
+
+    /* Mother vs Father Synthesis Grid */
+    .parents-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
+    .parent-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1.35rem; border-top: 4px solid var(--teal);
+      display: grid; gap: .75rem;
+    }
+    .parent-card.p-father { border-top-color: var(--indigo); }
+    .p-range-pill {
+      display: inline-block; padding: .3rem .75rem; border-radius: 999px;
+      background: #f1f5f9; color: var(--ink); font-size: .84rem; font-weight: 700; width: fit-content;
+    }
+    .p-block { font-size: .9rem; color: var(--muted); }
+    .p-block strong { color: var(--ink); display: block; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: .15rem; }
+    .chr-highlights { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1rem; }
+    .ci-note {
+      margin-top: .9rem; padding: .7rem .85rem; background: #f8fafc;
+      border: 1px solid var(--line); border-radius: 10px; font-size: .86rem; color: var(--muted);
+    }
+
+    footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; font-size: .84rem; color: var(--soft); }
+
+    @media (max-width: 54rem) {
+      .chr-layout { grid-template-columns: 1fr; }
+      .chr-inspector { position: static; }
+    }
+    @media print {
+      .topbar, .skip { display: none !important; }
+      .hero { background: #fff; color: #000; border-bottom: 2px solid #000; }
+      .hero h1, .hero-lead { color: #000; }
+    }
+
+
+    @media (max-width: 42rem) {
+      .topbar { position: static; }
+      .topbar-inner { min-height: 0; gap: .4rem; padding-block: .5rem; }
+      .nav-links {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .2rem .4rem; width: 100%; max-width: 100%; overflow: visible; padding: 0;
+      }
+      .nav-pill {
+        display: flex; align-items: center; justify-content: center; min-height: 44px;
+        padding: .35rem .5rem; text-align: center; line-height: 1.25;
+      }
+      .hero h1 { font-size: clamp(1.875rem, 7.3vw, 2.6rem); }
+      .tab-btn, .f-btn { min-height: 44px; max-width: 100%; }
+      .parents-grid, .sym-grid, .cards-grid, .dental-notes, .snp-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pgs-card, .surface-card, .parent-card { min-width: 0; overflow-wrap: anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <div class="brand-group">
+        <span class="brand"><span class="brand-dot"></span> Your Genome Explorer</span>
+      </div>
+      <nav class="nav-links" aria-label="Genome Reports">
+        <a class="nav-pill" href="ancestry_report.html">Ancestry Composition</a>
+        <a class="nav-pill active" aria-current="page" href="parental_roots.html">Paternal &amp; Maternal Roots</a>
+        <a class="nav-pill" href="family_history_report.html">Family Health</a>
+        <a class="nav-pill" href="deep_dive_report.html">Polygenic &amp; Archaic</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="frame">
+      <div class="eyebrow">Paternal &amp; Maternal Inheritance</div>
+      <h1>What Came From Mom &amp; What Came From Dad</h1>
+      <p class="hero-lead">
+        Even without testing your parents directly, your DNA separates their footprints naturally: your <strong>Y chromosome</strong> comes 100% from your father's direct line, your <strong>X chromosome</strong> comes 100% from your mother, and your <strong>22 autosomes</strong> show how both sides blended.
+      </p>
+    </div>
+  </section>
+
+  <div class="frame bento-wrap">
+    <div class="bento-grid">
+      <article class="bento-card" style="border-top-color: var(--indigo);">
+        <span class="bento-kicker">Direct Paternal Line (Y-DNA)</span>
+        <span class="bento-val">I-Y3259</span>
+        <p class="bento-desc">
+          Unbroken father-to-father European branch (~15,100 yrs old, under Western/Northern European I-M223).
+        </p>
+      </article>
+
+      <article class="bento-card" style="border-top-color: var(--teal);">
+        <span class="bento-kicker">100% Maternal (Chr X)</span>
+        <span class="bento-val">~75% Indigenous · ~19% European</span>
+        <p class="bento-desc">
+          
+            Mostly Indigenous Americas with a clear European segment — proving Mom's family tree already blended both continents.
+          
+        </p>
+      </article>
+
+      <article class="bento-card" style="border-top-color: var(--plum);">
+        <span class="bento-kicker">Both Parents (Autosomes 1–22)</span>
+        <span class="bento-val">Similar Mixed Parents</span>
+        <p class="bento-desc">
+          
+            Both parents carried comparable Indigenous + European blends (~43.0% mixed markers, matching equal parents 43.0%).
+          
+        </p>
+      </article>
+
+      <article class="bento-card" style="border-top-color: var(--amber);">
+        <span class="bento-kicker">Direct Maternal Line (mtDNA)</span>
+        <span class="bento-val">0 SNPs on Chip</span>
+        <p class="bento-desc">
+          MyHeritage raw downloads omit mitochondrial DNA, so direct mtDNA haplogroup cannot be called here.
+        </p>
+      </article>
+    </div>
+  </div>
+
+  <main id="main">
+    
+      <section class="section" id="parents-overview" aria-labelledby="parents-overview-h">
+        <div class="frame">
+          <div class="section-head">
+            <h2 id="parents-overview-h">Mother's Side vs. Father's Side — Combined Profile</h2>
+            <p class="section-sub">
+              Putting your Y-DNA, maternal X chromosome, two-parent symmetry test, and regional clusters together gives a clear picture of what each parent likely contributed.
+            </p>
+          </div>
+          <div class="parents-grid">
+            
+            <article class="parent-card">
+              <h3 style="font-size: 1.15rem; font-weight: 750;">Mother&#39;s Side (Maternal)</h3>
+              <span class="p-range-pill">~55–65% Indigenous Americas · ~24–34% Europe/Med · ~5–10% West Asia/Trace</span>
+              <div class="p-block"><strong>What Your DNA Directly Proves</strong>Your single maternal Chromosome X carries 0–10 Mb Mixed / low-density · 10–40 Mb European · 40–156 Mb Indigenous Americas — direct physical proof that your mother&#39;s family tree already blended both Indigenous and European roots.</div>
+              <div class="p-block"><strong>What Symmetry Adds</strong>Autosomal heterozygosity (43.00%) matches equal/similar parents (43.03%), ruling out one unmixed Indigenous + one mostly European parent.</div>
+              <div class="p-block"><strong>What This Chip Cannot Yet Split</strong>MyHeritage omits mitochondrial SNPs (0 MT rows), so a mother-to-mother mtDNA tree label (Indigenous A2/B2/C1/D1 vs. European H/U/V) requires 23andMe or FTDNA mtFull.</div>
+            </article>
+
+            
+            <article class="parent-card p-father">
+              <h3 style="font-size: 1.15rem; font-weight: 750;">Father&#39;s Side (Paternal)</h3>
+              <span class="p-range-pill">~55–65% Indigenous Americas · ~24–34% Europe/Med · ~5–10% West Asia/Trace</span>
+              <div class="p-block"><strong>What Your DNA Directly Proves</strong>Direct father-to-father Y-DNA is European haplogroup I-Y3259 (~15,100 years old under Mesolithic Northwestern European I-M223). This aligns naturally with your fine-scale ~13.6% Northwestern/Germanic-Celtic cluster sitting beside ~12.0% Iberian/Mediterranean ancestry.</div>
+              <div class="p-block"><strong>What Symmetry Adds</strong>Because your autosomal symmetry rules out an unmixed-European father, Dad himself carried roughly ~60% Indigenous Americas alongside his European paternal branch.</div>
+              <div class="p-block"><strong>What This Chip Cannot Yet Split</strong>Downstream Big Y-700 testing splits I-Y3259 into historic medieval branches; testing either living parent phases every autosome into exact Mom vs. Dad halves.</div>
+            </article>
+          </div>
+        </div>
+      </section>
+    
+
+    
+      
+      <section class="section" id="maternal" aria-labelledby="maternal-heading">
+        <div class="frame">
+          <div class="section-head">
+            <h2 id="maternal-heading">100% Maternal DNA: Your Mother's X Chromosome</h2>
+            <p class="section-sub">
+              Because you are XY male, your father gave you his Y chromosome and zero of his X chromosome. Every non-PAR genetic letter along Chromosome X came straight from your mother.
+            </p>
+          </div>
+
+          <div class="surface-card">
+            <div class="x-summary-strip">
+              <div>
+                <strong style="font-size: 1.05rem;">Chromosome X Painting (0 – 156 Mb)</strong>
+                <div style="font-size: .88rem; color: var(--muted);">0–10 Mb Mixed / low-density · 10–40 Mb European · 40–156 Mb Indigenous Americas</div>
+              </div>
+              <div class="x-stat-pills">
+                <span class="x-pill"><span class="dot" style="background: var(--indigo);"></span> European blocks: 3</span>
+                <span class="x-pill"><span class="dot" style="background: var(--teal);"></span> Indigenous Americas blocks: 12</span>
+                
+                
+                  <span class="x-pill"><span class="dot" style="background: #94a3b8;"></span> Mixed / low-density blocks: 1</span>
+                
+              </div>
+            </div>
+
+            <svg class="ideogram-svg" viewBox="0 0 760 88" role="img" aria-label="Chromosome X ideogram showing European segment from 10-40 Mb and Indigenous Americas segment from 40-156 Mb">
+              <defs>
+                <clipPath id="chrx-clip">
+                  <!-- Stylized two-arm rounded chromosome with centromere notch around 59 Mb (x ~ 295) -->
+                  <rect x="14" y="14" width="272" height="34" rx="17"></rect>
+                  <rect x="292" y="14" width="454" height="34" rx="17"></rect>
+                  <rect x="276" y="21" width="26" height="20" rx="8"></rect>
+                </clipPath>
+              </defs>
+
+              <g clip-path="url(#chrx-clip)">
+                <rect x="14" y="14" width="732" height="34" fill="#cbd5e1"></rect>
+                
+                
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="14.0"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#94a3b8"
+                    data-span="0–10 Mb"
+                    data-sig="Mixed / Low-density Tip"
+                    data-snps="36"
+                    data-inf="9"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="60.9"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#2563eb"
+                    data-span="10–20 Mb"
+                    data-sig="European"
+                    data-snps="38"
+                    data-inf="16"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="107.8"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#2563eb"
+                    data-span="20–30 Mb"
+                    data-sig="European"
+                    data-snps="42"
+                    data-inf="14"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="154.8"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#2563eb"
+                    data-span="30–40 Mb"
+                    data-sig="European"
+                    data-snps="44"
+                    data-inf="16"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="201.7"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="40–50 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="28"
+                    data-inf="13"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="248.6"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="50–60 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="11"
+                    data-inf="1"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="295.5"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="60–70 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="12"
+                    data-inf="4"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="342.5"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="70–80 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="17"
+                    data-inf="6"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="389.4"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="80–90 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="27"
+                    data-inf="13"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="436.3"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="90–100 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="29"
+                    data-inf="11"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="483.2"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="100–110 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="19"
+                    data-inf="10"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="530.2"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="110–120 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="28"
+                    data-inf="11"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="577.1"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="120–130 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="38"
+                    data-inf="12"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="624.0"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="130–140 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="27"
+                    data-inf="13"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="670.9"
+                    y="14"
+                    width="47.9"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="140–150 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="40"
+                    data-inf="20"
+                  ></rect>
+                
+                  
+                  
+                  
+                  <rect
+                    class="x-seg"
+                    x="717.8"
+                    y="14"
+                    width="29.2"
+                    height="34"
+                    fill="#0f766e"
+                    data-span="150–156 Mb"
+                    data-sig="Indigenous Americas"
+                    data-snps="21"
+                    data-inf="6"
+                  ></rect>
+                
+              </g>
+              <!-- Subtle outer outline + centromere mark -->
+              <rect x="14" y="14" width="272" height="34" rx="17" fill="none" stroke="rgba(15,23,42,0.18)" stroke-width="1.2"></rect>
+              <rect x="292" y="14" width="454" height="34" rx="17" fill="none" stroke="rgba(15,23,42,0.18)" stroke-width="1.2"></rect>
+
+              <!-- Mb Scale Labels -->
+              <text x="16" y="70" font-size="11" fill="#64748b">0 Mb</text>
+              <text x="202" y="70" text-anchor="middle" font-size="11" fill="#64748b">40 Mb</text>
+              <text x="289" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Centromere</text>
+              <text x="483" y="70" text-anchor="middle" font-size="11" fill="#64748b">100 Mb</text>
+              <text x="744" y="70" text-anchor="end" font-size="11" fill="#64748b">156 Mb</text>
+            </svg>
+
+            <div class="inspector-bar" id="x-inspector">
+              <span><strong>Hover or tap any segment above:</strong> What this means: Your mother&#39;s X chromosome is already a mosaic of Indigenous Americas and Europe rather than coming from just one continent. The largest stretch (40–156 Mb, 12 of 16 chromosome blocks) clearly matches Indigenous Americas, while a distinct European block spans 10–40 Mb. (Technical model across 457 SNPs: ~69.2% 1000G Peruvian [which itself carries ~15–25% Spanish ancestry], ~8.0% European, and ~0.0% African; small tip blocks with fewer informative SNPs stay labeled Mixed.)</span>
+            </div>
+
+            <details class="drawer">
+              <summary>Technical X-Chromosome Breakdown (1000 Genomes 457 SNPs &amp; 95% CIs)</summary>
+              <div style="margin-top: .75rem; display: grid; gap: .45rem;">
+                
+                  
+                  <div class="insp-row">
+                    <span><strong>Indigenous-Americas-enriched (1000G PEL)</strong></span>
+                    <span>69.2% (95% CI: 49.9%–93.9%)</span>
+                  </div>
+                
+                  
+                  <div class="insp-row">
+                    <span><strong>East Asian (1000G EAS)</strong></span>
+                    <span>22.8% (95% CI: 1.1%–38.3%)</span>
+                  </div>
+                
+                  
+                  <div class="insp-row">
+                    <span><strong>European (1000G EUR)</strong></span>
+                    <span>8.0% (95% CI: 0.0%–20.3%)</span>
+                  </div>
+                
+                  
+                  <div class="insp-row">
+                    <span><strong>Sub-Saharan African (1000G AFR)</strong></span>
+                    <span>0.0% (95% CI: 0.0%–0.0%)</span>
+                  </div>
+                
+                <p style="font-size: .84rem; color: var(--soft); margin-top: .4rem;">
+                  Note: 1000 Genomes PEL (Peruvian) is itself ~75–85% Indigenous Americas + ~15–25% Spanish, so purely Indigenous chromosome segments split partly between PEL and anciently related East Asian (EAS) alleles.
+                </p>
+              </div>
+            </details>
+
+            <div class="mtdna-note">
+              <strong>Why isn't mitochondrial DNA (mtDNA) shown?</strong> Your MyHeritage GSA raw file has <strong>0 mitochondrial markers</strong>, so a strict mother-to-mother mtDNA tree label (such as Indigenous American A2/B2/C1/D1 vs. European H/U/V) cannot be read from this chip.
+            </div>
+          </div>
+        </div>
+      </section>
+    
+
+    <section class="section" id="paternal" aria-labelledby="paternal-heading">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="paternal-heading">100% Paternal DNA: Father-to-Father Journey (I-Y3259)</h2>
+          <p class="section-sub">
+            Your Y chromosome records one unbroken paternal line back through history—from deep African origins through Ice-Age and Mesolithic Northwestern Europe into the Americas.
+          </p>
+        </div>
+
+        <div class="chapters">
+          <article class="chapter">
+            <span class="chap-num">Stage 1 · ~236k – 68k yrs ago</span>
+            <h3>Deep African Origins</h3>
+            <p>Unbroken root lineages (A0-T &rarr; BT &rarr; CT) carried by early modern humans before dispersing out of Africa.</p>
+          </article>
+          <article class="chapter">
+            <span class="chap-num">Stage 2 · ~42,900 yrs ago</span>
+            <h3>First Ice-Age Europeans</h3>
+            <p>Haplogroup <strong>I</strong> settled Paleolithic Europe and survived the peak of the Last Glacial Maximum in European refugia.</p>
+          </article>
+          <article class="chapter">
+            <span class="chap-num">Stage 3 · ~15,100 yrs ago</span>
+            <h3>Mesolithic Western Europe (I-Y3259)</h3>
+            <p><strong>I-M223 &rarr; I-Y3259</strong> expanded across Northwestern, Western, and Central Europe (Low Countries, Britain, Germany, France).</p>
+          </article>
+          <article class="chapter">
+            <span class="chap-num">Stage 4 · Last 500 Years</span>
+            <h3>Arrival in the Americas</h3>
+            <p>A paternal-line ancestor brought this European branch across the Atlantic, where it joined an Indigenous + European family tree.</p>
+          </article>
+        </div>
+
+        
+          <details class="drawer">
+            <summary>Inspect Verified Y-DNA Tree Path (11 Key Clades · A0-T &rarr; I-Y3259)</summary>
+            <ul class="timeline-list">
+              
+                <li class="timeline-row">
+                  <div class="tl-top">
+                    <span>A0-T · Deep African Root</span>
+                    <span style="color: var(--soft); font-weight: 500;">
+                      ~235,900 yrs ago
+                       (TMRCA ~161,300)
+                    </span>
+                  </div>
+                  <p style="margin-top: .2rem; color: var(--muted);">Universal ancestral trunk uniting nearly all living human paternal lineages (~236,000 years ago in Africa).</p>
+                  
+                    <p style="margin-top: .2rem; font-size: .8rem; color: var(--soft);">
+                      Positive SNPs (1): L1116
+                    </p>
+                  
+                </li>
+              
+                <li class="timeline-row">
+                  <div class="tl-top">
+                    <span>BT · East &amp; Northeast Africa</span>
+                    <span style="color: var(--soft); font-weight: 500;">
+                      ~130,700 yrs ago
+                       (TMRCA ~88,000)
+                    </span>
+                  </div>
+                  <p style="margin-top: .2rem; color: var(--muted);">Major early African divergence prior to the main Out-of-Africa dispersal.</p>
+                  
+                    <p style="margin-top: .2rem; font-size: .8rem; color: var(--soft);">
+                      Positive SNPs (48): L438, L604, L970, M11754, M42, M8968, …
+                    </p>
+                  
+                </li>
+              
+                <li class="timeline-row">
+                  <div class="tl-top">
+                    <span>CT · Eurasian Expansion Trunk</span>
+                    <span style="color: var(--soft); font-weight: 500;">
+                      ~88,000 yrs ago
+                       (TMRCA ~68,500)
+                    </span>
+                  </div>
+                  <p style="margin-top: .2rem; color: var(--muted);">Parent lineage of almost all non-African paternal branches (~88,000 years ago).</p>
+                  
+                    <p style="margin-top: .2rem; font-size: .8rem; color: var(--soft);">
+                      Positive SNPs (90): CTS10362, CTS109, CTS2711, CTS9948, L1028, M168, …
+                    </p>
+                  
+                </li>
+              
+                <li class="timeline-row">
+                  <div class="tl-top">
+                    <span>CF · Early Out-of-Africa</span>
+                    <span style="color: var(--soft); font-weight: 500;">
+                      ~68,500 yrs ago
+                       (TMRCA ~65,900)
+                    </span>
+                  </div>
+                  <p style="margin-top: .2rem; color: var(--muted);">Divided shortly after early modern humans dispersed out of Africa (~68,500 years ago).</p>
+                  
+                    <p style="margin-top: .2rem; font-size: .8rem; color: var(--soft);">
+                      Positive SNPs (2): CTS3818, P143
+                    </p>
+                  
+                </li>
+              
+                <li class="timeline-row">
+                  <div class="tl-top">
+                    <span>F · Ancient Eurasian Backbone</span>
+                    <span style="color: var(--soft); font-weight: 500;">
+                      ~65,900 yrs ago
+                       (TMRCA ~48,800)
+                    </span>
+                  </div>
+                  <p style="margin-top: .2rem; color: var(--muted);">Ancestral root of most non-African lineages across Eurasia (~65,900–48,800 years ago).</p>
+                  
+                    <p style="margin-top: .2rem; font-size: .8rem; color: var(--soft);">
+                      Positive SNPs (49): CTS3868, F719, L882, M3689, M89, P136, …
+                    </p>
+                  
+                </li>
+              
+                <li class="timeline-row">
+                  <div class="tl-top">
+                    <span>IJ · Pre-Glacial Near East / Balkans</span>
+                    <span style="color: var(--soft); font-weight: 500;">
+                      ~47,200 yrs ago
+                       (TMRCA ~42,900)
+                    </span>
+                  </div>
+                  <p style="margin-top: .2rem; color: var(--muted);">Moved westward toward Europe/Anatolia before splitting into Middle Eastern J and European I (~47,200 years ago).</p>
+                  
+                    <p style="margin-top: .2rem; font-size: .8rem; color: var(--soft);">
+                      Positive SNPs (15): PF3539, PF3545, PF3547, PF3562, YSC0001317, CTS7507, …
+                    </p>
+                  
+                </li>
+              
+                <li class="timeline-row">
+                  <div class="tl-top">
+                    <span>I · Indigenous Ice-Age Europeans</span>
+                    <span style="color: var(--soft); font-weight: 500;">
+                      ~42,900 yrs ago
+                       (TMRCA ~27,500)
+                    </span>
+                  </div>
+                  <p style="margin-top: .2rem; color: var(--muted);">Widely recognized as the oldest surviving native European paternal haplogroup (~42,900 years ago).</p>
+                  
+                    <p style="margin-top: .2rem; font-size: .8rem; color: var(--soft);">
+                      Positive SNPs (85): CTS10058, CTS2514, CTS3517, CTS4088, CTS4272, CTS5650, …
+                    </p>
+                  
+                </li>
+              
+                <li class="timeline-row">
+                  <div class="tl-top">
+                    <span>I2 · Last Glacial Maximum Refugia</span>
+                    <span style="color: var(--soft); font-weight: 500;">
+                      ~27,500 yrs ago
+                       (TMRCA ~21,500)
+                    </span>
+                  </div>
+                  <p style="margin-top: .2rem; color: var(--muted);">Weathered the peak of the Ice Age in European refugia before post-glacial expansion (~27,500 years ago).</p>
+                  
+                    <p style="margin-top: .2rem; font-size: .8rem; color: var(--soft);">
+                      Positive SNPs (2): PF3853, L68
+                    </p>
+                  
+                </li>
+              
+                <li class="timeline-row">
+                  <div class="tl-top">
+                    <span>I-M436 · Post-Glacial Western Refugium</span>
+                    <span style="color: var(--soft); font-weight: 500;">
+                      ~20,900 yrs ago
+                       (TMRCA ~17,400)
+                    </span>
+                  </div>
+                  <p style="margin-top: .2rem; color: var(--muted);">Emerged as Europe began warming after the Last Glacial Maximum (~20,900 years ago).</p>
+                  
+                    <p style="margin-top: .2rem; font-size: .8rem; color: var(--soft);">
+                      Positive SNPs (6): L181, L35, M436, P217, P218, P216
+                    </p>
+                  
+                </li>
+              
+                <li class="timeline-row">
+                  <div class="tl-top">
+                    <span>I-M223 · Western &amp; Northwestern European Mesolithic Hunter-Gatherers</span>
+                    <span style="color: var(--soft); font-weight: 500;">
+                      ~17,400 yrs ago
+                       (TMRCA ~15,100)
+                    </span>
+                  </div>
+                  <p style="margin-top: .2rem; color: var(--muted);">Appears prominently in ancient Mesolithic Western Hunter-Gatherer genomes (~17,400–15,100 years ago) across Doggerland, the Low Countries, Britain, Germany, and France.</p>
+                  
+                    <p style="margin-top: .2rem; font-size: .8rem; color: var(--soft);">
+                      Positive SNPs (5): L34, L36, M223, P219, P223
+                    </p>
+                  
+                </li>
+              
+                <li class="timeline-row">
+                  <div class="tl-top">
+                    <span>I-Y3259 · Northwestern / Central European Post-Glacial Branch</span>
+                    <span style="color: var(--soft); font-weight: 500;">
+                      ~15,100 yrs ago
+                       (TMRCA ~11,900)
+                    </span>
+                  </div>
+                  <p style="margin-top: .2rem; color: var(--muted);">Your terminal tested branch (~15,100 YBP formed; ~11,900 YBP TMRCA), ancestor of modern I-CTS616 and I-Y6098 lines carried across Northwestern/Western Europe and later into the Americas.</p>
+                  
+                    <p style="margin-top: .2rem; font-size: .8rem; color: var(--soft);">
+                      Positive SNPs (4): P221, PF3861, P220, L59
+                    </p>
+                  
+                </li>
+              
+            </ul>
+          </details>
+        
+      </div>
+    </section>
+
+    
+      <section class="section" id="symmetry" aria-labelledby="symmetry-heading">
+        <div class="frame">
+          <div class="section-head">
+            <h2 id="symmetry-heading">Were Your Mother &amp; Father Similar or Different?</h2>
+            <p class="section-sub">
+              When two parents have very different ancestries (for example 100% Indigenous vs. mostly European), their child inherits two opposing letters far more often (higher heterozygosity). Your numbers point cleanly to two parents who already shared similar blends.
+            </p>
+          </div>
+
+          <div class="sym-grid">
+            
+              
+              
+              
+              
+              
+              <article class="surface-card">
+                <h3 style="margin-bottom: .2rem;">HarappaWorld Parental Similarity Check</h3>
+                <p style="font-size: .85rem; color: var(--soft);">6,368 ancestry-informative markers (scale 35% – 55%)</p>
+
+                <div class="sym-bars" aria-label="Observed heterozygosity compared against three parental pairing models">
+                  <div class="sym-bar-row">
+                    <div class="sym-bar-head">
+                      <span><strong>Your DNA (Measured)</strong></span>
+                      <span class="sym-bar-val">43.00%</span>
+                    </div>
+                    <div class="sym-bar-bg">
+                      <div class="sym-bar-fill" style="width: 40.0%; background: var(--ink);"></div>
+                    </div>
+                  </div>
+
+                  <div class="sym-bar-row">
+                    <div class="sym-bar-head">
+                      <span>Similar Mixed Parents (~60/60)<span class="match-pill">Closest Match</span></span>
+                      <span class="sym-bar-val">43.03%</span>
+                    </div>
+                    <div class="sym-bar-bg">
+                      <div class="sym-bar-fill" style="width: 40.150000000000006%; background: var(--teal);"></div>
+                    </div>
+                  </div>
+
+                  <div class="sym-bar-row">
+                    <div class="sym-bar-head">
+                      <span>Moderate Split (~80/40)</span>
+                      <span class="sym-bar-val">44.90%</span>
+                    </div>
+                    <div class="sym-bar-bg">
+                      <div class="sym-bar-fill" style="width: 49.49999999999999%; background: var(--amber);"></div>
+                    </div>
+                  </div>
+
+                  <div class="sym-bar-row">
+                    <div class="sym-bar-head">
+                      <span>Strong Split (~100/20)</span>
+                      <span class="sym-bar-val">50.49%</span>
+                    </div>
+                    <div class="sym-bar-bg">
+                      <div class="sym-bar-fill" style="width: 77.45%; background: #dc2626;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <p style="font-size: .92rem; color: var(--muted);">What this means: Both your mother and father likely carried very similar mixed Indigenous + European ancestry — your observed heterozygosity (43.00%) matches equal/similar parents (43.03%) almost identically, ruling out a strongly split 100% Indigenous + mostly European pairing (50.49%).</p>
+              </article>
+            
+              
+              
+              
+              
+              
+              <article class="surface-card">
+                <h3 style="margin-bottom: .2rem;">world9 Parental Similarity Check</h3>
+                <p style="font-size: .85rem; color: var(--soft);">4,034 ancestry-informative markers (scale 35% – 55%)</p>
+
+                <div class="sym-bars" aria-label="Observed heterozygosity compared against three parental pairing models">
+                  <div class="sym-bar-row">
+                    <div class="sym-bar-head">
+                      <span><strong>Your DNA (Measured)</strong></span>
+                      <span class="sym-bar-val">43.78%</span>
+                    </div>
+                    <div class="sym-bar-bg">
+                      <div class="sym-bar-fill" style="width: 43.900000000000006%; background: var(--ink);"></div>
+                    </div>
+                  </div>
+
+                  <div class="sym-bar-row">
+                    <div class="sym-bar-head">
+                      <span>Similar Mixed Parents (~60/60)<span class="match-pill">Closest Match</span></span>
+                      <span class="sym-bar-val">43.75%</span>
+                    </div>
+                    <div class="sym-bar-bg">
+                      <div class="sym-bar-fill" style="width: 43.75%; background: var(--teal);"></div>
+                    </div>
+                  </div>
+
+                  <div class="sym-bar-row">
+                    <div class="sym-bar-head">
+                      <span>Moderate Split (~80/40)</span>
+                      <span class="sym-bar-val">45.84%</span>
+                    </div>
+                    <div class="sym-bar-bg">
+                      <div class="sym-bar-fill" style="width: 54.19999999999998%; background: var(--amber);"></div>
+                    </div>
+                  </div>
+
+                  <div class="sym-bar-row">
+                    <div class="sym-bar-head">
+                      <span>Strong Split (~100/20)</span>
+                      <span class="sym-bar-val">52.09%</span>
+                    </div>
+                    <div class="sym-bar-bg">
+                      <div class="sym-bar-fill" style="width: 85.45000000000002%; background: #dc2626;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <p style="font-size: .92rem; color: var(--muted);">What this means: Both your mother and father likely carried very similar mixed Indigenous + European ancestry — your observed heterozygosity (43.78%) matches equal/similar parents (43.75%) almost identically, ruling out a strongly split 100% Indigenous + mostly European pairing (52.09%).</p>
+              </article>
+            
+          </div>
+        </div>
+      </section>
+    
+
+    
+      <section class="section" id="chromosomes" aria-labelledby="chromosomes-heading">
+        <div class="frame">
+          <div class="section-head">
+            <h2 id="chromosomes-heading">Your 22-Chromosome Ancestry Painting</h2>
+            <p class="section-sub">
+              Shown to true relative chromosome size (Chromosome 1 longest to Chromosome 22 shortest).
+              
+                Every generation shuffles chromosome blocks at random: your pairs swing from 91% Indigenous on Chr 16 to 45% Europe on Chr 19 while averaging ~60% overall.
+              
+            </p>
+          </div>
+
+          
+            
+            <div class="chr-highlights">
+              <span class="x-pill"><span class="dot" style="background: var(--teal);"></span> Highest Indigenous: Chr 16 (91.2%)</span>
+              <span class="x-pill"><span class="dot" style="background: var(--indigo);"></span> Highest European: Chr 19 (44.8%)</span>
+              <span class="x-pill"><span class="dot" style="background: var(--plum);"></span> Most Balanced: Chr 15 (37.6% Ind / 38.4% Eur)</span>
+            </div>
+          
+
+          <div class="chr-layout">
+            <div class="surface-card">
+              <div class="chr-list">
+                
+                  
+                  
+                  <div
+                    class="chr-row is-active"
+                    data-chrom="Chromosome 1"
+                    data-snps="5,832"
+                    data-ind="78.5"
+                    data-eur="9.8"
+                    data-wa="7.7"
+                    data-afr="2.4"
+                    data-oth="1.6"
+                  >
+                    <span class="chr-name">Chr 1</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 100.0%;">
+                        <div class="chr-seg" style="width: 78.5%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 9.8%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 7.7%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 2.4%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 1.6%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">78%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 2"
+                    data-snps="5,441"
+                    data-ind="41.6"
+                    data-eur="40.8"
+                    data-wa="12.2"
+                    data-afr="0.0"
+                    data-oth="5.4"
+                  >
+                    <span class="chr-name">Chr 2</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 97.2%;">
+                        <div class="chr-seg" style="width: 41.6%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 40.8%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 12.2%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 5.4%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">42%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 3"
+                    data-snps="4,441"
+                    data-ind="82.7"
+                    data-eur="7.4"
+                    data-wa="3.9"
+                    data-afr="1.9"
+                    data-oth="4.1"
+                  >
+                    <span class="chr-name">Chr 3</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 79.5%;">
+                        <div class="chr-seg" style="width: 82.7%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 7.4%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 3.9%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 1.9%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 4.1%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">83%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 4"
+                    data-snps="3,975"
+                    data-ind="56.1"
+                    data-eur="31.0"
+                    data-wa="6.3"
+                    data-afr="6.4"
+                    data-oth="0.1"
+                  >
+                    <span class="chr-name">Chr 4</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 76.3%;">
+                        <div class="chr-seg" style="width: 56.1%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 31.0%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 6.3%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 6.4%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 0.1%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">56%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 5"
+                    data-snps="4,158"
+                    data-ind="59.3"
+                    data-eur="23.2"
+                    data-wa="11.3"
+                    data-afr="0.0"
+                    data-oth="6.2"
+                  >
+                    <span class="chr-name">Chr 5</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 73.1%;">
+                        <div class="chr-seg" style="width: 59.3%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 23.2%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 11.3%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 6.2%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">59%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 6"
+                    data-snps="4,539"
+                    data-ind="57.3"
+                    data-eur="22.0"
+                    data-wa="17.0"
+                    data-afr="0.0"
+                    data-oth="3.8"
+                  >
+                    <span class="chr-name">Chr 6</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 68.7%;">
+                        <div class="chr-seg" style="width: 57.3%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 22.0%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 17.0%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 3.8%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">57%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 7"
+                    data-snps="3,647"
+                    data-ind="56.9"
+                    data-eur="26.1"
+                    data-wa="11.1"
+                    data-afr="6.0"
+                    data-oth="0.0"
+                  >
+                    <span class="chr-name">Chr 7</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 63.9%;">
+                        <div class="chr-seg" style="width: 56.9%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 26.1%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 11.1%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 6.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">57%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 8"
+                    data-snps="3,613"
+                    data-ind="80.2"
+                    data-eur="8.5"
+                    data-wa="1.2"
+                    data-afr="2.0"
+                    data-oth="8.1"
+                  >
+                    <span class="chr-name">Chr 8</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 58.2%;">
+                        <div class="chr-seg" style="width: 80.2%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 8.5%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 1.2%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 2.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 8.1%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">80%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 9"
+                    data-snps="3,735"
+                    data-ind="59.5"
+                    data-eur="23.1"
+                    data-wa="4.7"
+                    data-afr="5.1"
+                    data-oth="7.5"
+                  >
+                    <span class="chr-name">Chr 9</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 55.4%;">
+                        <div class="chr-seg" style="width: 59.5%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 23.1%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 4.7%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 5.1%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 7.5%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">60%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 10"
+                    data-snps="3,444"
+                    data-ind="44.5"
+                    data-eur="34.0"
+                    data-wa="15.3"
+                    data-afr="0.0"
+                    data-oth="6.2"
+                  >
+                    <span class="chr-name">Chr 10</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 53.8%;">
+                        <div class="chr-seg" style="width: 44.5%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 34.0%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 15.3%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 6.2%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">44%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 11"
+                    data-snps="3,213"
+                    data-ind="53.0"
+                    data-eur="20.5"
+                    data-wa="14.8"
+                    data-afr="0.0"
+                    data-oth="11.7"
+                  >
+                    <span class="chr-name">Chr 11</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 54.2%;">
+                        <div class="chr-seg" style="width: 53.0%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 20.5%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 14.8%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 11.7%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">53%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 12"
+                    data-snps="3,615"
+                    data-ind="36.2"
+                    data-eur="43.3"
+                    data-wa="10.5"
+                    data-afr="3.0"
+                    data-oth="7.1"
+                  >
+                    <span class="chr-name">Chr 12</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 53.4%;">
+                        <div class="chr-seg" style="width: 36.2%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 43.3%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 10.5%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 3.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 7.1%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">36%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 13"
+                    data-snps="2,774"
+                    data-ind="52.9"
+                    data-eur="16.9"
+                    data-wa="10.4"
+                    data-afr="2.9"
+                    data-oth="16.8"
+                  >
+                    <span class="chr-name">Chr 13</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 45.8%;">
+                        <div class="chr-seg" style="width: 52.9%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 16.9%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 10.4%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 2.9%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 16.8%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">53%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 14"
+                    data-snps="2,611"
+                    data-ind="72.0"
+                    data-eur="20.3"
+                    data-wa="4.0"
+                    data-afr="0.0"
+                    data-oth="3.7"
+                  >
+                    <span class="chr-name">Chr 14</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 43.0%;">
+                        <div class="chr-seg" style="width: 72.0%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 20.3%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 4.0%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 3.7%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">72%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 15"
+                    data-snps="2,643"
+                    data-ind="37.6"
+                    data-eur="38.4"
+                    data-wa="8.6"
+                    data-afr="9.1"
+                    data-oth="6.3"
+                  >
+                    <span class="chr-name">Chr 15</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 41.0%;">
+                        <div class="chr-seg" style="width: 37.6%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 38.4%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 8.6%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 9.1%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 6.3%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">38%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 16"
+                    data-snps="2,837"
+                    data-ind="91.2"
+                    data-eur="0.8"
+                    data-wa="5.2"
+                    data-afr="0.0"
+                    data-oth="2.8"
+                  >
+                    <span class="chr-name">Chr 16</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 36.1%;">
+                        <div class="chr-seg" style="width: 91.2%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 0.8%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 5.2%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 2.8%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">91%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 17"
+                    data-snps="2,687"
+                    data-ind="77.5"
+                    data-eur="7.2"
+                    data-wa="13.7"
+                    data-afr="0.0"
+                    data-oth="1.6"
+                  >
+                    <span class="chr-name">Chr 17</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 33.3%;">
+                        <div class="chr-seg" style="width: 77.5%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 7.2%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 13.7%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 1.6%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">78%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 18"
+                    data-snps="2,626"
+                    data-ind="71.7"
+                    data-eur="11.7"
+                    data-wa="16.0"
+                    data-afr="0.6"
+                    data-oth="0.0"
+                  >
+                    <span class="chr-name">Chr 18</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 32.1%;">
+                        <div class="chr-seg" style="width: 71.7%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 11.7%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 16.0%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.6%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">72%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 19"
+                    data-snps="1,973"
+                    data-ind="50.4"
+                    data-eur="44.8"
+                    data-wa="3.6"
+                    data-afr="0.0"
+                    data-oth="1.1"
+                  >
+                    <span class="chr-name">Chr 19</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 23.7%;">
+                        <div class="chr-seg" style="width: 50.4%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 44.8%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 3.6%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 1.1%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">50%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 20"
+                    data-snps="2,357"
+                    data-ind="37.1"
+                    data-eur="40.3"
+                    data-wa="17.3"
+                    data-afr="0.5"
+                    data-oth="4.8"
+                  >
+                    <span class="chr-name">Chr 20</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 25.7%;">
+                        <div class="chr-seg" style="width: 37.1%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 40.3%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 17.3%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.5%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 4.8%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">37%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 21"
+                    data-snps="1,394"
+                    data-ind="52.0"
+                    data-eur="36.2"
+                    data-wa="0.0"
+                    data-afr="1.0"
+                    data-oth="10.8"
+                  >
+                    <span class="chr-name">Chr 21</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 18.9%;">
+                        <div class="chr-seg" style="width: 52.0%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 36.2%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 1.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 10.8%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">52%</span>
+                  </div>
+                
+                  
+                  
+                  <div
+                    class="chr-row "
+                    data-chrom="Chromosome 22"
+                    data-snps="1,482"
+                    data-ind="47.0"
+                    data-eur="24.1"
+                    data-wa="16.8"
+                    data-afr="0.0"
+                    data-oth="12.1"
+                  >
+                    <span class="chr-name">Chr 22</span>
+                    <div class="chr-pill-wrap">
+                      <div class="chr-pill" style="width: 20.5%;">
+                        <div class="chr-seg" style="width: 47.0%; background: var(--teal);"></div>
+                        <div class="chr-seg" style="width: 24.1%; background: var(--indigo);"></div>
+                        <div class="chr-seg" style="width: 16.8%; background: var(--plum);"></div>
+                        <div class="chr-seg" style="width: 0.0%; background: var(--amber);"></div>
+                        <div class="chr-seg" style="width: 12.1%; background: var(--slate);"></div>
+                      </div>
+                    </div>
+                    <span class="chr-pct-end">47%</span>
+                  </div>
+                
+              </div>
+              <div class="legend">
+                <span class="leg-item"><span class="dot" style="background: var(--teal);"></span> Indigenous Americas</span>
+                <span class="leg-item"><span class="dot" style="background: var(--indigo);"></span> Europe</span>
+                <span class="leg-item"><span class="dot" style="background: var(--plum);"></span> West Asia &amp; Middle East</span>
+                <span class="leg-item"><span class="dot" style="background: var(--amber);"></span> Africa</span>
+                <span class="leg-item"><span class="dot" style="background: var(--slate);"></span> Trace / Other</span>
+              </div>
+            </div>
+
+            <aside class="surface-card chr-inspector" id="chr-inspector" aria-live="polite">
+              
+              <div class="eyebrow" style="color: var(--indigo); margin-bottom: .3rem;">Selected Chromosome</div>
+              <h3 id="ci-title" style="font-size: 1.45rem; font-family: var(--display); font-weight: 400;">Chromosome 1</h3>
+              <p id="ci-snps" style="font-size: .84rem; color: var(--soft); margin-bottom: .9rem;">5,832 overlapping SNPs analyzed</p>
+
+              <div class="insp-row"><span><span class="dot" style="background: var(--teal); display:inline-block; margin-right:.4rem;"></span>Indigenous Americas</span><strong id="ci-ind">78.5%</strong></div>
+              <div class="insp-row"><span><span class="dot" style="background: var(--indigo); display:inline-block; margin-right:.4rem;"></span>Europe</span><strong id="ci-eur">9.8%</strong></div>
+              <div class="insp-row"><span><span class="dot" style="background: var(--plum); display:inline-block; margin-right:.4rem;"></span>West Asia &amp; Middle East</span><strong id="ci-wa">7.7%</strong></div>
+              <div class="insp-row"><span><span class="dot" style="background: var(--amber); display:inline-block; margin-right:.4rem;"></span>Africa</span><strong id="ci-afr">2.4%</strong></div>
+              <div class="insp-row"><span><span class="dot" style="background: var(--slate); display:inline-block; margin-right:.4rem;"></span>South Asia / Oceania / Other</span><strong id="ci-oth">1.6%</strong></div>
+              <p class="ci-note" id="ci-note">
+                
+                  Heavily Indigenous-enriched chromosome — both parental copies here carried predominantly Native Americas segments.
+                
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+    
+
+    <section class="section" id="next-steps" aria-labelledby="next-heading">
+      <div class="frame">
+        <div class="surface-card">
+          <h2 id="next-heading" style="font-size: 1.5rem;">Want to Go Even Deeper Later?</h2>
+          <ol class="steps-list">
+            
+              <li>Want your direct mother-to-mother mtDNA haplogroup (to see whether your unbroken maternal line is Indigenous American or European)? FamilyTreeDNA mtFull Sequence or 23andMe (which includes MT SNPs) can determine that directly.</li>
+            
+              <li>Want to narrow your European Y-DNA branch below I-Y3259 (~11,900 years old) into historic-era subclades (such as I-CTS616 vs. I-Y6098 and finer medieval branches)? A FamilyTreeDNA Big Y-700 or YSEQ panel tests those missing downstream SNPs.</li>
+            
+              <li>Want an exact 50/50 phased split of your autosomal DNA by parent? Testing one biological parent (mother or father) with any autosomal array allows exact chromosome phasing.</li>
+            
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">
+      <p><strong>Non-clinical educational report:</strong> NON-CLINICAL RESEARCH &amp; EDUCATIONAL DISCLAIMER: Consumer genotyping array data (such as MyHeritage MHv1.0 / Illumina GSA raw data) is NOT clinical-grade, has not been clinically validated, and CANNOT be used to diagnose medical conditions, assess clinical disease risk, or guide medical treatment or medication decisions. All QC metrics, trait summaries, and annotations from ClinVar, dbSNP, gnomAD, Ensembl, OpenTargets, and AlphaGenome are provided strictly for personal exploration, education, and research. Consult a qualified healthcare professional or certified genetic counselor for medical advice.</p>
+      <p style="margin-top: .35rem;">Generated locally on 2026-12-08 02:20 UTC.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var xInsp = document.getElementById('x-inspector');
+      var xSegs = document.querySelectorAll('.x-seg');
+      if (xInsp && xSegs.length) {
+        var defaultHtml = xInsp.innerHTML;
+        var selectedHtml = defaultHtml;
+        xSegs.forEach(function (seg) {
+          function showSegment() {
+            xInsp.innerHTML =
+              '<span><strong>' + seg.dataset.span + '</strong>: ' + seg.dataset.sig + '</span>' +
+              '<span style="color: var(--muted);">' + seg.dataset.snps + ' SNPs (' + seg.dataset.inf + ' ancestry-informative)</span>';
+          }
+          function selectSegment() {
+            showSegment();
+            selectedHtml = xInsp.innerHTML;
+          }
+          seg.addEventListener('mouseenter', showSegment);
+          seg.addEventListener('mouseleave', function () { xInsp.innerHTML = selectedHtml; });
+          seg.addEventListener('click', selectSegment);
+        });
+      }
+
+      var chrRows = document.querySelectorAll('.chr-row');
+      var ciTitle = document.getElementById('ci-title');
+      var ciSnps = document.getElementById('ci-snps');
+      var ciInd = document.getElementById('ci-ind');
+      var ciEur = document.getElementById('ci-eur');
+      var ciWa = document.getElementById('ci-wa');
+      var ciAfr = document.getElementById('ci-afr');
+      var ciOth = document.getElementById('ci-oth');
+      var ciNote = document.getElementById('ci-note');
+
+      function selectChr(row) {
+        chrRows.forEach(function (r) { r.classList.remove('is-active'); });
+        row.classList.add('is-active');
+        if (ciTitle) ciTitle.textContent = row.dataset.chrom;
+        if (ciSnps) ciSnps.textContent = row.dataset.snps + ' overlapping SNPs analyzed';
+        if (ciInd) ciInd.textContent = row.dataset.ind + '%';
+        if (ciEur) ciEur.textContent = row.dataset.eur + '%';
+        if (ciWa) ciWa.textContent = row.dataset.wa + '%';
+        if (ciAfr) ciAfr.textContent = row.dataset.afr + '%';
+        if (ciOth) ciOth.textContent = row.dataset.oth + '%';
+        if (ciNote) {
+          var indV = parseFloat(row.dataset.ind || '0');
+          var eurV = parseFloat(row.dataset.eur || '0');
+          if (indV >= 70) {
+            ciNote.textContent = 'Heavily Indigenous-enriched chromosome — both parental copies here carried predominantly Native Americas segments.';
+          } else if (eurV >= 35) {
+            ciNote.textContent = 'Strong European+Indigenous mix — recombination paired substantial European and Indigenous segments on this chromosome pair.';
+          } else {
+            ciNote.textContent = 'Reflects your multi-generational autosomal blend received from both Mom and Dad.';
+          }
+        }
+      }
+
+      chrRows.forEach(function (row) {
+        row.addEventListener('mouseenter', function () { selectChr(row); });
+        row.addEventListener('click', function () { selectChr(row); });
+      });
+    })();
+  </script>
+</body>
+</html>

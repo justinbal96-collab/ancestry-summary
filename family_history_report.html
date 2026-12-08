@@ -250,6 +250,26 @@
       .hero { background: #fff; color: #000; border-bottom: 2px solid #000; }
       .hero h1, .hero-sub { color: #000; }
     }
+
+
+    @media (max-width: 42rem) {
+      .topbar { position: static; }
+      .topbar-inner { min-height: 0; gap: .4rem; padding-block: .5rem; }
+      .nav-links {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .2rem .4rem; width: 100%; max-width: 100%; overflow: visible; padding: 0;
+      }
+      .nav-pill {
+        display: flex; align-items: center; justify-content: center; min-height: 44px;
+        padding: .35rem .5rem; text-align: center; line-height: 1.25;
+      }
+      .hero h1 { font-size: clamp(1.875rem, 7.3vw, 2.6rem); }
+      .tab-btn, .f-btn { min-height: 44px; max-width: 100%; }
+      .parents-grid, .sym-grid, .cards-grid, .dental-notes, .snp-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pgs-card, .surface-card, .parent-card { min-width: 0; overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
@@ -261,6 +281,13 @@
         <span class="brand"><span class="brand-dot"></span> Your Genome Explorer</span>
         
       </div>
+      
+      <nav class="nav-links" aria-label="Genome Reports">
+        <a class="nav-pill" href="ancestry_report.html">Ancestry Composition</a>
+        <a class="nav-pill" href="parental_roots.html">Paternal &amp; Maternal Roots</a>
+        <a class="nav-pill active" aria-current="page" href="family_history_report.html">Family Health</a>
+        <a class="nav-pill" href="deep_dive_report.html">Polygenic &amp; Archaic</a>
+      </nav>
       
     </div>
   </header>
