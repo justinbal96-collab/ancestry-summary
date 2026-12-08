@@ -195,7 +195,7 @@
     footer { border-top: 1px solid var(--line); padding-block: 1.25rem 2.25rem; font-size: .85rem; color: var(--muted); }
 
     @media (max-width: 42rem) {
-      html { scroll-padding-top: calc(3.5rem + env(safe-area-inset-top)); }
+      html { scroll-padding-top: calc(6rem + env(safe-area-inset-top)); }
       body { font-size: 1rem; }
       .topbar { position: static; }
       .topbar-inner { min-height: 3.25rem; gap: .35rem; }
@@ -206,12 +206,15 @@
       .hero-sub { font-size: 1rem; }
       .subnav {
         position: sticky; top: 0; z-index: 10;
-        padding-block: env(safe-area-inset-top) 0;
+        padding-block: env(safe-area-inset-top) .15rem;
       }
       .subnav .frame {
-        flex-wrap: nowrap; gap: 1.1rem; overflow-x: auto; overscroll-behavior-inline: contain;
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .35rem;
       }
-      .subnav a { flex-shrink: 0; display: flex; align-items: center; min-height: 48px; }
+      .subnav a {
+        display: flex; align-items: center; justify-content: center; min-height: 44px;
+        padding: .35rem .15rem; text-align: center; line-height: 1.2;
+      }
       .subnav a:focus-visible { outline-offset: -2px; }
       .section { padding-block: 1.75rem; }
       .takeaways { gap: .65rem; }
@@ -221,16 +224,17 @@
       .tab-btn { min-height: 44px; padding: .55rem .5rem; line-height: 1.3; }
       .filter-bar { gap: .35rem; padding: .6rem; }
       .filter-label { flex-basis: 100%; }
-      .f-btn { min-height: 44px; text-align: left; }
+      .f-btn { min-height: 44px; max-width: 100%; text-align: left; }
+      .f-count { flex-shrink: 0; }
       .m-card, .apoe-box { padding: .85rem .95rem; overflow-wrap: anywhere; }
       .m-title { flex: 1 1 12rem; min-width: 0; }
       .m-desc, .m-meaning { font-size: .975rem; }
       .refs-list li, footer { overflow-wrap: anywhere; }
       .table-hint { display: block; margin-top: .8rem; color: var(--muted); font-size: .86rem; }
-      .table-wrap { margin-top: .45rem; }
+      .table-wrap { margin-top: .45rem; overscroll-behavior-inline: contain; }
       .table-wrap table { min-width: 37rem; }
       .table-wrap th:first-child, .table-wrap td:first-child {
-        position: sticky; inset-inline-start: 0;
+        position: sticky; inset-inline-start: 0; z-index: 1;
         box-shadow: 1px 0 var(--line);
       }
       .table-wrap td:first-child { background: var(--card); }
@@ -453,6 +457,7 @@
             role="tabpanel"
             id="panel-autoimmune"
             aria-labelledby="tab-autoimmune"
+            tabindex="0"
             
           >
             <div class="marker-list">
@@ -882,6 +887,7 @@
             role="tabpanel"
             id="panel-cancer"
             aria-labelledby="tab-cancer"
+            tabindex="0"
             hidden
           >
             <div class="marker-list">
@@ -1109,6 +1115,7 @@
             role="tabpanel"
             id="panel-alzheimers"
             aria-labelledby="tab-alzheimers"
+            tabindex="0"
             hidden
           >
             <div class="marker-list">
@@ -1352,6 +1359,7 @@
             role="tabpanel"
             id="panel-longevity"
             aria-labelledby="tab-longevity"
+            tabindex="0"
             hidden
           >
             <div class="marker-list">
@@ -1555,6 +1563,7 @@
             role="tabpanel"
             id="panel-sweating"
             aria-labelledby="tab-sweating"
+            tabindex="0"
             hidden
           >
             <div class="marker-list">
@@ -1744,6 +1753,7 @@
             role="tabpanel"
             id="panel-height"
             aria-labelledby="tab-height"
+            tabindex="0"
             hidden
           >
             <div class="marker-list">
@@ -2251,8 +2261,16 @@
       tabs.forEach(function (tab, idx) {
         tab.addEventListener('click', function () { activate(tab, false); });
         tab.addEventListener('keydown', function (ev) {
-          if (ev.key === 'ArrowRight') { ev.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
-          else if (ev.key === 'ArrowLeft') { ev.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+          var nextIndex;
+          switch (ev.key) {
+            case 'ArrowRight': nextIndex = (idx + 1) % tabs.length; break;
+            case 'ArrowLeft': nextIndex = (idx - 1 + tabs.length) % tabs.length; break;
+            case 'Home': nextIndex = 0; break;
+            case 'End': nextIndex = tabs.length - 1; break;
+            default: return;
+          }
+          ev.preventDefault();
+          activate(tabs[nextIndex], true);
         });
       });
       fBtns.forEach(function (btn) {
